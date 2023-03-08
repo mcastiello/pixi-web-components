@@ -1,4 +1,5 @@
 import { AnimationDirection, AnimationStates } from "./enumerators";
+import { Rect } from "./types";
 
 export type AnimationEventData = {
   name: string;
@@ -7,4 +8,9 @@ export type AnimationEventData = {
   speed: number;
   iteration: number;
   state: AnimationStates;
+};
+
+export type StyleEventData = {
+  style: CSSStyleDeclaration;
+  position: Rect;
 };

@@ -5,9 +5,12 @@ import { Animation } from "../utils";
 jest.useFakeTimers();
 describe("PixiBaseComponent", () => {
   const tag = "test-base-component";
-  const position = "5px";
-  const movePosition = "10px";
-  const size = "10px";
+  const positionValue = 5;
+  const movePositionValue = 10;
+  const sizeValue = 10;
+  const position = `${positionValue}px`;
+  const movePosition = `${movePositionValue}px`;
+  const size = `${sizeValue}px`;
   const className = "rect";
 
   if (!customElements.get(tag)) {
@@ -34,6 +37,7 @@ describe("PixiBaseComponent", () => {
     document.body.append(element);
 
     expect(element.style).not.toBeUndefined();
+    expect(element.position).not.toBeUndefined();
     expect(element.style.left).toEqual("");
     expect(element.style.top).toEqual("");
     expect(element.style.width).toEqual("");
@@ -51,6 +55,7 @@ describe("PixiBaseComponent", () => {
     document.body.removeChild(element);
 
     expect(element.style).toBeUndefined();
+    expect(element.position).toBeUndefined();
   });
 
   test("Computed styles are calculated when a style is applied", () => {

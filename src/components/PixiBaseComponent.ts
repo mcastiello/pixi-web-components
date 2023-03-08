@@ -1,9 +1,15 @@
-import { AnimationEvents, MonitoredAttributes, PixiEvents } from "../types";
-import { debounce, Animation, StyleEvent } from "../utils";
+import {
+  AnimationEvents,
+  MonitoredAttributes,
+  PixiEvents,
+  Rect,
+} from "../types";
+import { debounce, Animation, StyleEvent, calculatePosition } from "../utils";
 
 export class PixiBaseComponent extends HTMLElement {
   #animation: Animation;
   #style: CSSStyleDeclaration | undefined;
+  #position: Rect | undefined;
   readonly #notifyStyleUpdate: () => void;
 
   constructor() {
@@ -23,7 +29,10 @@ export class PixiBaseComponent extends HTMLElement {
     this.addEventListener("transitionend", () => this.#animation.stop());
     this.addEventListener(
       PixiEvents.StyleUpdate,
-      ({ detail }: StyleEvent) => (this.#style = detail)
+      ({ detail: { style, position } }: StyleEvent) => {
+        this.#style = style;
+        this.#position = position;
+      }
     );
   }
   static get observedAttributes() {
@@ -34,6 +43,10 @@ export class PixiBaseComponent extends HTMLElement {
     return this.#style;
   }
 
+  get position(): Rect | undefined {
+    return this.#position;
+  }
+
   attributeChangedCallback(name: MonitoredAttributes) {
     if (PixiBaseComponent.observedAttributes.includes(name)) {
       this.#notifyStyleUpdate();
@@ -42,9 +55,11 @@ export class PixiBaseComponent extends HTMLElement {
 
   connectedCallback() {
     this.#style = getComputedStyle(this);
+    this.#position = calculatePosition(this);
   }
 
   disconnectedCallback() {
     this.#style = undefined;
+    this.#position = undefined;
   }
 }
