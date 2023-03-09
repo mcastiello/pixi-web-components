@@ -35,6 +35,7 @@ export class PixiBaseComponent extends HTMLElement {
       }
     );
   }
+
   static get observedAttributes() {
     return [MonitoredAttributes.Class, MonitoredAttributes.Style];
   }
@@ -47,7 +48,7 @@ export class PixiBaseComponent extends HTMLElement {
     return this.#position;
   }
 
-  attributeChangedCallback(name: MonitoredAttributes) {
+  attributeChangedCallback(...[name]: [MonitoredAttributes, string, string]) {
     if (PixiBaseComponent.observedAttributes.includes(name)) {
       this.#notifyStyleUpdate();
     }

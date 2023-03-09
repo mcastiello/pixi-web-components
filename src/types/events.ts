@@ -1,5 +1,6 @@
 import { AnimationDirection, AnimationStates } from "./enumerators";
 import { Rect } from "./types";
+import { DisplayObject } from "pixi.js";
 
 export type AnimationEventData = {
   name: string;
@@ -13,4 +14,8 @@ export type AnimationEventData = {
 export type StyleEventData = {
   style: CSSStyleDeclaration;
   position: Rect;
+};
+
+export type ChildEventData = {
+  element: DisplayObject;
 };

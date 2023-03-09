@@ -1,10 +1,20 @@
 export enum MonitoredAttributes {
+  Id = "id",
   Class = "class",
   Style = "style",
+  Antialias = "antialias",
+  AutoDensity = "auto-density",
+  ClearBeforeRender = "clear-before-render",
+  PowerPreference = "power-preference",
+  PremultipliedAlpha = "premultiplied-alpha",
+  PreserveDrawingBuffer = "preserve-drawing-buffer",
+  Resolution = "resolution",
 }
 
 export enum PixiEvents {
   StyleUpdate = "pixi-style-update",
+  ChildAdded = "pixi-child-added",
+  ChildRemoved = "pixi-child-removed",
 }
 
 export enum AnimationEvents {
@@ -28,4 +38,10 @@ export enum AnimationLoop {
 export enum AnimationDirection {
   Forward = 1,
   Backward = -1,
+}
+
+export enum PowerPreference {
+  Default = "default",
+  HighPerformance = "high-performance",
+  LowPower = "low-power",
 }

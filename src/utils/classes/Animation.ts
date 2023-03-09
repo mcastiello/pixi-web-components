@@ -169,6 +169,7 @@ export class Animation extends EventTarget {
     this.stop();
     this.#speed = 1;
     this.#direction = AnimationDirection.Forward;
+    this.#subscriptions = [];
   }
 
   subscribe(subscription: AnimationSubscription): ClearSubscription {

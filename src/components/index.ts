@@ -1,1 +1,1 @@
-export * from "./PixiBaseComponent";
+export * from "./PixiCanvas";
