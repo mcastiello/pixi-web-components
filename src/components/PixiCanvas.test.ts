@@ -13,6 +13,9 @@ describe("PixiCanvas", () => {
   jest.useFakeTimers();
   beforeEach(() => {
     MockedResizeObserver.mocks.length = 0;
+    Array.from(document.body.children).forEach((child) =>
+      document.body.removeChild(child)
+    );
   });
   test("Create PIXI Renderer when the canvas is added to the DOM", () => {
     const canvas = document.createElement(PixiElements.Canvas) as PixiCanvas;

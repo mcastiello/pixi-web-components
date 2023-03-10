@@ -24,13 +24,17 @@ describe("PixiBaseComponent", () => {
   style.innerHTML = `
   .${className} {
     position: relative;
-    display: block;
     left: ${position};
     top: ${position};
     width: ${size};
     height: ${size};
   }`;
   document.head.append(style);
+  beforeEach(() => {
+    Array.from(document.body.children).forEach((child) =>
+      document.body.removeChild(child)
+    );
+  });
 
   test("Computed styles are calculated when a class is applied", () => {
     const element = document.createElement(tag) as PixiBaseComponent;

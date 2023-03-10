@@ -23,6 +23,9 @@ describe("PixiDisplayObject", () => {
   }
   beforeEach(() => {
     MockedResizeObserver.mocks.length = 0;
+    Array.from(document.body.children).forEach((child) =>
+      document.body.removeChild(child)
+    );
   });
 
   test("Should create a DisplayObject based on the styles", async () => {

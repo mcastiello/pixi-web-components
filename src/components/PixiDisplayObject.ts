@@ -5,8 +5,9 @@ import {
   ChildRemovedEvent,
   parseNumericValue,
   parsePointValue,
+  StyleEvent,
 } from "../utils";
-import { isContainer, MonitoredAttributes, PixiEvents } from "../types";
+import { isContainer, MonitoredAttributes, PixiEvents, Rect } from "../types";
 
 export abstract class PixiDisplayObject<
   PixiElement extends DisplayObject
@@ -36,35 +37,33 @@ export abstract class PixiDisplayObject<
         }
       }
     );
-    this.addEventListener(PixiEvents.StyleUpdate, () => this.reloadStyles());
+    this.addEventListener(
+      PixiEvents.StyleUpdate,
+      ({ detail: { position, style } }: StyleEvent) =>
+        this.reloadStyles(position, style)
+    );
   }
 
   static get observedAttributes() {
     return [MonitoredAttributes.Id, ...super.observedAttributes];
   }
 
-  protected reloadStyles() {
-    const matrix = new DOMMatrix(this.styles.transform);
+  protected reloadStyles(position: Rect, styles: CSSStyleDeclaration) {
+    const matrix = new DOMMatrix(styles.transform);
 
-    matrix.translate(this.position.x, this.position.y);
+    matrix.translate(position.x, position.y);
 
     this.element.transform.setFromMatrix(
       new Matrix(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f)
     );
-    this.element.alpha = parseNumericValue(
-      this.styles.opacity,
-      this.element.alpha
-    );
+    this.element.alpha = parseNumericValue(styles.opacity, this.element.alpha);
     this.element.pivot = parsePointValue(
-      this.styles.transformOrigin,
+      styles.transformOrigin,
       this.element.pivot
     );
-    this.element.zIndex = parseNumericValue(
-      this.styles.zIndex,
-      this.element.zIndex
-    );
+    this.element.zIndex = parseNumericValue(styles.zIndex, this.element.zIndex);
     this.element.visible =
-      this.styles.visibility === "visible" && this.styles.display !== "none";
+      styles.visibility === "visible" && styles.display !== "none";
     this.element.transform.updateLocalTransform();
   }
 
@@ -84,7 +83,7 @@ export abstract class PixiDisplayObject<
   connectedCallback() {
     super.connectedCallback();
     this.dispatchEvent(new ChildAddedEvent(this.element));
-    this.reloadStyles();
+    this.reloadStyles(this.position, this.styles);
   }
 
   disconnectedCallback() {
