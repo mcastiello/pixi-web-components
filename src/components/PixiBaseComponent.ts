@@ -10,6 +10,7 @@ export class PixiBaseComponent extends HTMLElement {
   #animation: Animation;
   #style: CSSStyleDeclaration | undefined;
   #position: Rect | undefined;
+  #resizeObserver: ResizeObserver;
   readonly #notifyStyleUpdate: () => void;
 
   constructor() {
@@ -17,9 +18,12 @@ export class PixiBaseComponent extends HTMLElement {
     this.#notifyStyleUpdate = debounce(() =>
       this.dispatchEvent(new StyleEvent(this))
     );
+
+    this.#resizeObserver = new ResizeObserver(this.#notifyStyleUpdate);
     this.#animation = new Animation("style-animation");
-    this.#animation.addEventListener(AnimationEvents.Frame, () =>
-      this.#notifyStyleUpdate()
+    this.#animation.addEventListener(
+      AnimationEvents.Frame,
+      this.#notifyStyleUpdate
     );
     this.addEventListener("animationstart", () => this.#animation.play());
     this.addEventListener("animationcancel", () => this.#animation.stop());
@@ -40,7 +44,7 @@ export class PixiBaseComponent extends HTMLElement {
     return [MonitoredAttributes.Class, MonitoredAttributes.Style];
   }
 
-  get style(): CSSStyleDeclaration | undefined {
+  get styles(): CSSStyleDeclaration | undefined {
     return this.#style;
   }
 
@@ -48,8 +52,8 @@ export class PixiBaseComponent extends HTMLElement {
     return this.#position;
   }
 
-  attributeChangedCallback(...[name]: [MonitoredAttributes, string, string]) {
-    if (PixiBaseComponent.observedAttributes.includes(name)) {
+  attributeChangedCallback(...args: [MonitoredAttributes, string, string]) {
+    if (PixiBaseComponent.observedAttributes.includes(args[0])) {
       this.#notifyStyleUpdate();
     }
   }
@@ -57,10 +61,12 @@ export class PixiBaseComponent extends HTMLElement {
   connectedCallback() {
     this.#style = getComputedStyle(this);
     this.#position = calculatePosition(this);
+    this.#resizeObserver.observe(this);
   }
 
   disconnectedCallback() {
     this.#style = undefined;
     this.#position = undefined;
+    this.#resizeObserver.unobserve(this);
   }
 }

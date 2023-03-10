@@ -3,19 +3,19 @@ import { PixiBaseComponent } from "./PixiBaseComponent";
 import {
   ChildAddedEvent,
   ChildRemovedEvent,
-  debounce,
   parseNumericValue,
   parsePointValue,
 } from "../utils";
 import { isContainer, MonitoredAttributes, PixiEvents } from "../types";
 
-export class PixiDisplayObject<
+export abstract class PixiDisplayObject<
   PixiElement extends DisplayObject
 > extends PixiBaseComponent {
-  protected readonly element: PixiElement;
+  protected element: PixiElement;
 
-  constructor() {
+  protected constructor(element: PixiElement) {
     super();
+    this.element = element;
     this.addEventListener(PixiEvents.ChildAdded, (event: ChildAddedEvent) => {
       if (isContainer(this.element) && this.element !== event.detail.element) {
         this.element.addChild(event.detail.element);
@@ -36,10 +36,7 @@ export class PixiDisplayObject<
         }
       }
     );
-    this.addEventListener(
-      PixiEvents.StyleUpdate,
-      debounce(() => this.reloadStyles())
-    );
+    this.addEventListener(PixiEvents.StyleUpdate, () => this.reloadStyles());
   }
 
   static get observedAttributes() {
@@ -47,7 +44,7 @@ export class PixiDisplayObject<
   }
 
   protected reloadStyles() {
-    const matrix = new DOMMatrix(this.style.transform);
+    const matrix = new DOMMatrix(this.styles.transform);
 
     matrix.translate(this.position.x, this.position.y);
 
@@ -55,19 +52,20 @@ export class PixiDisplayObject<
       new Matrix(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f)
     );
     this.element.alpha = parseNumericValue(
-      this.style.opacity,
+      this.styles.opacity,
       this.element.alpha
     );
     this.element.pivot = parsePointValue(
-      this.style.transformOrigin,
+      this.styles.transformOrigin,
       this.element.pivot
     );
     this.element.zIndex = parseNumericValue(
-      this.style.zIndex,
+      this.styles.zIndex,
       this.element.zIndex
     );
     this.element.visible =
-      this.style.visibility === "visible" && this.style.display !== "none";
+      this.styles.visibility === "visible" && this.styles.display !== "none";
+    this.element.transform.updateLocalTransform();
   }
 
   attributeChangedCallback(
@@ -86,6 +84,7 @@ export class PixiDisplayObject<
   connectedCallback() {
     super.connectedCallback();
     this.dispatchEvent(new ChildAddedEvent(this.element));
+    this.reloadStyles();
   }
 
   disconnectedCallback() {

@@ -16,10 +16,12 @@ import {
   parseNumericValue,
 } from "../utils";
 
-export class PixiCanvas extends HTMLCanvasElement {
+export class PixiCanvas extends HTMLElement {
   #renderer: Renderer | undefined;
   #stage: Container;
+  #view: HTMLCanvasElement;
   #animation: Animation;
+  #resizeObserver: ResizeObserver;
 
   // Configuration
   #antialias: boolean;
@@ -50,10 +52,9 @@ export class PixiCanvas extends HTMLCanvasElement {
     this.#preserveDrawingBuffer = preserveDrawingBuffer;
     this.#resolution = resolution;
 
+    this.#view = document.createElement("canvas");
     this.#stage = new Container();
     this.#animation = new Animation("renderer");
-
-    this.style.overflow = "hidden";
 
     this.addEventListener(PixiEvents.ChildAdded, (event: ChildAddedEvent) => {
       this.#stage.addChild(event.detail.element);
@@ -68,12 +69,12 @@ export class PixiCanvas extends HTMLCanvasElement {
         event.stopImmediatePropagation();
       }
     );
+
+    this.#resizeObserver = new ResizeObserver(debounce(() => this.#onResize()));
   }
 
   static get observedAttributes() {
     return [
-      MonitoredAttributes.Class,
-      MonitoredAttributes.Style,
       MonitoredAttributes.Antialias,
       MonitoredAttributes.AutoDensity,
       MonitoredAttributes.ClearBeforeRender,
@@ -84,55 +85,65 @@ export class PixiCanvas extends HTMLCanvasElement {
     ];
   }
 
+  get stage() {
+    return this.#stage;
+  }
+
+  get renderer() {
+    return this.#renderer;
+  }
+
+  #onResize() {
+    if (this.#renderer) {
+      const { width, height } = calculatePosition(this);
+      if (this.#renderer.width !== width || this.#renderer.height !== height) {
+        this.#renderer.resize(width, height);
+      }
+    }
+  }
+
   attributeChangedCallback(
     name: MonitoredAttributes,
     oldValue: string,
     newValue: string
   ) {
-    if ([MonitoredAttributes.Class, MonitoredAttributes.Style].includes(name)) {
-      const { width, height } = calculatePosition(this);
-      if (this.#renderer.width !== width || this.#renderer.height !== height) {
-        this.#renderer.resize(width, height);
-      }
-    } else {
-      switch (name) {
-        case MonitoredAttributes.Antialias:
-          this.#antialias = parseBooleanValue(newValue, this.#antialias);
-          break;
-        case MonitoredAttributes.AutoDensity:
-          this.#autoDensity = parseBooleanValue(newValue, this.#autoDensity);
-          break;
-        case MonitoredAttributes.ClearBeforeRender:
-          this.#clearBeforeRender = parseBooleanValue(
-            newValue,
-            this.#clearBeforeRender
-          );
-          break;
-        case MonitoredAttributes.PowerPreference:
-          this.#powerPreference = parseEnumeratedValue(
-            newValue,
-            Object.values(PowerPreference),
-            this.#powerPreference
-          );
-          break;
-        case MonitoredAttributes.PremultipliedAlpha:
-          this.#premultipliedAlpha = parseBooleanValue(
-            newValue,
-            this.#premultipliedAlpha
-          );
-          break;
-        case MonitoredAttributes.PreserveDrawingBuffer:
-          this.#preserveDrawingBuffer = parseBooleanValue(
-            newValue,
-            this.#preserveDrawingBuffer
-          );
-          break;
-        case MonitoredAttributes.Resolution:
-          this.#resolution = parseNumericValue(newValue, this.#resolution);
-          break;
-      }
-      this.#reloadRenderer();
+    switch (name) {
+      case MonitoredAttributes.Antialias:
+        this.#antialias = parseBooleanValue(newValue, this.#antialias);
+        break;
+      case MonitoredAttributes.AutoDensity:
+        this.#autoDensity = parseBooleanValue(newValue, this.#autoDensity);
+        break;
+      case MonitoredAttributes.ClearBeforeRender:
+        this.#clearBeforeRender = parseBooleanValue(
+          newValue,
+          this.#clearBeforeRender
+        );
+        break;
+      case MonitoredAttributes.PowerPreference:
+        this.#powerPreference = parseEnumeratedValue(
+          newValue,
+          Object.values(PowerPreference),
+          this.#powerPreference
+        );
+        break;
+      case MonitoredAttributes.PremultipliedAlpha:
+        this.#premultipliedAlpha = parseBooleanValue(
+          newValue,
+          this.#premultipliedAlpha
+        );
+        break;
+      case MonitoredAttributes.PreserveDrawingBuffer:
+        this.#preserveDrawingBuffer = parseBooleanValue(
+          newValue,
+          this.#preserveDrawingBuffer
+        );
+        break;
+      case MonitoredAttributes.Resolution:
+        this.#resolution = parseNumericValue(newValue, this.#resolution);
+        break;
     }
+    this.#reloadRenderer();
   }
 
   #destroyRenderer() {
@@ -156,7 +167,7 @@ export class PixiCanvas extends HTMLCanvasElement {
       premultipliedAlpha: this.#premultipliedAlpha,
       preserveDrawingBuffer: this.#preserveDrawingBuffer,
       resolution: this.#resolution,
-      view: this,
+      view: this.#view,
       width,
       height,
     });
@@ -168,10 +179,14 @@ export class PixiCanvas extends HTMLCanvasElement {
   });
 
   connectedCallback() {
+    this.prepend(this.#view);
     this.#createRenderer();
+    this.#resizeObserver.observe(this);
   }
 
   disconnectedCallback() {
+    this.removeChild(this.#view);
     this.#destroyRenderer();
+    this.#resizeObserver.unobserve(this);
   }
 }

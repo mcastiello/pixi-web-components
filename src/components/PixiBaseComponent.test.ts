@@ -1,6 +1,7 @@
 import { PixiBaseComponent } from "./PixiBaseComponent";
 import { MonitoredAttributes } from "../types";
 import { Animation } from "../utils";
+import { getMockedResizeObserver } from "../utils/mocks";
 
 jest.useFakeTimers();
 describe("PixiBaseComponent", () => {
@@ -12,6 +13,8 @@ describe("PixiBaseComponent", () => {
   const movePosition = `${movePositionValue}px`;
   const size = `${sizeValue}px`;
   const className = "rect";
+
+  getMockedResizeObserver();
 
   if (!customElements.get(tag)) {
     customElements.define(tag, PixiBaseComponent);
@@ -32,41 +35,41 @@ describe("PixiBaseComponent", () => {
   test("Computed styles are calculated when a class is applied", () => {
     const element = document.createElement(tag) as PixiBaseComponent;
 
-    expect(element.style).toBeUndefined();
+    expect(element.styles).toBeUndefined();
 
     document.body.append(element);
 
-    expect(element.style).not.toBeUndefined();
+    expect(element.styles).not.toBeUndefined();
     expect(element.position).not.toBeUndefined();
-    expect(element.style.left).toEqual("");
-    expect(element.style.top).toEqual("");
-    expect(element.style.width).toEqual("");
-    expect(element.style.height).toEqual("");
+    expect(element.styles.left).toEqual("");
+    expect(element.styles.top).toEqual("");
+    expect(element.styles.width).toEqual("");
+    expect(element.styles.height).toEqual("");
 
     element.setAttribute(MonitoredAttributes.Class, className);
 
     jest.advanceTimersToNextTimer();
 
-    expect(element.style.left).toEqual(position);
-    expect(element.style.top).toEqual(position);
-    expect(element.style.width).toEqual(size);
-    expect(element.style.height).toEqual(size);
+    expect(element.styles.left).toEqual(position);
+    expect(element.styles.top).toEqual(position);
+    expect(element.styles.width).toEqual(size);
+    expect(element.styles.height).toEqual(size);
 
     document.body.removeChild(element);
 
-    expect(element.style).toBeUndefined();
+    expect(element.styles).toBeUndefined();
     expect(element.position).toBeUndefined();
   });
 
   test("Computed styles are calculated when a style is applied", () => {
     const element = document.createElement(tag) as PixiBaseComponent;
 
-    expect(element.style).toBeUndefined();
+    expect(element.styles).toBeUndefined();
 
     document.body.append(element);
 
-    expect(element.style).not.toBeUndefined();
-    expect(element.style.left).toEqual("");
+    expect(element.styles).not.toBeUndefined();
+    expect(element.styles.left).toEqual("");
 
     element.setAttribute(MonitoredAttributes.Class, className);
 
@@ -76,11 +79,11 @@ describe("PixiBaseComponent", () => {
 
     jest.advanceTimersToNextTimer();
 
-    expect(element.style.left).toEqual(movePosition);
+    expect(element.styles.left).toEqual(movePosition);
 
     document.body.removeChild(element);
 
-    expect(element.style).toBeUndefined();
+    expect(element.styles).toBeUndefined();
   });
 
   test("Computed styles are calculated when an animation runs", () => {
@@ -88,11 +91,11 @@ describe("PixiBaseComponent", () => {
     const play = jest.spyOn(Animation.prototype, "play");
     const stop = jest.spyOn(Animation.prototype, "stop");
 
-    expect(element.style).toBeUndefined();
+    expect(element.styles).toBeUndefined();
 
     document.body.append(element);
 
-    expect(element.style).not.toBeUndefined();
+    expect(element.styles).not.toBeUndefined();
 
     element.setAttribute(MonitoredAttributes.Class, className);
 

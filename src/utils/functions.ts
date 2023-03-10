@@ -4,12 +4,14 @@ import { ObservablePoint } from "pixi.js";
 export const debounce = <Arguments extends unknown[]>(
   callback: (...args: Arguments) => void
 ): ((...args: Arguments) => void) => {
-  let animationId: ReturnType<typeof requestAnimationFrame>;
+  let timeoutId: ReturnType<typeof setTimeout>;
   return (...args: Arguments) => {
-    if (animationId) {
-      cancelAnimationFrame(animationId);
+    if (timeoutId) {
+      clearTimeout(timeoutId);
     }
-    animationId = requestAnimationFrame(() => callback(...args));
+    timeoutId = setTimeout(() => {
+      callback(...args);
+    }, 1);
   };
 };
 
@@ -50,7 +52,7 @@ export const parsePointValue = (
   current: ObservablePoint
 ): ObservablePoint => {
   const point = current.clone();
-  const [x = NaN, y = NaN] = value
+  const [x, y = NaN] = value
     .split(" ")
     .map((val) => Number(val.replace("px", "")));
 

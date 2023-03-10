@@ -17,6 +17,11 @@ export enum PixiEvents {
   ChildRemoved = "pixi-child-removed",
 }
 
+export enum PixiElements {
+  Canvas = "pixi-canvas",
+  Container = "pixi-container",
+}
+
 export enum AnimationEvents {
   Start = "animation-started",
   Loop = "animation-loop",
