@@ -1,6 +1,6 @@
 {
   "name": "@mcastiello/pixi-web-components-tween",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Animate Pixi Web Components with tween timelines",
   "author": "mcastiello",
   "license": "MIT",

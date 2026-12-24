@@ -1,6 +1,6 @@
 {
   "name": "@mcastiello/pixi-web-components-spine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Integrate Spine animations with Pixi Web Components",
   "author": "mcastiello",
   "license": "MIT",

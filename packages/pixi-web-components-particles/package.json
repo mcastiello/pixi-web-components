@@ -1,6 +1,6 @@
 {
   "name": "@mcastiello/pixi-web-components-particles",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Integrate particle effects with Pixi Web Components",
   "author": "mcastiello",
   "license": "MIT",
