@@ -1,5 +1,5 @@
 import PixiAnimatedSpriteExample from '../src/examples/pixi-animated-sprite-example.js';
-import PixiAnimatedSpriteColorsExample from '../src/examples/pixi-animated-sprite-colors-example.js';
+import AnimatedColorsExample from '../src/examples/pixi-animated-sprite-colors-example.js';
 import PixiCanvasExample from '../src/examples/pixi-canvas-example.js';
 import PixiContainerExample from '../src/examples/pixi-container-example.js';
 import PixiGraphicsExample from '../src/examples/pixi-graphics-example.js';
@@ -21,78 +21,116 @@ import PixiTweenExample from '../src/examples/pixi-tween-example.js';
 export default { title: 'Components' };
 
 export const PixiAnimatedSprite = {
-  render: () => PixiAnimatedSpriteExample({ height: 200 }),
+  render: () => {
+    return PixiAnimatedSpriteExample({ height: 200 });
+  },
 };
 
 export const PixiAnimatedSpriteColors = {
-  render: () => PixiAnimatedSpriteColorsExample({ height: 200 }),
+  render: () => {
+    return AnimatedColorsExample({ height: 200 });
+  },
 };
 
 export const PixiCanvas = {
-  render: () => PixiCanvasExample(),
+  render: () => {
+    return PixiCanvasExample();
+  },
 };
 
 export const PixiContainer = {
-  render: () => PixiContainerExample(),
+  render: () => {
+    return PixiContainerExample();
+  },
 };
 
 export const PixiGraphics = {
-  render: () => PixiGraphicsExample({ height: 600 }),
+  render: () => {
+    return PixiGraphicsExample({ height: 600 });
+  },
 };
 
 export const CustomPath = {
-  render: () => CustomPathExample({ height: 200 }),
+  render: () => {
+    return CustomPathExample({ height: 200 });
+  },
 };
 
 export const PixiHtmlContainer = {
-  render: () => PixiHtmlContainerExample({ height: 250 }),
+  render: () => {
+    return PixiHtmlContainerExample({ height: 250 });
+  },
 };
 
 export const PixiMask = {
   args: { enabled: true },
-  render: (args) => PixiMaskExample({ height: 150, ...args }),
+  render: (args) => {
+    return PixiMaskExample({ height: 150, ...args });
+  },
 };
 
 export const PixiParticles = {
-  render: () => PixiParticlesExample(),
+  render: () => {
+    return PixiParticlesExample();
+  },
 };
 
 export const PixiRenderTexture = {
-  render: () => PixiRenderTextureExample(),
+  render: () => {
+    return PixiRenderTextureExample();
+  },
 };
 
 export const PixiSpine = {
-  render: () => PixiSpineExample(),
+  render: () => {
+    return PixiSpineExample();
+  },
 };
 
 export const PixiSprite = {
-  render: () => PixiSpriteExample(),
+  render: () => {
+    return PixiSpriteExample();
+  },
 };
 
 export const PixiClickSprite = {
-  render: () => PixiSpriteClickExample(),
+  render: () => {
+    return PixiSpriteClickExample();
+  },
 };
 
 export const PixiText = {
-  render: () => PixiTextExample({ height: 100 }),
+  render: () => {
+    return PixiTextExample({ height: 100 });
+  },
 };
 
 export const PixiScrollingText = {
-  render: () => PixiScrollingTextExample({ height: 100 }),
+  render: () => {
+    return PixiScrollingTextExample({ height: 100 });
+  },
 };
 
 export const PixiAnimatedText = {
-  render: () => PixiAnimatedTextExample({ height: 100 }),
+  render: () => {
+    return PixiAnimatedTextExample({ height: 100 });
+  },
 };
 
 export const PixiTexture = {
-  render: () => PixiTextureExample({ height: 150 }),
+  render: () => {
+    return PixiTextureExample({ height: 150 });
+  },
 };
 
 export const PixiTilingSprite = {
-  render: () => PixiTilingSpriteExample(),
+  render: () => {
+    return PixiTilingSpriteExample();
+  },
 };
 
 export const PixiTween = {
-  render: () => PixiTweenExample(),
+  render: () => {
+    return PixiTweenExample();
+  },
 };

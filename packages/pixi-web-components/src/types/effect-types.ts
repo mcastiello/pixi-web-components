@@ -17,12 +17,12 @@ export enum EffectType {
   Sepia,
   Technicolor,
   ToBGR,
-  Vintage
+  Vintage,
 }
 
 export enum EffectActionType {
   UpdateEffect,
-  RemoveEffect
+  RemoveEffect,
 }
 
 export type EffectValue = {
@@ -44,7 +44,10 @@ export type EffectState = {
 };
 
 export type EffectContextType = {
-  /** Registers a color effect or replaces its settings in the existing application slot. */
+  /**
+   * Registers a color effect or replaces its settings in the existing
+   * application slot.
+   */
   updateEffect: (value: EffectValue) => void;
   /** Removes the color effect identified by the given ID. */
   removeEffect: (id: string) => void;

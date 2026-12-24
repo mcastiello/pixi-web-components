@@ -3,7 +3,10 @@ import * as PIXI from 'pixi.js';
 export type ShapeTextureType = {
   texture?: PIXI.Texture;
   matrix?: PIXI.Matrix;
-  /** Publishes the texture used by the enclosing fill or stroke. Pass undefined to clear it. */
+  /**
+   * Publishes the texture used by the enclosing fill or stroke. Pass undefined
+   * to clear it.
+   */
   setTexture: (texture?: PIXI.Texture) => void;
   /** Updates the transform used to sample a fill or stroke texture. */
   setMatrix: (matrix?: PIXI.Matrix) => void;
@@ -27,18 +30,18 @@ export type ShapeStyleType = {
 export enum LineJoin {
   Miter = 'miter',
   Round = 'round',
-  Bevel = 'bevel'
+  Bevel = 'bevel',
 }
 
 export enum LineCap {
   Butt = 'butt',
   Round = 'round',
-  Square = 'square'
+  Square = 'square',
 }
 
 export enum ShapeAction {
   UpdateShape,
-  RemoveShape
+  RemoveShape,
 }
 
 export type GraphicsState = {
@@ -63,7 +66,7 @@ export enum Shapes {
   Arc,
   ArcCurve,
   BezierCurve,
-  QuadraticCurve
+  QuadraticCurve,
 }
 
 export type ShapeGenericType = {
@@ -103,7 +106,10 @@ export type DrawShapeDefinition = ShapeType & {
 };
 
 export type GraphicsContextType = {
-  /** Registers a shape for drawing or updates the definition already registered under its identifier. */
+  /**
+   * Registers a shape for drawing or updates the definition already registered
+   * under its identifier.
+   */
   drawShape: (definition: DrawShapeDefinition) => void;
   /** Removes the shape associated with the given identifier. */
   removeShape: (id: string) => void;
@@ -139,7 +145,7 @@ export type QuadraticCurveType = ShapeGenericType & {
 };
 
 export type ArcCurveType = QuadraticCurveType & {
-  radius: number
+  radius: number;
 };
 
 export type BezierCurveType = QuadraticCurveType & {
@@ -174,7 +180,10 @@ export type PointProps = Coords & {
 
 export type PointsContextType = {
   points: PIXI.Point[];
-  /** Registers or updates a point by identifier while retaining its position in the sequence. */
+  /**
+   * Registers or updates a point by identifier while retaining its position in
+   * the sequence.
+   */
   addPoint: (id: string, point: Coords) => void;
   /** Removes a point from the active point sequence. */
   removePoint: (id: string) => void;
@@ -187,7 +196,7 @@ export type PointsState = {
 
 export enum PointAction {
   Add,
-  Remove
+  Remove,
 }
 
 export type PointActionType = {

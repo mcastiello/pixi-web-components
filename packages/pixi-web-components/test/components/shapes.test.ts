@@ -3,7 +3,9 @@ import { LineJoin, Shapes } from '../../src';
 import { Circle, Shape, shapeTags } from '../../src/components/shapes';
 
 beforeEach(() => {
-  jest.spyOn(WebGLRenderer.prototype, 'init').mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
+  jest
+    .spyOn(WebGLRenderer.prototype, 'init')
+    .mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
 });
 
 afterEach(() => {
@@ -37,7 +39,10 @@ test('geometry publishes rounded rectangle dimensions and radius', () => {
   const graphics = mountDrawing(rectangle);
 
   expect([...graphics.shapes.values()]).toEqual([
-    expect.objectContaining({ type: Shapes.RoundedRect, params: [1, 2, 80, 30, 4] }),
+    expect.objectContaining({
+      type: Shapes.RoundedRect,
+      params: [1, 2, 80, 30, 4],
+    }),
   ]);
 });
 
@@ -50,9 +55,14 @@ test('point updates a path with the points in registration order', () => {
   polygon.append(first, second);
   const graphics = mountDrawing(polygon);
 
-  expect([...graphics.shapes.values()][0].points).toMatchObject([{ x: 2, y: 4 }, { x: 9, y: 1 }]);
+  expect([...graphics.shapes.values()][0].points).toMatchObject([
+    { x: 2, y: 4 },
+    { x: 9, y: 1 },
+  ]);
   first.remove();
-  expect([...graphics.shapes.values()][0].points).toMatchObject([{ x: 9, y: 1 }]);
+  expect([...graphics.shapes.values()][0].points).toMatchObject([
+    { x: 9, y: 1 },
+  ]);
 });
 
 test('holes registers descendant geometry as a cutout rather than an independent drawing', () => {
@@ -68,7 +78,9 @@ test('holes registers descendant geometry as a cutout rather than an independent
   expect([...graphics.shapes.values()]).toEqual([
     expect.objectContaining({
       type: Shapes.Rect,
-      holes: [expect.objectContaining({ type: Shapes.Circle, params: [7, 9, 4] })],
+      holes: [
+        expect.objectContaining({ type: Shapes.Circle, params: [7, 9, 4] }),
+      ],
     }),
   ]);
 });

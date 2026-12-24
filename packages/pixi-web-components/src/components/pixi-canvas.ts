@@ -36,7 +36,10 @@ const domEvents = {
   [Events.TouchStart]: 'onTouchStart',
 } as const;
 
-/** Owns a Pixi renderer, the root scene, and the frame loop for its descendant elements. */
+/**
+ * Owns a Pixi renderer, the root scene, and the frame loop for its descendant
+ * elements.
+ */
 export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
   readonly view: HTMLCanvasElement;
   readonly stage = new Container();
@@ -56,9 +59,13 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
     this.view.className = 'pixi-render-view';
     this.#scene = createCanvasContext(this, this.stage);
     this.context = this.#scene;
-    if (props) this.props = props;
+    if (props) {
+      this.props = props;
+    }
     for (const [event, callback] of Object.entries(domEvents)) {
-      this.addEventListener(event, (event) => this.props[callback]?.(event));
+      this.addEventListener(event, (event) => {
+        return this.props[callback]?.(event);
+      });
     }
     this.addEventListener('pixi-ready', (event) => {
       this.props.onReady?.((event as CustomEvent<WebGLRenderer>).detail);
@@ -66,11 +73,17 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
   }
 
   /** Keeps this canvas independent of any enclosing scene. */
-  protected get parentContext() { return undefined; }
+  protected get parentContext() {
+    return undefined;
+  }
   /** Returns the renderer after it finishes initialization. */
-  get renderer() { return this.#scene.rendering.renderer; }
+  get renderer() {
+    return this.#scene.rendering.renderer;
+  }
   /** Returns the native Pixi object used by this element. */
-  get element() { return this.stage; }
+  get element() {
+    return this.stage;
+  }
 
   /** Connects the element to its scene and starts its runtime subscriptions. */
   connectedCallback() {
@@ -85,7 +98,9 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
       this.emit('interaction-update', position);
     });
     if (typeof ResizeObserver !== 'undefined') {
-      this.#resizeObserver = new ResizeObserver(() => this.#measureCanvas());
+      this.#resizeObserver = new ResizeObserver(() => {
+        return this.#measureCanvas();
+      });
       this.#resizeObserver.observe(this);
     }
     Ticker.shared.add(this.#tick);
@@ -108,17 +123,35 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
   }
 
   /** Registers a descendant for frame, measurement, and render callbacks. */
-  registerClient(client: SceneClient) { this.#clients.add(client); }
+  registerClient(client: SceneClient) {
+    this.#clients.add(client);
+  }
   /** Removes a descendant from the canvas frame loop. */
-  unregisterClient(client: SceneClient) { this.#clients.delete(client); }
+  unregisterClient(client: SceneClient) {
+    this.#clients.delete(client);
+  }
 
-  /** Updates the rendering size and publishes changes to listeners and dependent elements. */
+  /**
+   * Updates the rendering size and publishes changes to listeners and dependent
+   * elements.
+   */
   #measureCanvas() {
     const rect = this.getBoundingClientRect();
     const multiplier = this.value('retina', false) ? 2 : 1;
-    const width = Math.max(1, Math.round((this.value('width') ?? rect.width) * multiplier));
-    const height = Math.max(1, Math.round((this.value('height') ?? rect.height) * multiplier));
-    if (width === this.#scene.rendering.width && height === this.#scene.rendering.height) return;
+    const width = Math.max(
+      1,
+      Math.round((this.value('width') ?? rect.width) * multiplier),
+    );
+    const height = Math.max(
+      1,
+      Math.round((this.value('height') ?? rect.height) * multiplier),
+    );
+    if (
+      width === this.#scene.rendering.width &&
+      height === this.#scene.rendering.height
+    ) {
+      return;
+    }
     this.#scene.rendering.resize(width, height);
     this.#scene.parent.measure(this.stage, width, height);
     this.props.onResize?.({ width, height });
@@ -140,19 +173,39 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
   #updateLayout() {
     const width = this.value('width');
     const height = this.value('height');
-    this.style.setProperty('--pixi-layout-canvas-width', width === undefined ? '100%' : width + 'px');
-    this.style.setProperty('--pixi-layout-canvas-height', height === undefined ? '100%' : height + 'px');
+    this.style.setProperty(
+      '--pixi-layout-canvas-width',
+      width === undefined ? '100%' : width + 'px',
+    );
+    this.style.setProperty(
+      '--pixi-layout-canvas-height',
+      height === undefined ? '100%' : height + 'px',
+    );
     const overflow = this.value('overflow', Overflow.All);
-    this.style.setProperty('--pixi-layout-overflow-x', overflow === Overflow.None || overflow === Overflow.Vertical ? 'hidden' : 'visible');
-    this.style.setProperty('--pixi-layout-overflow-y', overflow === Overflow.None || overflow === Overflow.Horizontal ? 'hidden' : 'visible');
-    this.view.className = ['pixi-render-view', this.props.className].filter(Boolean).join(' ');
+    this.style.setProperty(
+      '--pixi-layout-overflow-x',
+      overflow === Overflow.None || overflow === Overflow.Vertical
+        ? 'hidden'
+        : 'visible',
+    );
+    this.style.setProperty(
+      '--pixi-layout-overflow-y',
+      overflow === Overflow.None || overflow === Overflow.Horizontal
+        ? 'hidden'
+        : 'visible',
+    );
+    this.view.className = ['pixi-render-view', this.props.className]
+      .filter(Boolean)
+      .join(' ');
     this.#measureCanvas();
   }
 
   /** Synchronizes the stage filter area and configured playback speed. */
   #updateStage() {
     const area = this.props.filterArea;
-    this.stage.filterArea = area ? new Rectangle(area.x, area.y, area.width, area.height) : undefined;
+    this.stage.filterArea = area
+      ? new Rectangle(area.x, area.y, area.width, area.height)
+      : undefined;
     const speed = this.value('speed', 1) ?? 1;
     if (speed !== this.#configuredSpeed) {
       this.#configuredSpeed = speed;
@@ -171,16 +224,23 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
       preserveDrawingBuffer: this.value('preserveDrawingBuffer'),
       resolution: this.value('resolution', 1),
     };
-    // Renderer options require a restart. A background change can update the existing renderer.
+    // Renderer options require a restart. A background change can update the
+    // existing renderer.
     const optionKey = JSON.stringify(options);
     if (this.#running && optionKey !== this.#rendererOptions) {
       this.#rendererOptions = optionKey;
       this.#scene.rendering.disconnect();
-      void this.#scene.rendering.connect({
-        ...options,
-        background: background ?? 0,
-        backgroundAlpha: background === undefined ? 0 : 1,
-      }).then(() => { if (this.#running) this.#updateBackground(); });
+      void this.#scene.rendering
+        .connect({
+          ...options,
+          background: background ?? 0,
+          backgroundAlpha: background === undefined ? 0 : 1,
+        })
+        .then(() => {
+          if (this.#running) {
+            this.#updateBackground();
+          }
+        });
     }
     this.#updateBackground();
   }
@@ -200,21 +260,26 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
         (resources) => {
           this.props.onAllTexturesLoaded?.(resources);
           this.emit('all-textures-loaded', resources);
-        }
+        },
       );
     }
   }
 
   /** Updates the renderer's background color and transparency. */
   #updateBackground() {
-    if (!this.renderer) return;
+    if (!this.renderer) {
+      return;
+    }
     const background = this.value('background');
     this.renderer.background.color = background ?? 0;
     this.renderer.background.alpha = background === undefined ? 0 : 1;
     this.#scene.rendering.update();
   }
 
-  /** Updates scene elements, measures the resulting scene, and draws a frame when needed. */
+  /**
+   * Updates scene elements, measures the resulting scene, and draws a frame
+   * when needed.
+   */
   #tick = (ticker: Ticker) => {
     this.sceneFrame(0);
     this.#measureCanvas();
@@ -226,13 +291,21 @@ export class PixiCanvas extends PixiBaseComponent<PixiCanvasProps> {
       this.emit('update', this.#scene.animation.state);
     }
     // Measure after state updates so collision checks use the current frame's geometry.
-    for (const client of this.#clients) client.sceneFrame(elapsed);
-    for (const client of this.#clients) client.sceneMeasure?.();
-    for (const client of this.#clients) client.sceneCollisions?.();
+    for (const client of this.#clients) {
+      client.sceneFrame(elapsed);
+    }
+    for (const client of this.#clients) {
+      client.sceneMeasure?.();
+    }
+    for (const client of this.#clients) {
+      client.sceneCollisions?.();
+    }
     if (this.#scene.rendering.draw()) {
       this.props.onAfterRender?.();
       this.emit('after-render', this.#scene.rendering.state);
-      for (const client of this.#clients) client.sceneRendered();
+      for (const client of this.#clients) {
+        client.sceneRendered();
+      }
     }
   };
 }

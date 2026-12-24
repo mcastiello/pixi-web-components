@@ -1,4 +1,9 @@
-import { blendMode, colorCurve, numericCurve, spawnShape } from '../src/particle-config';
+import {
+  blendMode,
+  colorCurve,
+  numericCurve,
+  spawnShape,
+} from '../src/particle-config';
 
 test('samples across weighted polygon segments without crossing gaps between chains', () => {
   const random = jest.spyOn(Math, 'random').mockReturnValue(0.5);
@@ -8,8 +13,15 @@ test('samples across weighted polygon segments without crossing gaps between cha
       lifetime: { min: 1, max: 1 },
       spawnType: 'polygonalChain',
       spawnPolygon: [
-        [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 0 }],
-        [{ x: 10, y: 5 }, { x: 13, y: 5 }],
+        [
+          { x: 0, y: 0 },
+          { x: 1, y: 0 },
+          { x: 1, y: 0 },
+        ],
+        [
+          { x: 10, y: 5 },
+          { x: 13, y: 5 },
+        ],
       ],
     });
 

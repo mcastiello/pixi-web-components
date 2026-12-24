@@ -6,17 +6,25 @@ import UseTweenAnimationExample from '../src/examples/use-tween-animation-exampl
 export default { title: 'Helpers' };
 
 export const UseAnimatedEffect = {
-  render: () => UseAnimatedEffectExample(),
+  render: () => {
+    return UseAnimatedEffectExample();
+  },
 };
 
 export const UseAnimatedProgress = {
-  render: () => UseAnimatedProgressExample(),
+  render: () => {
+    return UseAnimatedProgressExample();
+  },
 };
 
 export const UseKeyboard = {
-  render: () => UseKeyboardExample({ height: 400 }),
+  render: () => {
+    return UseKeyboardExample({ height: 400 });
+  },
 };
 
 export const UseTweenAnimation = {
-  render: () => UseTweenAnimationExample(),
+  render: () => {
+    return UseTweenAnimationExample();
+  },
 };

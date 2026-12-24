@@ -1,4 +1,4 @@
-![Pixi Web Components](./docs/public/static/assets/pixi-web-components.png)
+![Pixi Web Components](./docs/public/static/assets/pixi-web-components.svg)
 
 # Pixi Web Components
 

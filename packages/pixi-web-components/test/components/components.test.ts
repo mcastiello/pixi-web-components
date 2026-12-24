@@ -1,9 +1,22 @@
-import { Assets, Container, EventBoundary, FederatedPointerEvent, Texture, WebGLRenderer } from 'pixi.js';
+import {
+  Assets,
+  Container,
+  EventBoundary,
+  FederatedPointerEvent,
+  Texture,
+  WebGLRenderer,
+} from 'pixi.js';
 import { Events, FontWeight } from '../../src';
-import { PixiCanvas, PixiContainer, toPixiTextStyle } from '../../src/components';
+import {
+  PixiCanvas,
+  PixiContainer,
+  toPixiTextStyle,
+} from '../../src/components';
 
 beforeEach(() => {
-  jest.spyOn(WebGLRenderer.prototype, 'init').mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
+  jest
+    .spyOn(WebGLRenderer.prototype, 'init')
+    .mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
 });
 
 afterEach(() => {
@@ -19,7 +32,7 @@ function mountScene(...children: HTMLElement[]): PixiCanvas {
   return canvas;
 }
 
-test('pixi-base-component resolves temporary overrides before properties, attributes, and styles', () => {
+test('resolves scene properties in precedence order', () => {
   const element = document.createElement('pixi-container');
   element.style.setProperty('--pixi-x', '10px');
   element.setAttribute('x', '20');
@@ -75,7 +88,7 @@ test('pixi-display-object transfers a child to the replacement native item', () 
   expect(previous.children).toHaveLength(0);
 });
 
-test('pixi-display-object forwards native events to the latest property callback and a DOM listener', () => {
+test('forwards native events to the latest callback and DOM listener', () => {
   const sprite = document.createElement('pixi-sprite');
   const first = jest.fn();
   const second = jest.fn();
@@ -118,18 +131,75 @@ test('pixi-animated-sprite advances according to elapsed time and frame rate', (
 
 test('pixi-tiling-sprite applies different offsets and scales to each tile axis', () => {
   const tiled = document.createElement('pixi-tiling-sprite');
-  tiled.props = { texture: Texture.WHITE, tileX: 0.25, tileY: 0.5, tileScaleX: 2, tileScaleY: 3 };
+  tiled.props = {
+    texture: Texture.WHITE,
+    tileX: 0.25,
+    tileY: 0.5,
+    tileScaleX: 2,
+    tileScaleY: 3,
+  };
   mountScene(tiled);
 
   expect(tiled.element.tilePosition).toMatchObject({ x: 0.25, y: 0.5 });
   expect(tiled.element.tileScale).toMatchObject({ x: 2, y: 3 });
 });
 
+test('pixi-tiling-sprite fills the scene and follows canvas resizes', () => {
+  const tiled = document.createElement('pixi-tiling-sprite');
+  tiled.props = { texture: Texture.WHITE };
+  const canvas = mountScene(tiled);
+
+  canvas.props = { width: 500, height: 300 };
+  tiled.sceneMeasure();
+  expect(tiled.element).toMatchObject({ width: 500, height: 300 });
+  expect(tiled.element.texture).toBe(Texture.WHITE);
+
+  canvas.props = { width: 720, height: 180 };
+  tiled.sceneMeasure();
+  expect(tiled.element).toMatchObject({ width: 720, height: 180 });
+});
+
+test('pixi-tiling-sprite keeps explicit CSS and attribute sizes through parent resizes', () => {
+  const tiled = document.createElement('pixi-tiling-sprite');
+  tiled.props = { texture: Texture.WHITE };
+  tiled.style.width = '125px';
+  tiled.setAttribute('height', '60');
+  const canvas = mountScene(tiled);
+
+  canvas.props = { width: 500, height: 300 };
+  tiled.sceneMeasure();
+  expect(tiled.element).toMatchObject({ width: 125, height: 60 });
+
+  tiled.style.removeProperty('width');
+  tiled.removeAttribute('height');
+  tiled.refresh();
+  expect(tiled.element).toMatchObject({ width: 500, height: 300 });
+});
+
+test('pixi-tiling-sprite wraps offsets at the scaled texture boundaries', () => {
+  const texture = Texture.WHITE;
+  const tiled = document.createElement('pixi-tiling-sprite');
+  tiled.props = {
+    texture,
+    tileX: 2 * texture.width + 0.25,
+    tileY: -0.5 * texture.height - 0.25,
+    tileScaleX: 2,
+    tileScaleY: 0.5,
+  };
+  mountScene(tiled);
+
+  expect(tiled.element.tilePosition).toMatchObject({ x: 0.25, y: -0.25 });
+});
+
 test('pixi-texture publishes the loaded asset and clears it when disconnected', async () => {
-  jest.spyOn(Assets as { load(source: string): Promise<Texture> }, 'load').mockResolvedValue(Texture.WHITE);
+  jest
+    .spyOn(Assets as { load(source: string): Promise<Texture> }, 'load')
+    .mockResolvedValue(Texture.WHITE);
   const texture = document.createElement('pixi-texture');
   texture.props = { src: 'test-texture.png' };
-  const loaded = new Promise((resolve) => texture.addEventListener('pixi-load', resolve, { once: true }));
+  const loaded = new Promise((resolve) => {
+    return texture.addEventListener('pixi-load', resolve, { once: true });
+  });
   mountScene(texture);
 
   await loaded;
@@ -191,7 +261,13 @@ test('pixi-text applies declared text and maps Pixi-specific text style options'
   text.style.color = 'black';
   mountScene(text);
   expect(text.element.text).toBe('Canvas text');
-  expect(toPixiTextStyle({ fontWeight: FontWeight.Bold, stroke: '#ff0000', strokeThickness: 2 })).toMatchObject({
+  expect(
+    toPixiTextStyle({
+      fontWeight: FontWeight.Bold,
+      stroke: '#ff0000',
+      strokeThickness: 2,
+    }),
+  ).toMatchObject({
     fontWeight: 'bold',
     stroke: { color: '#ff0000', width: 2 },
   });

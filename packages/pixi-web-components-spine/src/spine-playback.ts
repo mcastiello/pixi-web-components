@@ -1,21 +1,49 @@
-import { AnimationStateData, type TrackEntry } from '@esotericsoftware/spine-core';
+import {
+  AnimationStateData,
+  type TrackEntry,
+} from '@esotericsoftware/spine-core';
 import type { Spine } from '@esotericsoftware/spine-pixi-v8';
 
-import type { PixiSpineMix, PixiSpineTrack, PixiSpineTrackEntry } from './props/index.js';
+import type {
+  PixiSpineMix,
+  PixiSpineTrack,
+  PixiSpineTrackEntry,
+} from './props/index.js';
 
 /** Applies the options that belong to a particular native animation entry. */
-function configureEntry(entry: TrackEntry, config: PixiSpineTrackEntry, queued: boolean) {
-  if (config.timeScale !== undefined) entry.timeScale = config.timeScale;
-  if (config.alpha !== undefined) entry.alpha = config.alpha;
-  if (config.reverse !== undefined) entry.reverse = config.reverse;
+function configureEntry(
+  entry: TrackEntry,
+  config: PixiSpineTrackEntry,
+  queued: boolean,
+) {
+  if (config.timeScale !== undefined) {
+    entry.timeScale = config.timeScale;
+  }
+  if (config.alpha !== undefined) {
+    entry.alpha = config.alpha;
+  }
+  if (config.reverse !== undefined) {
+    entry.reverse = config.reverse;
+  }
   if (config.animation !== null && config.mixDuration !== undefined) {
-    if (queued) entry.setMixDuration(config.mixDuration, config.delay ?? 0);
-    else entry.mixDuration = config.mixDuration;
+    if (queued) {
+      entry.setMixDuration(config.mixDuration, config.delay ?? 0);
+    } else {
+      entry.mixDuration = config.mixDuration;
+    }
   }
 }
 
-/** Sets or queues a named animation or an empty entry that mixes back to the setup pose. */
-function applyEntry(spine: Spine, index: number, config: PixiSpineTrackEntry, queued: boolean) {
+/**
+ * Sets or queues a named animation or an empty entry that mixes back to the
+ * setup pose.
+ */
+function applyEntry(
+  spine: Spine,
+  index: number,
+  config: PixiSpineTrackEntry,
+  queued: boolean,
+) {
   if (config.animation === null) {
     const duration = config.mixDuration ?? spine.state.data.defaultMix;
     const entry = queued
@@ -27,7 +55,9 @@ function applyEntry(spine: Spine, index: number, config: PixiSpineTrackEntry, qu
 
   const animation = spine.skeleton.data.findAnimation(config.animation);
   if (!animation) {
-    if (!queued) spine.state.clearTrack(index);
+    if (!queued) {
+      spine.state.clearTrack(index);
+    }
     return;
   }
   const entry = queued
@@ -36,16 +66,36 @@ function applyEntry(spine: Spine, index: number, config: PixiSpineTrackEntry, qu
   configureEntry(entry, config, queued);
 }
 
-/** Compares declared animation options independently of object identity and property order. */
+/**
+ * Compares declared animation options independently of object identity and
+ * property order.
+ */
 function entryKey(entry: PixiSpineTrackEntry) {
-  return [entry.animation, entry.loop, entry.delay, entry.mixDuration, entry.timeScale, entry.alpha, entry.reverse];
+  return [
+    entry.animation,
+    entry.loop,
+    entry.delay,
+    entry.mixDuration,
+    entry.timeScale,
+    entry.alpha,
+    entry.reverse,
+  ];
 }
 
-/** Reconciles only managed track indices and preserves native tracks created through the instance. */
-function reconcileTracks(spine: Spine, previous: Map<number, string>, tracks: readonly PixiSpineTrack[]) {
+/**
+ * Reconciles only managed track indices and preserves native tracks created
+ * through the instance.
+ */
+function reconcileTracks(
+  spine: Spine,
+  previous: Map<number, string>,
+  tracks: readonly PixiSpineTrack[],
+) {
   const next = new Map<number, PixiSpineTrack>();
   for (const track of tracks) {
-    if (Number.isInteger(track.index) && track.index >= 0) next.set(track.index, track);
+    if (Number.isInteger(track.index) && track.index >= 0) {
+      next.set(track.index, track);
+    }
   }
   let changed = false;
   let removed = false;
@@ -58,10 +108,17 @@ function reconcileTracks(spine: Spine, previous: Map<number, string>, tracks: re
     }
   }
   for (const [index, track] of next) {
-    const key = JSON.stringify([entryKey(track), track.queue?.map(entryKey) ?? []]);
-    if (previous.get(index) === key) continue;
+    const key = JSON.stringify([
+      entryKey(track),
+      track.queue?.map(entryKey) ?? [],
+    ]);
+    if (previous.get(index) === key) {
+      continue;
+    }
     applyEntry(spine, index, track, false);
-    for (const entry of track.queue ?? []) applyEntry(spine, index, entry, true);
+    for (const entry of track.queue ?? []) {
+      applyEntry(spine, index, entry, true);
+    }
     previous.set(index, key);
     changed = true;
   }
@@ -71,15 +128,24 @@ function reconcileTracks(spine: Spine, previous: Map<number, string>, tracks: re
   return changed;
 }
 
-/** Copies the native mix data so one component can customize it without changing a shared rig asset. */
-function configureMixes(original: AnimationStateData, defaultMix?: number, mixes?: readonly PixiSpineMix[]) {
+/**
+ * Copies the native mix data so one component can customize it without changing
+ * a shared rig asset.
+ */
+function configureMixes(
+  original: AnimationStateData,
+  defaultMix?: number,
+  mixes?: readonly PixiSpineMix[],
+) {
   const configured = new AnimationStateData(original.skeletonData);
   configured.defaultMix = defaultMix ?? original.defaultMix;
   Object.assign(configured.animationToMixTime, original.animationToMixTime);
   for (const mix of mixes ?? []) {
     const from = configured.skeletonData.findAnimation(mix.from);
     const to = configured.skeletonData.findAnimation(mix.to);
-    if (from && to) configured.setMix(from, to, mix.duration);
+    if (from && to) {
+      configured.setMix(from, to, mix.duration);
+    }
   }
   return configured;
 }
@@ -98,8 +164,15 @@ export function createSpinePlayback(spine: Spine) {
   ) => {
     const nextMixKey = JSON.stringify([defaultMix, mixes]);
     if (mixKey !== nextMixKey) {
-      // Only restore the previous mix data if the component still owns the live setting.
-      if (configuredMixes && originalMixes && spine.state.data === configuredMixes) spine.state.data = originalMixes;
+      // Only restore the previous mix data if the component still owns the live
+      // setting.
+      if (
+        configuredMixes &&
+        originalMixes &&
+        spine.state.data === configuredMixes
+      ) {
+        spine.state.data = originalMixes;
+      }
       originalMixes = spine.state.data;
       configuredMixes = undefined;
       mixKey = nextMixKey;

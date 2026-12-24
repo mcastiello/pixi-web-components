@@ -1,17 +1,92 @@
 <h1>TweenContext</h1>
 
-<div class="introduction">This context is part of the <code class="inline-code">@mcastiello/pixi-web-components-tween</code> and will store the state of the current of the animation and all the controls to handle the animation. It can be installed as follow:<div class="block"><code class="inline-code">npm install @mcastiello/pixi-web-components-tween</code><br />or<br /><code class="inline-code">pnpm add @mcastiello/pixi-web-components-tween</code></div>The context has 2 properties, the first is the <code class="inline-code">state</code>, it can be a number or an object with all numeric properties. Those values will get updated during the animation.<br />The second property is <code class="inline-code">controls</code> and contains all the functions that will allow you to control the animation. Check the table below for a detailed list.</div>
+<div class="introduction">
+  This context is part of the
+  <code class="inline-code">@mcastiello/pixi-web-components-tween</code> and
+  will store the state of the current of the animation and all the controls to
+  handle the animation. It can be installed as follow:
+  <div class="block">
+    <code class="inline-code"
+      >npm install @mcastiello/pixi-web-components-tween</code
+    ><br />or<br /><code class="inline-code"
+      >pnpm add @mcastiello/pixi-web-components-tween</code
+    >
+  </div>
+  The context has 2 properties, the first is the
+  <code class="inline-code">state</code>, it can be a number or an object with
+  all numeric properties. Those values will get updated during the animation.<br />The
+  second property is <code class="inline-code">controls</code> and contains all
+  the functions that will allow you to control the animation. Check the table
+  below for a detailed list.
+</div>
 
 <h2>Tween Controls</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>play</td><td></td><td><code>function</code></td><td><code>(direction?: TweenDirection) =&gt; void</code></td><td>Play the animation once in the requested direction</td></tr>
-    <tr><td>loop</td><td></td><td><code>function</code></td><td><code>(direction?: TweenDirection) =&gt; void</code></td><td>Play the animation in a loop</td></tr>
-    <tr><td>alternate</td><td></td><td><code>function</code></td><td><code>(direction?: TweenDirection) =&gt; void</code></td><td>Play the animation in alternate directions (start/end -&gt; end/start and so on)</td></tr>
-    <tr><td>stop</td><td></td><td><code>function</code></td><td><code>(reset?: boolean) =&gt; void</code></td><td>Stop the animation at the current position. If the <code class="inline-code">reset</code> flag is set to <code class="inline-code">true</code>, the animation is reset to its initial position</td></tr>
-    <tr><td>reverse</td><td></td><td><code>function</code></td><td><code>() =&gt; void</code></td><td>Invert the direction of the animation</td></tr>
-    <tr><td>setTime</td><td></td><td><code>function</code></td><td><code>(time: number) =&gt; void</code></td><td>Set a stopped animation at the requested <code class="inline-code">time</code></td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>play</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>(direction?: TweenDirection) =&gt; void</code></td>
+        <td>Play the animation once in the requested direction</td>
+      </tr>
+      <tr>
+        <td>loop</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>(direction?: TweenDirection) =&gt; void</code></td>
+        <td>Play the animation in a loop</td>
+      </tr>
+      <tr>
+        <td>alternate</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>(direction?: TweenDirection) =&gt; void</code></td>
+        <td>
+          Play the animation in alternate directions (start/end -&gt; end/start
+          and so on)
+        </td>
+      </tr>
+      <tr>
+        <td>stop</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>(reset?: boolean) =&gt; void</code></td>
+        <td>
+          Stop the animation at the current position. If the
+          <code class="inline-code">reset</code> flag is set to
+          <code class="inline-code">true</code>, the animation is reset to its
+          initial position
+        </td>
+      </tr>
+      <tr>
+        <td>reverse</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td>Invert the direction of the animation</td>
+      </tr>
+      <tr>
+        <td>setTime</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>(time: number) =&gt; void</code></td>
+        <td>
+          Set a stopped animation at the requested
+          <code class="inline-code">time</code>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

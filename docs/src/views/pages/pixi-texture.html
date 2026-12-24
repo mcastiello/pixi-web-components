@@ -1,27 +1,85 @@
 <h1>PixiTexture</h1>
 <p><code class="inline-code">&lt;pixi-texture&gt;</code></p>
 
-<div class="introduction">A texture is a reference to an image or graphic asset that can be used as source for a <a class="component-link" href="#/index/components/pixisprite/">PixiSprite</a>, a <a class="component-link" href="#/index/components/pixianimatedsprite/">PixiAnimatedSprite</a>, a <a class="component-link" href="#/index/components/pixitilingsprite/">PixiTilingSprite</a> or a <a class="component-link" href="#/index/components/piximask/">PixiMask</a>. The texture element can be added as a child component to the sprite components and it will trigger an onLoad event when the source image is ready to be displayed.</div>
+<div class="introduction">
+  A texture is a reference to an image or graphic asset that can be used as
+  source for a
+  <a class="component-link" href="#/index/components/pixisprite/">PixiSprite</a
+  >, a
+  <a class="component-link" href="#/index/components/pixianimatedsprite/"
+    >PixiAnimatedSprite</a
+  >, a
+  <a class="component-link" href="#/index/components/pixitilingsprite/"
+    >PixiTilingSprite</a
+  >
+  or a
+  <a class="component-link" href="#/index/components/piximask/">PixiMask</a>.
+  The texture element can be added as a child component to the sprite components
+  and it will trigger an onLoad event when the source image is ready to be
+  displayed.
+</div>
 
-<div class="block"><div class="demo" data-demo="pixi-texture-example" data-height="150"></div></div>
+<div class="block">
+  <div class="demo" data-demo="pixi-texture-example" data-height="150"></div>
+</div>
 
-<div class="block"><pre><code data-code="pixi-texture-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="pixi-texture-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>name</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name or ID of the texture</td></tr>
-    <tr><td>src</td><td>✓</td><td><code>string</code></td><td><code>null</code></td><td>Path to the asset to be loaded</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>name</td>
+        <td></td>
+        <td><code>string</code></td>
+        <td><code>null</code></td>
+        <td>Name or ID of the texture</td>
+      </tr>
+      <tr>
+        <td>src</td>
+        <td>✓</td>
+        <td><code>string</code></td>
+        <td><code>null</code></td>
+        <td>Path to the asset to be loaded</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <h2>Event Callbacks</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>onLoad</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Triggered when the source image is loaded</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>onLoad</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>null</code></td>
+        <td>Triggered when the source image is loaded</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

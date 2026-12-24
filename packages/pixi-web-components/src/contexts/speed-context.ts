@@ -11,15 +11,25 @@ export class SpeedContext extends StoreContext<{ speed: number }> {
   }
 
   /** Returns the active playback multiplier. */
-  get speed() { return this.state.speed; }
+  get speed() {
+    return this.state.speed;
+  }
   /** Doubles playback speed or resumes normal speed if paused. */
-  increase() { this.setSpeed(this.speed > 0 ? this.speed * 2 : 1); }
+  increase() {
+    this.setSpeed(this.speed > 0 ? this.speed * 2 : 1);
+  }
   /** Halves the current playback speed. */
-  decrease() { this.setSpeed(this.speed / 2); }
+  decrease() {
+    this.setSpeed(this.speed / 2);
+  }
   /** Resumes normal playback speed. */
-  play() { this.setSpeed(1); }
+  play() {
+    this.setSpeed(1);
+  }
   /** Stops the scene animation clock. */
-  pause() { this.setSpeed(0); }
+  pause() {
+    this.setSpeed(0);
+  }
   /** Sets a distinct finite, nonnegative playback multiplier. */
   setSpeed(speed: number) {
     if (Number.isFinite(speed) && speed >= 0 && speed !== this.speed) {

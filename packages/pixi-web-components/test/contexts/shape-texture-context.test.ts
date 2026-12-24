@@ -4,7 +4,10 @@ import '../../src/index.js';
 
 test('retains the current texture when an older contributor disconnects', () => {
   const changed = jest.fn();
-  const style = new ShapeTextureContext(document.createElement('pixi-canvas'), changed);
+  const style = new ShapeTextureContext(
+    document.createElement('pixi-canvas'),
+    changed,
+  );
   const first = {};
   const second = {};
   const matrix = new Matrix();

@@ -8,26 +8,38 @@ import SpeedContextExample from '../src/examples/speed-context-example.js';
 export default { title: 'Contexts' };
 
 export const AnimationContext = {
-  render: () => AnimationContextExample(),
+  render: () => {
+    return AnimationContextExample();
+  },
 };
 
 export const ImpactContext = {
-  render: () => ImpactContextExample({ height: 150 }),
+  render: () => {
+    return ImpactContextExample({ height: 150 });
+  },
 };
 
 export const ParentContext = {
-  render: () => ParentContextExample(),
+  render: () => {
+    return ParentContextExample();
+  },
 };
 
 export const PointerContext = {
-  render: () => PointerContextExample(),
+  render: () => {
+    return PointerContextExample();
+  },
 };
 
 export const RenderingContext = {
   args: { retina: false },
-  render: (args) => RenderingContextExample(args),
+  render: (args) => {
+    return RenderingContextExample(args);
+  },
 };
 
 export const SpeedContext = {
-  render: () => SpeedContextExample(),
+  render: () => {
+    return SpeedContextExample();
+  },
 };

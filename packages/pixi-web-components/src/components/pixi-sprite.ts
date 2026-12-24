@@ -5,8 +5,10 @@ import { updateGraphicsProps, updateSpriteProps } from '../utils/properties.js';
 import { PixiDisplayObject } from './pixi-display-object.js';
 
 /** Displays a source texture and positions it relative to the parent scene. */
-export class PixiSprite<Item extends Sprite = Sprite, Props extends PixiSpriteProps = PixiSpriteProps>
-  extends PixiDisplayObject<Item, Props> {
+export class PixiSprite<
+  Item extends Sprite = Sprite,
+  Props extends PixiSpriteProps = PixiSpriteProps,
+> extends PixiDisplayObject<Item, Props> {
   #unsubscribe?: () => void;
 
   /** Initializes the element with a new sprite or a supplied sprite. */
@@ -17,7 +19,9 @@ export class PixiSprite<Item extends Sprite = Sprite, Props extends PixiSpritePr
   /** Connects the element to its scene and starts its runtime subscriptions. */
   connectedCallback() {
     super.connectedCallback();
-    this.#unsubscribe = this.incomingContext?.texture.subscribe(() => this.applyProps());
+    this.#unsubscribe = this.incomingContext?.texture.subscribe(() => {
+      return this.applyProps();
+    });
   }
 
   /** Clears the element's subscriptions and scene resources when it is removed. */
@@ -29,9 +33,18 @@ export class PixiSprite<Item extends Sprite = Sprite, Props extends PixiSpritePr
   /** Applies the current declarative properties to the scene. */
   protected applyProps() {
     const source = this.value('texture');
-    const texture = this.incomingContext?.texture.loadedTexture(source) ?? (source instanceof Texture ? source : undefined);
-    if (texture && this.element.texture !== texture) this.element.texture = texture;
-    else if (!source && this.resetEmptyTexture && this.element.texture !== Texture.EMPTY) this.element.texture = Texture.EMPTY;
+    const texture =
+      this.incomingContext?.texture.loadedTexture(source) ??
+      (source instanceof Texture ? source : undefined);
+    if (texture && this.element.texture !== texture) {
+      this.element.texture = texture;
+    } else if (
+      !source &&
+      this.resetEmptyTexture &&
+      this.element.texture !== Texture.EMPTY
+    ) {
+      this.element.texture = Texture.EMPTY;
+    }
     super.applyProps();
     updateSpriteProps(this.element, {
       anchorX: this.value('alignX') ?? this.value('anchorX', 0),
@@ -46,15 +59,21 @@ export class PixiSprite<Item extends Sprite = Sprite, Props extends PixiSpritePr
   }
 
   /** Indicates whether removing the source clears the current texture. */
-  protected get resetEmptyTexture() { return true; }
+  protected get resetEmptyTexture() {
+    return true;
+  }
 
   /** Positions the sprite relative to the parent's measured dimensions. */
   private align() {
     const parent = this.incomingContext?.parent;
     const alignX = this.value('alignX');
     const alignY = this.value('alignY');
-    if (parent && alignX !== undefined) this.element.x = parent.width * alignX + (this.value('x', 0) ?? 0);
-    if (parent && alignY !== undefined) this.element.y = parent.height * alignY + (this.value('y', 0) ?? 0);
+    if (parent && alignX !== undefined) {
+      this.element.x = parent.width * alignX + (this.value('x', 0) ?? 0);
+    }
+    if (parent && alignY !== undefined) {
+      this.element.y = parent.height * alignY + (this.value('y', 0) ?? 0);
+    }
   }
 
   /** Synchronizes the element with the measured scene geometry. */

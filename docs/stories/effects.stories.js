@@ -22,95 +22,133 @@ export default { title: 'Effects' };
 
 export const BlackAndWhiteEffect = {
   args: { enabled: true },
-  render: (args) => BlackAndWhiteEffectExample(args),
+  render: (args) => {
+    return BlackAndWhiteEffectExample(args);
+  },
 };
 
 export const BrightnessEffect = {
   args: { enabled: true },
-  render: (args) => BrightnessEffectExample(args),
+  render: (args) => {
+    return BrightnessEffectExample(args);
+  },
 };
 
 export const BrowniEffect = {
   args: { enabled: true },
-  render: (args) => BrowniEffectExample(args),
+  render: (args) => {
+    return BrowniEffectExample(args);
+  },
 };
 
 export const ColorToneEffect = {
   args: { enabled: true },
-  render: (args) => ColorToneEffectExample(args),
+  render: (args) => {
+    return ColorToneEffectExample(args);
+  },
 };
 
 export const ContrastEffect = {
   args: { enabled: true },
-  render: (args) => ContrastEffectExample(args),
+  render: (args) => {
+    return ContrastEffectExample(args);
+  },
 };
 
 export const DesaturateEffect = {
   args: { enabled: true },
-  render: (args) => DesaturateEffectExample(args),
+  render: (args) => {
+    return DesaturateEffectExample(args);
+  },
 };
 
 export const GreyScaleEffect = {
   args: { enabled: true },
-  render: (args) => GreyScaleEffectExample(args),
+  render: (args) => {
+    return GreyScaleEffectExample(args);
+  },
 };
 
 export const HueEffect = {
   args: { enabled: true },
-  render: (args) => HueEffectExample(args),
+  render: (args) => {
+    return HueEffectExample(args);
+  },
 };
 
 export const KodachromeEffect = {
   args: { enabled: true },
-  render: (args) => KodachromeEffectExample(args),
+  render: (args) => {
+    return KodachromeEffectExample(args);
+  },
 };
 
 export const LsdEffect = {
   args: { enabled: true },
-  render: (args) => LsdEffectExample(args),
+  render: (args) => {
+    return LsdEffectExample(args);
+  },
 };
 
 export const NegativeEffect = {
   args: { enabled: true },
-  render: (args) => NegativeEffectExample(args),
+  render: (args) => {
+    return NegativeEffectExample(args);
+  },
 };
 
 export const NightEffect = {
   args: { enabled: true },
-  render: (args) => NightEffectExample(args),
+  render: (args) => {
+    return NightEffectExample(args);
+  },
 };
 
 export const PolaroidEffect = {
   args: { enabled: true },
-  render: (args) => PolaroidEffectExample(args),
+  render: (args) => {
+    return PolaroidEffectExample(args);
+  },
 };
 
 export const PredatorEffect = {
   args: { enabled: true },
-  render: (args) => PredatorEffectExample(args),
+  render: (args) => {
+    return PredatorEffectExample(args);
+  },
 };
 
 export const SaturateEffect = {
   args: { enabled: true },
-  render: (args) => SaturateEffectExample(args),
+  render: (args) => {
+    return SaturateEffectExample(args);
+  },
 };
 
 export const SepiaEffect = {
   args: { enabled: true },
-  render: (args) => SepiaEffectExample(args),
+  render: (args) => {
+    return SepiaEffectExample(args);
+  },
 };
 
 export const TechnicolorEffect = {
   args: { enabled: true },
-  render: (args) => TechnicolorEffectExample(args),
+  render: (args) => {
+    return TechnicolorEffectExample(args);
+  },
 };
 
 export const ToBGREffect = {
   args: { enabled: true },
-  render: (args) => ToBGREffectExample(args),
+  render: (args) => {
+    return ToBGREffectExample(args);
+  },
 };
 
 export const VintageEffect = {
   args: { enabled: true },
-  render: (args) => VintageEffectExample(args),
+  render: (args) => {
+    return VintageEffectExample(args);
+  },
 };

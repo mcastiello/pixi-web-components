@@ -1,6 +1,9 @@
 import { GenericEventType } from './generic-event-types.js';
 
-/** Handles a Pixi or DOM event. The arguments depend on the event that invokes the callback. */
+/**
+ * Handles a Pixi or DOM event. The arguments depend on the event that invokes
+ * the callback.
+ */
 export type EventListener = (...args: any[]) => void;
 
 export type EventsType = GenericEventType;
@@ -34,5 +37,5 @@ export enum Events {
   TouchStart = 'touchstart',
   Added = 'added',
   Removed = 'removed',
-  ChildAdded = 'childAdded'
+  ChildAdded = 'childAdded',
 }

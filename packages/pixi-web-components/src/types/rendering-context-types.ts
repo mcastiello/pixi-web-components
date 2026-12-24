@@ -7,13 +7,20 @@ export type RenderingContextType = {
   height: number;
   stage: PIXI.Container;
   renderId: number;
-  /** Renders a container into a texture of the requested dimensions. Returns undefined until a renderer is available. */
-  getTexture: <T extends PIXI.Container>(container: T, width: number, height: number) => PIXI.RenderTexture | undefined;
+  /**
+   * Renders a container into a texture of the requested dimensions. Returns
+   * undefined until a renderer is available.
+   */
+  getTexture: <T extends PIXI.Container>(
+    container: T,
+    width: number,
+    height: number,
+  ) => PIXI.RenderTexture | undefined;
 };
 
 export enum RenderingContextAction {
   Update,
-  Render
+  Render,
 }
 
 export type RenderingContextState = {

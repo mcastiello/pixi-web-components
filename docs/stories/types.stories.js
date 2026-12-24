@@ -4,5 +4,7 @@ export default { title: 'Types' };
 
 export const Area = {
   args: { enabled: true },
-  render: (args) => AreaExample(args),
+  render: (args) => {
+    return AreaExample(args);
+  },
 };

@@ -4,7 +4,10 @@ import { PixiFilter, type PixiFilterOptions } from './pixi-filter.js';
 import type { BlurFilterProps } from '../props/index.js';
 
 /** Applies a configurable blur to the parent display object. */
-export class BlurFilter extends PixiFilter<NativeBlurFilter, BlurFilterProps & PixiFilterOptions<NativeBlurFilter>> {
+export class BlurFilter extends PixiFilter<
+  NativeBlurFilter,
+  BlurFilterProps & PixiFilterOptions<NativeBlurFilter>
+> {
   /** Reuses the supplied native filter or creates the element's default filter. */
   protected createFilter(): NativeBlurFilter {
     return this.props.item ?? new NativeBlurFilter({ legacy: true });

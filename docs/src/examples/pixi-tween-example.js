@@ -9,9 +9,16 @@ export default function PixiTweenExample({ height = 300 } = {}) {
     ease: Easing.BounceOut,
   });
   bounce.targets = { y: 220 };
-  const travel = createSceneElement('pixi-tween', { state: TweenState.Loop, duration: 2000, ease: Easing.Linear });
+  const travel = createSceneElement('pixi-tween', {
+    state: TweenState.Loop,
+    duration: 2000,
+    ease: Easing.Linear,
+  });
   travel.targets = { x: 600, rotation: Math.PI * 2 };
-  const tint = createSceneElement('pixi-tween', { state: TweenState.Alternate, duration: 5000 });
+  const tint = createSceneElement('pixi-tween', {
+    state: TweenState.Alternate,
+    duration: 5000,
+  });
   tint.targets = { rotation: 360 };
 
   return createSceneElement(
@@ -40,7 +47,11 @@ export default function PixiTweenExample({ height = 300 } = {}) {
           ),
         ),
       ),
-      createSceneElement('pixi-color-matrix-filter', {}, createSceneElement('pixi-hue-effect', { rotation: 0 }, tint)),
+      createSceneElement(
+        'pixi-color-matrix-filter',
+        {},
+        createSceneElement('pixi-hue-effect', { rotation: 0 }, tint),
+      ),
     ),
   );
 }

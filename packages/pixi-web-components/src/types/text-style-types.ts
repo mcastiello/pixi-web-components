@@ -3,12 +3,12 @@ import { LineJoin } from './graphics-types.js';
 export enum TextAlign {
   Left = 'left',
   Center = 'center',
-  Right = 'right'
+  Right = 'right',
 }
 
 export enum TextGradient {
   LinearVertical,
-  LinearHorizontal
+  LinearHorizontal,
 }
 
 export enum TextBaseline {
@@ -17,24 +17,24 @@ export enum TextBaseline {
   Hanging = 'hanging',
   Middle = 'middle',
   Ideographic = 'ideographic',
-  Bottom = 'bottom'
+  Bottom = 'bottom',
 }
 
 export enum TextWhiteLine {
   Normal = 'normal',
   Pre = 'pre',
-  PreLine = 'pre-line'
+  PreLine = 'pre-line',
 }
 
 export enum FontStyle {
   Normal = 'normal',
   Italic = 'italic',
-  Oblique = 'oblique'
+  Oblique = 'oblique',
 }
 
 export enum FontVariant {
   Normal = 'normal',
-  SmallCaps = 'small-caps'
+  SmallCaps = 'small-caps',
 }
 
 export enum FontWeight {
@@ -50,7 +50,7 @@ export enum FontWeight {
   W600 = '600',
   W700 = '700',
   W800 = '800',
-  W900 = '900'
+  W900 = '900',
 }
 
 export type TextStyle = {
@@ -114,5 +114,5 @@ export const defaultTextStyle: TextStyle = {
   whiteSpace: TextWhiteLine.Pre,
   wordWrap: false,
   wordWrapWidth: 100,
-  leading: 0
+  leading: 0,
 };

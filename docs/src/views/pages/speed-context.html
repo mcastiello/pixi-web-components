@@ -1,21 +1,75 @@
 <h1>SpeedContext</h1>
 
-<div class="introduction">Read and change playback speed through <code class="inline-code">canvas.context.speed</code>. Use the controls below to slow down, pause, or speed up the animation.</div>
+<div class="introduction">
+  Read and change playback speed through
+  <code class="inline-code">canvas.context.speed</code>. Use the controls below
+  to slow down, pause, or speed up the animation.
+</div>
 
-<div class="block"><div class="demo" data-demo="speed-context-example" data-height="300"></div></div>
+<div class="block">
+  <div class="demo" data-demo="speed-context-example" data-height="300"></div>
+</div>
 
-<div class="block"><pre><code data-code="speed-context-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="speed-context-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>speed</td><td>✓</td><td><code>number</code></td><td><code>1</code></td><td>Current speed of the animation</td></tr>
-    <tr><td>increase</td><td>✓</td><td><code>function</code></td><td><code>() =&gt; void</code></td><td>Double the current speed</td></tr>
-    <tr><td>decrease</td><td>✓</td><td><code>function</code></td><td><code>() =&gt; void</code></td><td>Halve the current speed</td></tr>
-    <tr><td>play</td><td>✓</td><td><code>function</code></td><td><code>() =&gt; void</code></td><td>Reset the current speed to 1</td></tr>
-    <tr><td>pause</td><td>✓</td><td><code>function</code></td><td><code>() =&gt; void</code></td><td>Set the current speed to 0</td></tr>
-    <tr><td>setSpeed</td><td>✓</td><td><code>function</code></td><td><code>(speed: number) =&gt; void</code></td><td>Set the speed to a specific value</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>speed</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>1</code></td>
+        <td>Current speed of the animation</td>
+      </tr>
+      <tr>
+        <td>increase</td>
+        <td>✓</td>
+        <td><code>function</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td>Double the current speed</td>
+      </tr>
+      <tr>
+        <td>decrease</td>
+        <td>✓</td>
+        <td><code>function</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td>Halve the current speed</td>
+      </tr>
+      <tr>
+        <td>play</td>
+        <td>✓</td>
+        <td><code>function</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td>Reset the current speed to 1</td>
+      </tr>
+      <tr>
+        <td>pause</td>
+        <td>✓</td>
+        <td><code>function</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td>Set the current speed to 0</td>
+      </tr>
+      <tr>
+        <td>setSpeed</td>
+        <td>✓</td>
+        <td><code>function</code></td>
+        <td><code>(speed: number) =&gt; void</code></td>
+        <td>Set the speed to a specific value</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

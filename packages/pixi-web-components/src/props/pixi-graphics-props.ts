@@ -1,4 +1,10 @@
-import { BlendModes, GenericEventType, GenericType, ImpactType, PropValue } from '../types/index.js';
+import {
+  BlendModes,
+  GenericEventType,
+  GenericType,
+  ImpactType,
+  PropValue,
+} from '../types/index.js';
 
 export type GraphicsPropsType = {
   blendMode?: BlendModes;
@@ -7,9 +13,12 @@ export type GraphicsPropsType = {
 
 export enum GraphicsProps {
   BlendMode = 'blendMode',
-  Tint = 'tint'
+  Tint = 'tint',
 }
 
 export type GraphicsPropsMap = Map<GraphicsProps, PropValue>;
 
-export type PixiGraphicsProps = GenericType & GenericEventType & ImpactType & GraphicsPropsType;
+export type PixiGraphicsProps = GenericType &
+  GenericEventType &
+  ImpactType &
+  GraphicsPropsType;

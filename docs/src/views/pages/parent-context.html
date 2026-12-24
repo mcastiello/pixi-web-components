@@ -1,23 +1,93 @@
 <h1>ParentContext</h1>
 
-<div class="introduction">The parent context exposes the containing Pixi object to nested custom elements. Read it through <code class="inline-code">element.context.parent</code>. This example positions a ship relative to the nested scene.</div>
+<div class="introduction">
+  The parent context exposes the containing Pixi object to nested custom
+  elements. Read it through
+  <code class="inline-code">element.context.parent</code>. This example
+  positions a ship relative to the nested scene.
+</div>
 
-<div class="block"><div class="demo" data-demo="parent-context-example" data-height="300"></div></div>
+<div class="block">
+  <div class="demo" data-demo="parent-context-example" data-height="300"></div>
+</div>
 
-<div class="block"><pre><code data-code="parent-context-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="parent-context-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>x</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Relative position from the left border of the parent container</td></tr>
-    <tr><td>y</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Relative position from the top border of the parent container</td></tr>
-    <tr><td>width</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Computed width of the element</td></tr>
-    <tr><td>height</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Computed height of the element</td></tr>
-    <tr><td>left</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>X axis adjustment to compensate for anchor position</td></tr>
-    <tr><td>top</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Y axis adjustment to compensate for anchor position</td></tr>
-    <tr><td>transform</td><td></td><td><code>number[]</code></td><td><code>[1, 0, 0, 1, 0, 0]</code></td><td>Global transform matrix that defines position, scale and rotation within the context of the main scene</td></tr>
-    <tr><td>parent</td><td>✓</td><td><code>PIXI.Container</code></td><td><code>null</code></td><td>Reference to the PIXI object used as parent element</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>x</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Relative position from the left border of the parent container</td>
+      </tr>
+      <tr>
+        <td>y</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Relative position from the top border of the parent container</td>
+      </tr>
+      <tr>
+        <td>width</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Computed width of the element</td>
+      </tr>
+      <tr>
+        <td>height</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Computed height of the element</td>
+      </tr>
+      <tr>
+        <td>left</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>X axis adjustment to compensate for anchor position</td>
+      </tr>
+      <tr>
+        <td>top</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Y axis adjustment to compensate for anchor position</td>
+      </tr>
+      <tr>
+        <td>transform</td>
+        <td></td>
+        <td><code>number[]</code></td>
+        <td><code>[1, 0, 0, 1, 0, 0]</code></td>
+        <td>
+          Global transform matrix that defines position, scale and rotation
+          within the context of the main scene
+        </td>
+      </tr>
+      <tr>
+        <td>parent</td>
+        <td>✓</td>
+        <td><code>PIXI.Container</code></td>
+        <td><code>null</code></td>
+        <td>Reference to the PIXI object used as parent element</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

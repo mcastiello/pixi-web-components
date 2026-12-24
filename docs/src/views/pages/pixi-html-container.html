@@ -1,18 +1,66 @@
 <h1>PixiHtmlContainer</h1>
 <p><code class="inline-code">&lt;pixi-html-container&gt;</code></p>
 
-<div class="introduction">The <code class="inline-code">PixiHtmlContainer</code> creates a <code class="inline-code">DIV</code> element that matches in size, position and transform matrix to the parent Pixi element. This allow to have HTML content that hover on a graphic object. It&#39;s a simple way to mix different content types if, for example, you want to create a tooltip, a balloon or just have text context rendered in the HTML dom without using WebGL resources.</div>
+<div class="introduction">
+  The <code class="inline-code">PixiHtmlContainer</code> creates a
+  <code class="inline-code">DIV</code> element that matches in size, position
+  and transform matrix to the parent Pixi element. This allow to have HTML
+  content that hover on a graphic object. It&#39;s a simple way to mix different
+  content types if, for example, you want to create a tooltip, a balloon or just
+  have text context rendered in the HTML dom without using WebGL resources.
+</div>
 
-<div class="block"><div class="demo" data-demo="pixi-html-container-example" data-height="250"></div></div>
+<div class="block">
+  <div
+    class="demo"
+    data-demo="pixi-html-container-example"
+    data-height="250"
+  ></div>
+</div>
 
-<div class="block"><pre><code data-code="pixi-html-container-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="pixi-html-container-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>id</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name or ID that will be assigned to the <code class="inline-code">DIV</code> element</td></tr>
-    <tr><td>overflow</td><td></td><td><code><a class="component-link" href="#/index/types/overflow/">Overflow</a></code></td><td><code>Overflow.All</code></td><td>Whether HTML children should be seen if they overflow their container</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>id</td>
+        <td></td>
+        <td><code>string</code></td>
+        <td><code>null</code></td>
+        <td>
+          Name or ID that will be assigned to the
+          <code class="inline-code">DIV</code> element
+        </td>
+      </tr>
+      <tr>
+        <td>overflow</td>
+        <td></td>
+        <td>
+          <code
+            ><a class="component-link" href="#/index/types/overflow/"
+              >Overflow</a
+            ></code
+          >
+        </td>
+        <td><code>Overflow.All</code></td>
+        <td>
+          Whether HTML children should be seen if they overflow their container
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

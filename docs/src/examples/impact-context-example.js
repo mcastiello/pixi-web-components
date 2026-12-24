@@ -20,7 +20,11 @@ function createBall(color, align, initialDirection) {
       createSceneElement(
         'pixi-graphics',
         {},
-        createSceneElement('pixi-circle', { radius: 40, x: 40, y: 40 }, createSceneElement('pixi-fill-style', { color })),
+        createSceneElement(
+          'pixi-circle',
+          { radius: 40, x: 40, y: 40 },
+          createSceneElement('pixi-fill-style', { color }),
+        ),
       ),
     ),
   );
@@ -29,7 +33,9 @@ function createBall(color, align, initialDirection) {
     /** Advances the ball by one step and checks the starting boundary. */
     move() {
       x += direction;
-      if (x === -initialDirection) direction *= -1;
+      if (x === -initialDirection) {
+        direction *= -1;
+      }
       updateProps(sprite, { x });
     },
   };
@@ -39,7 +45,12 @@ function createBall(color, align, initialDirection) {
 export default function ImpactContextExample({ height = 300 } = {}) {
   const left = createBall(0xff0000, 0, 1);
   const right = createBall(0x00ff00, 1, -1);
-  const canvas = createSceneElement('pixi-canvas', { width: 350, height }, left.sprite, right.sprite);
+  const canvas = createSceneElement(
+    'pixi-canvas',
+    { width: 350, height },
+    left.sprite,
+    right.sprite,
+  );
   canvas.context.animation.subscribe(() => {
     left.move();
     right.move();

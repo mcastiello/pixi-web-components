@@ -14,8 +14,21 @@ import { ShapeTextureContext } from './shape-texture-context.js';
 import { SpeedContext } from './speed-context.js';
 import { TextureContext } from './texture-context.js';
 
-export { AnimationContext, EffectContext, GraphicsContext, ImpactContext, ParentContext, PointerContext, PointsContext,
-  PropsContext, RenderingContext, ShapeStyleContext, ShapeTextureContext, SpeedContext, TextureContext };
+export {
+  AnimationContext,
+  EffectContext,
+  GraphicsContext,
+  ImpactContext,
+  ParentContext,
+  PointerContext,
+  PointsContext,
+  PropsContext,
+  RenderingContext,
+  ShapeStyleContext,
+  ShapeTextureContext,
+  SpeedContext,
+  TextureContext,
+};
 export { initialSpeedState } from './speed-context.js';
 export { StoreContext } from './store-context.js';
 
@@ -36,8 +49,14 @@ export type PixiContext = {
   [extension: string]: unknown;
 };
 
-/** Creates the root context instances shared by the canvas and its scene descendants. */
-export function createCanvasContext(canvas: PixiCanvas, stage: Container): PixiContext {
+/**
+ * Creates the root context instances shared by the canvas and its scene
+ * descendants.
+ */
+export function createCanvasContext(
+  canvas: PixiCanvas,
+  stage: Container,
+): PixiContext {
   return {
     animation: new AnimationContext(canvas),
     effect: new EffectContext(canvas),
@@ -46,7 +65,9 @@ export function createCanvasContext(canvas: PixiCanvas, stage: Container): PixiC
     parent: new ParentContext(canvas, stage),
     pointer: new PointerContext(canvas),
     points: new PointsContext(canvas),
-    props: new PropsContext(canvas, (owner, values) => canvas.setPropOverrides(owner, values)),
+    props: new PropsContext(canvas, (owner, values) => {
+      return canvas.setPropOverrides(owner, values);
+    }),
     rendering: new RenderingContext(canvas, stage),
     shapeStyle: new ShapeStyleContext(canvas),
     shapeTexture: new ShapeTextureContext(canvas),

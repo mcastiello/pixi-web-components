@@ -12,8 +12,11 @@ export default function SpeedContextExample(options) {
   });
   let running = true;
   const toggle = createButton('Pause', () => {
-    if (running) speed.pause();
-    else speed.play();
+    if (running) {
+      speed.pause();
+    } else {
+      speed.play();
+    }
     running = !running;
     toggle.textContent = running ? 'Pause' : 'Play';
   });
@@ -21,9 +24,13 @@ export default function SpeedContextExample(options) {
     canvas,
     createControls(
       readout,
-      createButton('Slower', () => speed.decrease()),
+      createButton('Slower', () => {
+        return speed.decrease();
+      }),
       toggle,
-      createButton('Faster', () => speed.increase()),
+      createButton('Faster', () => {
+        return speed.increase();
+      }),
     ),
   );
 }

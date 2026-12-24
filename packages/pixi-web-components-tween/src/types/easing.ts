@@ -46,7 +46,7 @@ export enum Easing {
   Steps,
   StrongIn,
   StrongOut,
-  StrongInOut
+  StrongInOut,
 }
 
 export type EasingParams = number[] | string[];

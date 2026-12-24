@@ -17,61 +17,91 @@ import StarExample from '../src/examples/star-example.js';
 export default { title: 'Graphics' };
 
 export const Arc = {
-  render: () => ArcExample({ height: 250 }),
+  render: () => {
+    return ArcExample({ height: 250 });
+  },
 };
 
 export const ArcCurve = {
-  render: () => ArcCurveExample({ height: 200 }),
+  render: () => {
+    return ArcCurveExample({ height: 200 });
+  },
 };
 
 export const BezierCurve = {
-  render: () => BezierCurveExample({ height: 250 }),
+  render: () => {
+    return BezierCurveExample({ height: 250 });
+  },
 };
 
 export const Circle = {
-  render: () => CircleExample({ height: 250 }),
+  render: () => {
+    return CircleExample({ height: 250 });
+  },
 };
 
 export const Ellipse = {
-  render: () => EllipseExample({ height: 250 }),
+  render: () => {
+    return EllipseExample({ height: 250 });
+  },
 };
 
 export const FillStyle = {
-  render: () => FillStyleExample({ height: 200 }),
+  render: () => {
+    return FillStyleExample({ height: 200 });
+  },
 };
 
 export const Holes = {
-  render: () => HolesExample({ height: 200 }),
+  render: () => {
+    return HolesExample({ height: 200 });
+  },
 };
 
 export const LineStyle = {
-  render: () => LineStyleExample({ height: 200 }),
+  render: () => {
+    return LineStyleExample({ height: 200 });
+  },
 };
 
 export const Path = {
-  render: () => PathExample({ height: 200 }),
+  render: () => {
+    return PathExample({ height: 200 });
+  },
 };
 
 export const DrawPath = {
-  render: () => DrawPathExample(),
+  render: () => {
+    return DrawPathExample();
+  },
 };
 
 export const Polygon = {
-  render: () => PolygonExample({ height: 200 }),
+  render: () => {
+    return PolygonExample({ height: 200 });
+  },
 };
 
 export const QuadraticCurve = {
-  render: () => QuadraticCurveExample({ height: 250 }),
+  render: () => {
+    return QuadraticCurveExample({ height: 250 });
+  },
 };
 
 export const Rectangle = {
-  render: () => RectangleExample({ height: 250 }),
+  render: () => {
+    return RectangleExample({ height: 250 });
+  },
 };
 
 export const PixiShapeTexture = {
-  render: () => PixiShapeTextureExample({ height: 200 }),
+  render: () => {
+    return PixiShapeTextureExample({ height: 200 });
+  },
 };
 
 export const Star = {
-  render: () => StarExample({ height: 250 }),
+  render: () => {
+    return StarExample({ height: 250 });
+  },
 };

@@ -2,11 +2,19 @@ import { createSceneElement, spaceTextures, updateProps } from './scene.js';
 
 /** Renders a moving sprite into a reusable texture. */
 export default function PixiRenderTextureExample({ height = 300 } = {}) {
-  const ship = createSceneElement('pixi-sprite', { texture: 'ship', x: -150, alignY: 0.5 });
+  const ship = createSceneElement('pixi-sprite', {
+    texture: 'ship',
+    x: -150,
+    alignY: 0.5,
+  });
   const preview = createSceneElement(
     'pixi-sprite',
     { alignX: 0.5, alignY: 0.5 },
-    createSceneElement('pixi-render-texture', { width: 300, height: 120 }, ship),
+    createSceneElement(
+      'pixi-render-texture',
+      { width: 300, height: 120 },
+      ship,
+    ),
   );
   let position = 0;
   return createSceneElement(

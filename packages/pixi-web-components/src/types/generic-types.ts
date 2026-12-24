@@ -37,14 +37,14 @@ export enum CursorType {
   NorthEastSouthWestResize = 'nesw-resize',
   NorthWestSouthEastResize = 'nwse-resize',
   ZoomIn = 'zoom-in',
-  ZoomOut = 'zoom-out'
+  ZoomOut = 'zoom-out',
 }
 
 export enum Overflow {
   None,
   Horizontal,
   Vertical,
-  All
+  All,
 }
 
 export enum GenericProps {
@@ -69,10 +69,11 @@ export enum GenericProps {
   Height = 'height',
   SortableChildren = 'sortableChildren',
   FilterArea = 'filterArea',
-  HitArea = 'hitArea'
+  HitArea = 'hitArea',
 }
 
-export type PropValue = boolean | string | string[] | number | Area | undefined | Texture;
+export type PropValue =
+  boolean | string | string[] | number | Area | undefined | Texture;
 export type GenericPropsMap = Map<GenericProps, PropValue>;
 
 export type TransformType = {
@@ -188,7 +189,7 @@ export enum SpecialKeys {
   Add = 'Add',
   Divide = 'Divide',
   Subtract = 'Subtract',
-  Separator = 'Separator'
+  Separator = 'Separator',
 }
 
 export type Key =
@@ -202,7 +203,7 @@ export type Key =
 
 export enum KeyboardActionType {
   Set,
-  Reset
+  Reset,
 }
 
 export type KeyboardAction = {

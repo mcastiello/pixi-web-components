@@ -5,8 +5,12 @@ import '../../src/index.js';
 test('shares pending texture loads across connected canvases', async () => {
   const first = new TextureContext(document.createElement('pixi-canvas'));
   const second = new TextureContext(document.createElement('pixi-canvas'));
-  const add = jest.spyOn(Assets, 'add').mockImplementation(() => undefined);
-  const load = jest.spyOn(Assets as { load(source: string): Promise<Texture> }, 'load').mockResolvedValue(Texture.WHITE);
+  const add = jest.spyOn(Assets, 'add').mockImplementation(() => {
+    return undefined;
+  });
+  const load = jest
+    .spyOn(Assets as { load(source: string): Promise<Texture> }, 'load')
+    .mockResolvedValue(Texture.WHITE);
   const assets = { 'shared-test.png': 'fixture.png' };
   const progress = jest.fn();
   first.connect();

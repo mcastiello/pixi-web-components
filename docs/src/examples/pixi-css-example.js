@@ -1,4 +1,10 @@
-import { createButton, createControls, createSceneElement, spaceTextures, wrapDemo } from './scene.js';
+import {
+  createButton,
+  createControls,
+  createSceneElement,
+  spaceTextures,
+  wrapDemo,
+} from './scene.js';
 
 /** Updates a sprite by toggling a CSS class. */
 export default function PixiCssExample({ height = 180 } = {}) {
@@ -14,7 +20,11 @@ export default function PixiCssExample({ height = 180 } = {}) {
       --pixi-rotation: 0.2;
     }
   `;
-  const ship = createSceneElement('pixi-sprite', { texture: 'ship', alignX: 0.5, alignY: 0.5 });
+  const ship = createSceneElement('pixi-sprite', {
+    texture: 'ship',
+    alignX: 0.5,
+    alignY: 0.5,
+  });
   ship.className = 'css-demo-ship';
   const canvas = createSceneElement(
     'pixi-canvas',

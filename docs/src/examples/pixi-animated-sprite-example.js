@@ -7,7 +7,12 @@ export default function PixiAnimatedSpriteExample({ height = 300 } = {}) {
   const canvas = createSceneElement(
     'pixi-canvas',
     { textures: textures },
-    createSceneElement('pixi-animated-sprite', { frames: 'coin', alignX: 0.5, playing: true, fps: 24 }),
+    createSceneElement('pixi-animated-sprite', {
+      frames: 'coin',
+      alignX: 0.5,
+      playing: true,
+      fps: 24,
+    }),
   );
   canvas.props = { ...canvas.props, height };
   return canvas;

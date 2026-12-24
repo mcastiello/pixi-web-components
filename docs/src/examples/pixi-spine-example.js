@@ -1,5 +1,12 @@
 import '@mcastiello/pixi-web-components-spine';
-import { assetBaseUrl, createButton, createControls, createSceneElement, updateProps, wrapDemo } from './scene.js';
+import {
+  assetBaseUrl,
+  createButton,
+  createControls,
+  createSceneElement,
+  updateProps,
+  wrapDemo,
+} from './scene.js';
 
 /** Switches between Spine animations and pauses their playback. */
 export default function PixiSpineExample({ height = 240 } = {}) {
@@ -18,13 +25,19 @@ export default function PixiSpineExample({ height = 240 } = {}) {
         beaconSkeleton: assetBaseUrl + 'spine-beacon/beacon.json',
         beaconAtlas: assetBaseUrl + 'spine-beacon/beacon.atlas',
       },
-      onResize: ({ width, height }) => updateProps(rig, { x: width / 2, y: height / 2 }),
+      onResize: ({ width, height }) => {
+        return updateProps(rig, { x: width / 2, y: height / 2 });
+      },
     },
     rig,
   );
 
-  const hover = createButton('Hover', () => select('hover'));
-  const scan = createButton('Scan', () => select('scan'));
+  const hover = createButton('Hover', () => {
+    return select('hover');
+  });
+  const scan = createButton('Scan', () => {
+    return select('scan');
+  });
   const pause = createButton('Pause', () => {
     const paused = !rig.props.paused;
     updateProps(rig, { paused });
@@ -39,9 +52,13 @@ export default function PixiSpineExample({ height = 240 } = {}) {
 
   select('hover');
   pause.setAttribute('aria-pressed', 'false');
-  for (const control of [hover, scan, pause]) control.disabled = true;
+  for (const control of [hover, scan, pause]) {
+    control.disabled = true;
+  }
   rig.addEventListener('spine-ready', () => {
-    for (const control of [hover, scan, pause]) control.disabled = false;
+    for (const control of [hover, scan, pause]) {
+      control.disabled = false;
+    }
   });
   return wrapDemo(canvas, createControls(hover, scan, pause));
 }

@@ -7,9 +7,12 @@ export const spineChangeEvent = 'pixi-spine-change';
 export function getSpineElement(element: Element): PixiSpine | undefined {
   let ancestor: Element | null = element;
   while (ancestor) {
-    if (ancestor.localName === 'pixi-spine') return ancestor as PixiSpine;
+    if (ancestor.localName === 'pixi-spine') {
+      return ancestor as PixiSpine;
+    }
     const root = ancestor.getRootNode();
-    ancestor = ancestor.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+    ancestor =
+      ancestor.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
   }
   return undefined;
 }

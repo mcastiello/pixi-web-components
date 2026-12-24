@@ -17,7 +17,12 @@ test('prefers the current Pixi cache asset when an alias has been replaced', () 
 });
 
 test('parses JSON skeletons at the configured scale and passes through native data', () => {
-  const data = readSpineData({ bones: [{ name: 'root', x: 3 }] }, new TextureAtlas(''), 2, false);
+  const data = readSpineData(
+    { bones: [{ name: 'root', x: 3 }] },
+    new TextureAtlas(''),
+    2,
+    false,
+  );
 
   expect(data?.bones[0].setupPose.x).toBe(6);
   expect(readSpineData(data, undefined, 1, false)).toBe(data);

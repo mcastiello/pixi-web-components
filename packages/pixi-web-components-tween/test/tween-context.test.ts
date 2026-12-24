@@ -4,7 +4,16 @@ import { Easing, TweenDirection, TweenEvent } from '../src/types';
 
 test('plays backwards to completion and stops after the first completion event', () => {
   const events: TweenEvent[] = [];
-  const tween = new TweenContext<number>(10, 30, 1000, Easing.Linear, undefined, event => { events.push(event); });
+  const tween = new TweenContext<number>(
+    10,
+    30,
+    1000,
+    Easing.Linear,
+    undefined,
+    (event) => {
+      events.push(event);
+    },
+  );
   tween.controls.setTime(750);
   tween.controls.play();
   tween.controls.reverse();
@@ -13,7 +22,11 @@ test('plays backwards to completion and stops after the first completion event',
   tween.advance(600);
   tween.advance(20);
   expect(tween.state).toBe(10);
-  expect(events).toEqual([TweenEvent.AnimationStart, TweenEvent.AnimationInvert, TweenEvent.AnimationComplete]);
+  expect(events).toEqual([
+    TweenEvent.AnimationStart,
+    TweenEvent.AnimationInvert,
+    TweenEvent.AnimationComplete,
+  ]);
 });
 
 test('wraps a backward loop and reflects an alternating tween after a long frame', () => {
@@ -32,7 +45,13 @@ test('wraps a backward loop and reflects an alternating tween after a long frame
 });
 
 test('applies configured easing to each numeric endpoint and publishes it to subscribers', () => {
-  const tween = new TweenContext({ x: 0, y: 30 }, { x: 100, y: 50 }, 1000, Easing.BackIn, '2.5');
+  const tween = new TweenContext(
+    { x: 0, y: 30 },
+    { x: 100, y: 50 },
+    1000,
+    Easing.BackIn,
+    '2.5',
+  );
   const onChange = jest.fn();
   const unsubscribe = tween.subscribe(onChange);
   tween.controls.setTime(350);

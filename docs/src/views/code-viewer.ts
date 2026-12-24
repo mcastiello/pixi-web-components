@@ -1,4 +1,30 @@
-const tokenPattern = /(?<comment>\/\/.*|<!--.*?-->|\/\*.*?\*\/)|(?<string>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(?<number>0x[\da-f]+|\d+(?:\.\d+)?)\b|\b(?<keyword>import|export|from|const|let|function|return|new|if|else|true|false|null|undefined|await)\b/gi;
+const keywords = [
+  'import',
+  'export',
+  'from',
+  'const',
+  'let',
+  'function',
+  'return',
+  'new',
+  'if',
+  'else',
+  'true',
+  'false',
+  'null',
+  'undefined',
+  'await',
+];
+
+const tokenPattern = new RegExp(
+  [
+    /(?<comment>\/\/.*|<!--.*?-->|\/\*.*?\*\/)/.source,
+    /(?<string>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/.source,
+    /\b(?<number>0x[\da-f]+|\d+(?:\.\d+)?)\b/.source,
+    String.raw`\b(?<keyword>${keywords.join('|')})\b`,
+  ].join('|'),
+  'gi',
+);
 
 enum TokenClass {
   Comment = 'token-comment',
@@ -9,9 +35,15 @@ enum TokenClass {
 
 /** Resolves the CSS class for a syntax token based on the group that matched. */
 function getTokenClass(token: RegExpMatchArray): TokenClass {
-  if (token.groups?.comment) return TokenClass.Comment;
-  if (token.groups?.string) return TokenClass.String;
-  if (token.groups?.number) return TokenClass.Number;
+  if (token.groups?.comment) {
+    return TokenClass.Comment;
+  }
+  if (token.groups?.string) {
+    return TokenClass.String;
+  }
+  if (token.groups?.number) {
+    return TokenClass.Number;
+  }
   return TokenClass.Keyword;
 }
 

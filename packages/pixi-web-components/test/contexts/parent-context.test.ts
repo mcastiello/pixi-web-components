@@ -4,7 +4,10 @@ import '../../src/index.js';
 
 test('cleans up only the native attachments it owns', () => {
   const parent = new Container();
-  const context = new ParentContext(document.createElement('pixi-canvas'), parent);
+  const context = new ParentContext(
+    document.createElement('pixi-canvas'),
+    parent,
+  );
   const existing = new Container();
   const attached = new Container();
   parent.addChild(existing);

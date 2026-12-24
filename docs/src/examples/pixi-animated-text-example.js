@@ -25,7 +25,9 @@ export default function PixiAnimatedTextExample({ height = 300 } = {}) {
     createSceneElement(
       'pixi-animated-sprite',
       { alignX: 0.5, alignY: 0.5, playing: true, fps: 10 },
-      asciiAnimation.map((text) => createSceneElement('pixi-text', { style: style }, text)),
+      asciiAnimation.map((text) => {
+        return createSceneElement('pixi-text', { style: style }, text);
+      }),
     ),
   );
   return canvas;

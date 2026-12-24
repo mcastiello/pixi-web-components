@@ -1,34 +1,161 @@
 <h1>PixiTween</h1>
 <p><code class="inline-code">&lt;pixi-tween&gt;</code></p>
 
-<div class="introduction">The <code class="inline-code">PixiTween</code> is based on the<a href="https://greensock.com/" target="_blank" rel="noopener noreferrer">GreenSock</a> tween engine.<br />This component comes as an external plugin, so, in order to use it, you first need to install it as a dependency:<div class="block"><code class="inline-code">npm install @mcastiello/pixi-web-components-tween</code><br />or<br /><code class="inline-code">pnpm add @mcastiello/pixi-web-components-tween</code></div>Nest one or more <code class="inline-code">&lt;pixi-tween&gt;</code> elements inside a Pixi element. Each tween can use a different duration, easing, and direction. Set the destination values on <code class="inline-code">tween.targets</code> or use numeric attributes on the tween. Initialize each animated property on the parent element.</div>
+<div class="introduction">
+  The <code class="inline-code">PixiTween</code> is based on the<a
+    href="https://greensock.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    >GreenSock</a
+  >
+  tween engine.<br />This component comes as an external plugin, so, in order to
+  use it, you first need to install it as a dependency:
+  <div class="block">
+    <code class="inline-code"
+      >npm install @mcastiello/pixi-web-components-tween</code
+    ><br />or<br /><code class="inline-code"
+      >pnpm add @mcastiello/pixi-web-components-tween</code
+    >
+  </div>
+  Nest one or more <code class="inline-code">&lt;pixi-tween&gt;</code> elements
+  inside a Pixi element. Each tween can use a different duration, easing, and
+  direction. Set the destination values on
+  <code class="inline-code">tween.targets</code> or use numeric attributes on
+  the tween. Initialize each animated property on the parent element.
+</div>
 
-<div class="block"><div class="demo" data-demo="pixi-tween-example" data-height="300"></div></div>
+<div class="block">
+  <div class="demo" data-demo="pixi-tween-example" data-height="300"></div>
+</div>
 
-<div class="block"><pre><code data-code="pixi-tween-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="pixi-tween-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>duration</td><td></td><td><code>number</code></td><td><code>1000</code></td><td>Duration of the tween animation</td></tr>
-    <tr><td>state</td><td></td><td><code><a class="component-link" href="#/index/types/tweenstate/">TweenState</a></code></td><td><code>TweenState.Stop</code></td><td>State of the animation</td></tr>
-    <tr><td>direction</td><td></td><td><code><a class="component-link" href="#/index/types/tweendirection/">TweenDirection</a></code></td><td><code>TweenDirection.Forward</code></td><td>Direction used to play the animation</td></tr>
-    <tr><td>time</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Set the position in the timeline of a stopped animation</td></tr>
-    <tr><td>ease</td><td></td><td><code><a class="component-link" href="#/index/types/easing/">Easing</a></code></td><td><code>Easing.Linear</code></td><td>Easing effect applied to the animation</td></tr>
-    <tr><td>easeParams</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Some easing effects require a few parameters (please, refer to the GreenSock website for details). Parameters can be added to the string and separated by a comma</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>duration</td>
+        <td></td>
+        <td><code>number</code></td>
+        <td><code>1000</code></td>
+        <td>Duration of the tween animation</td>
+      </tr>
+      <tr>
+        <td>state</td>
+        <td></td>
+        <td>
+          <code
+            ><a class="component-link" href="#/index/types/tweenstate/"
+              >TweenState</a
+            ></code
+          >
+        </td>
+        <td><code>TweenState.Stop</code></td>
+        <td>State of the animation</td>
+      </tr>
+      <tr>
+        <td>direction</td>
+        <td></td>
+        <td>
+          <code
+            ><a class="component-link" href="#/index/types/tweendirection/"
+              >TweenDirection</a
+            ></code
+          >
+        </td>
+        <td><code>TweenDirection.Forward</code></td>
+        <td>Direction used to play the animation</td>
+      </tr>
+      <tr>
+        <td>time</td>
+        <td></td>
+        <td><code>number</code></td>
+        <td><code>null</code></td>
+        <td>Set the position in the timeline of a stopped animation</td>
+      </tr>
+      <tr>
+        <td>ease</td>
+        <td></td>
+        <td>
+          <code
+            ><a class="component-link" href="#/index/types/easing/"
+              >Easing</a
+            ></code
+          >
+        </td>
+        <td><code>Easing.Linear</code></td>
+        <td>Easing effect applied to the animation</td>
+      </tr>
+      <tr>
+        <td>easeParams</td>
+        <td></td>
+        <td><code>string</code></td>
+        <td><code>null</code></td>
+        <td>
+          Some easing effects require a few parameters (please, refer to the
+          GreenSock website for details). Parameters can be added to the string
+          and separated by a comma
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <h2>Event Callbacks</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>onAnimationStart</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when an animation starts</td></tr>
-    <tr><td>onAnimationComplete</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when an animation reaches the end</td></tr>
-    <tr><td>onAnimationInvert</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when an animation changes direction</td></tr>
-    <tr><td>onAnimationIterate</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when an animation loops</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>onAnimationStart</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>null</code></td>
+        <td>Callback executed when an animation starts</td>
+      </tr>
+      <tr>
+        <td>onAnimationComplete</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>null</code></td>
+        <td>Callback executed when an animation reaches the end</td>
+      </tr>
+      <tr>
+        <td>onAnimationInvert</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>null</code></td>
+        <td>Callback executed when an animation changes direction</td>
+      </tr>
+      <tr>
+        <td>onAnimationIterate</td>
+        <td></td>
+        <td><code>function</code></td>
+        <td><code>null</code></td>
+        <td>Callback executed when an animation loops</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

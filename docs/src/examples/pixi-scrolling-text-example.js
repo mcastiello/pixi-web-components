@@ -9,7 +9,11 @@ export default function PixiScrollingTextExample({ height = 100 } = {}) {
     stroke: 'red',
     strokeThickness: 3,
   };
-  const headline = createSceneElement('pixi-text', { style }, 'Hello World!   ');
+  const headline = createSceneElement(
+    'pixi-text',
+    { style },
+    'Hello World!   ',
+  );
   const strip = createSceneElement(
     'pixi-tiling-sprite',
     { alignX: 0.5, alignY: 0.5, width: 320, height: 50 },
@@ -20,7 +24,9 @@ export default function PixiScrollingTextExample({ height = 100 } = {}) {
     'pixi-canvas',
     {
       height,
-      onUpdate: () => updateProps(strip, { tileX: --tileX }),
+      onUpdate: () => {
+        return updateProps(strip, { tileX: --tileX });
+      },
     },
     strip,
   );
