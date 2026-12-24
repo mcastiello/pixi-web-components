@@ -1,0 +1,21 @@
+<h1>RenderingContext</h1>
+
+<div class="introduction">Use <code class="inline-code">canvas.context.rendering</code> to read the renderer dimensions, subscribe to resize updates, or request a new render.</div>
+
+<div class="block"><div class="demo" data-demo="rendering-context-example" data-height="300"></div></div>
+
+<div class="block"><pre><code data-code="rendering-context-example.js"></code></pre></div>
+
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>renderId</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>ID of the latest rendered frame</td></tr>
+    <tr><td>width</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Width of the rendering canvas</td></tr>
+    <tr><td>height</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Height of the rendering canvas</td></tr>
+    <tr><td>stage</td><td>✓</td><td><code>PIXI.Container</code></td><td><code>new PIXI.Container()</code></td><td>Reference to the root container used to render on the canvas</td></tr>
+    <tr><td>update</td><td>✓</td><td><code>function</code></td><td><code>() =&gt; void</code></td><td>Function to ask the renderer to re-render the canvas at the next frame</td></tr>
+    <tr><td>getTexture</td><td>✓</td><td><code>function</code></td><td><code>(item: PIXI.Container) =&gt; PIXI.RenderTexture</code></td><td>Function that converts the content of a <code class="inline-code">PIXI</code> element into a texture</td></tr>
+  </tbody>
+</table></div>

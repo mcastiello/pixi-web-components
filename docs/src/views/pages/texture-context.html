@@ -1,0 +1,11 @@
+<h1>TextureContext</h1>
+<div class="introduction">The texture context stores the textures loaded by a canvas. In descendant custom elements, access it through <code class="inline-code">element.context.texture</code>. Supply URLs or aliases in <code class="inline-code">canvas.props.textures</code> and use the aliases in a sprite’s <code class="inline-code">texture</code> attribute.</div>
+<pre><code>import { initialiseTags } from &#39;@mcastiello/pixi-web-components&#39;;
+
+initialiseTags();
+const canvas = document.querySelector(&#39;pixi-canvas&#39;);
+canvas.props = { textures: {
+  galaxy: &#39;./static/assets/galaxy.png&#39;,
+  ship: &#39;./static/assets/spaceship.png&#39;,
+} };
+const unsubscribe = canvas.context.texture.subscribe((state) =&gt; console.log(state));</code></pre>

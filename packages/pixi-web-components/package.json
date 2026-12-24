@@ -1,0 +1,44 @@
+{
+  "name": "@mcastiello/pixi-web-components",
+  "version": "0.1.0",
+  "description": "Control a PixiJS scene with Web Components and CSS",
+  "author": "mcastiello",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcastiello/pixi-web-components.git",
+    "directory": "packages/pixi-web-components"
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "rolldown -c && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "pixi.js": "^8.24.0"
+  },
+  "dependencies": {
+    "@mcastiello/html-context": "^0.1.0",
+    "@mcastiello/simple-store": "^0.0.4"
+  },
+  "devDependencies": {
+    "pixi.js": "^8.24.0",
+    "rolldown": "^1.5.1"
+  },
+  "files": [
+    "dist"
+  ]
+}

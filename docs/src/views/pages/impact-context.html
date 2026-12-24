@@ -1,0 +1,7 @@
+<h1>ImpactContext</h1>
+
+<div class="introduction">The <code class="inline-code">ImpactContext</code> is used internally to determine whether two or more elements impact with each others. In order to make an object capable of detecting impacts, it will require the <code class="inline-code">detectImpacts</code> to be set to <code class="inline-code">true</code>. Whenever an impact is detected, the <code class="inline-code">onImpact</code> callback is executed.<br />An object can be set to detect only a certain type of impacts. To achieve that you need to set the <code class="inline-code">impactClassName</code> or give the component a <code class="inline-code">name</code>. Once that is set, you can add a list of component classes or names in the <code class="inline-code">impactFilter</code> property.<br />Finally, by default the impact area will be as big as the component, if you want to reduce or expand such area, you can set the <code class="inline-code">impactArea</code> to reflect the area you want to be detected during impacts.</div>
+
+<div class="block"><div class="demo" data-demo="impact-context-example" data-height="150"></div></div>
+
+<div class="block"><pre><code data-code="impact-context-example.js"></code></pre></div>
