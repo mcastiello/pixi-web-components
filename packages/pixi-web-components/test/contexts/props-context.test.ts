@@ -10,6 +10,10 @@ test('reports only changes to effective property values', async () => {
   props.updateProperties({ y: 4 });
   await Promise.resolve();
 
-  expect(report.mock.calls).toEqual([[{ properties: {} }], [{ properties: { x: 2 } }], [{ properties: { x: 2, y: 4 } }]]);
+  expect(report.mock.calls).toEqual([
+    [{ properties: {} }],
+    [{ properties: { x: 2 } }],
+    [{ properties: { x: 2, y: 4 } }],
+  ]);
   unsubscribe();
 });

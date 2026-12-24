@@ -11,7 +11,11 @@ export default function PixiTextExample({ height = 300 } = {}) {
   const canvas = createSceneElement(
     'pixi-canvas',
     { height },
-    createSceneElement('pixi-text', { alignX: 0.5, alignY: 0.5, style: style }, 'Hello World!'),
+    createSceneElement(
+      'pixi-text',
+      { alignX: 0.5, alignY: 0.5, style: style },
+      'Hello World!',
+    ),
   );
   return canvas;
 }

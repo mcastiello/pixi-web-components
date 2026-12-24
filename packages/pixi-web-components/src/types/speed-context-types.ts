@@ -17,7 +17,7 @@ export enum SpeedContextAction {
   Decrease,
   Pause,
   Play,
-  Set
+  Set,
 }
 
 export type SpeedAction = {

@@ -13,13 +13,21 @@ export class PointerContext extends StoreContext<PointerContextType> {
   }
 
   /** Returns the horizontal pointer position in backing pixels. */
-  get x() { return this.state.x; }
+  get x() {
+    return this.state.x;
+  }
   /** Returns the vertical pointer position in backing pixels. */
-  get y() { return this.state.y; }
+  get y() {
+    return this.state.y;
+  }
   /** Reports whether the pointer is over the canvas. */
-  get over() { return this.state.over; }
+  get over() {
+    return this.state.over;
+  }
   /** Reports whether the pointer is currently pressed on the canvas. */
-  get selected() { return this.state.selected; }
+  get selected() {
+    return this.state.selected;
+  }
 
   /** Subscribes to pointer movement and selection events on the canvas view. */
   connect() {
@@ -42,7 +50,14 @@ export class PointerContext extends StoreContext<PointerContextType> {
 
   /** Publishes the pointer state only when a field has changed. */
   #setState(next: PointerContextType) {
-    if (next.x !== this.x || next.y !== this.y || next.over !== this.over || next.selected !== this.selected) this.replace(next);
+    if (
+      next.x !== this.x ||
+      next.y !== this.y ||
+      next.over !== this.over ||
+      next.selected !== this.selected
+    ) {
+      this.replace(next);
+    }
   }
 
   /** Converts viewport coordinates into canvas backing pixels. */
@@ -57,13 +72,35 @@ export class PointerContext extends StoreContext<PointerContextType> {
   }
 
   /** Selects the canvas and records the pointer position. */
-  pointerStart = (event: PointerEvent) => { this.#setState({ ...this.#canvasPosition(event), over: true, selected: true }); };
+  pointerStart = (event: PointerEvent) => {
+    this.#setState({
+      ...this.#canvasPosition(event),
+      over: true,
+      selected: true,
+    });
+  };
   /** Clears selection and records the pointer position. */
-  pointerEnd = (event: PointerEvent) => { this.#setState({ ...this.#canvasPosition(event), over: true, selected: false }); };
+  pointerEnd = (event: PointerEvent) => {
+    this.#setState({
+      ...this.#canvasPosition(event),
+      over: true,
+      selected: false,
+    });
+  };
   /** Records the position of a pointer that is over the canvas. */
-  pointerOver = (event: PointerEvent) => { this.#setState({ ...this.#canvasPosition(event), over: true, selected: this.selected }); };
+  pointerOver = (event: PointerEvent) => {
+    this.#setState({
+      ...this.#canvasPosition(event),
+      over: true,
+      selected: this.selected,
+    });
+  };
   /** Updates the active position in response to pointer movement. */
-  updatePosition = (event: PointerEvent) => { this.pointerOver(event); };
+  updatePosition = (event: PointerEvent) => {
+    this.pointerOver(event);
+  };
   /** Clears hover and selection while retaining the last coordinates. */
-  pointerCancel = () => { this.#setState({ x: this.x, y: this.y, over: false, selected: false }); };
+  pointerCancel = () => {
+    this.#setState({ x: this.x, y: this.y, over: false, selected: false });
+  };
 }

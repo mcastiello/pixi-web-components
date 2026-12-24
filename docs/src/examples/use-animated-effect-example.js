@@ -2,7 +2,11 @@ import { createSceneElement, spaceTextures, updateProps } from './scene.js';
 
 /** Updates a sprite on the animation context clock. */
 export default function AnimatedEffectExample({ height = 300 } = {}) {
-  const ship = createSceneElement('pixi-sprite', { texture: 'ship', x: -150, alignY: 0.5 });
+  const ship = createSceneElement('pixi-sprite', {
+    texture: 'ship',
+    x: -150,
+    alignY: 0.5,
+  });
   const canvas = createSceneElement(
     'pixi-canvas',
     { height, textures: spaceTextures },

@@ -10,12 +10,16 @@ export default function PixiTilingSpriteExample({ height = 300 } = {}) {
   const slowStars = createSceneElement(
     'pixi-tiling-sprite',
     {},
-    createSceneElement('pixi-texture', { src: assetBaseUrl + 'slow-stars.png' }),
+    createSceneElement('pixi-texture', {
+      src: assetBaseUrl + 'slow-stars.png',
+    }),
   );
   const fastStars = createSceneElement(
     'pixi-tiling-sprite',
     { tileScaleY: 0.5 },
-    createSceneElement('pixi-texture', { src: assetBaseUrl + 'fast-stars.png' }),
+    createSceneElement('pixi-texture', {
+      src: assetBaseUrl + 'fast-stars.png',
+    }),
   );
   let frame = 0;
   return createSceneElement(

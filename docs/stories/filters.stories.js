@@ -8,24 +8,34 @@ export default { title: 'Filters' };
 
 export const AlphaFilter = {
   args: { enabled: true },
-  render: (args) => AlphaFilterExample(args),
+  render: (args) => {
+    return AlphaFilterExample(args);
+  },
 };
 
 export const BlurFilter = {
   args: { enabled: true },
-  render: (args) => BlurFilterExample(args),
+  render: (args) => {
+    return BlurFilterExample(args);
+  },
 };
 
 export const ColorMatrixFilter = {
   args: { enabled: true },
-  render: (args) => ColorMatrixFilterExample(args),
+  render: (args) => {
+    return ColorMatrixFilterExample(args);
+  },
 };
 
 export const FXAAFilter = {
   args: { enabled: true },
-  render: (args) => FXAAFilterExample(args),
+  render: (args) => {
+    return FXAAFilterExample(args);
+  },
 };
 
 export const NoiseFilter = {
-  render: () => NoiseFilterExample(),
+  render: () => {
+    return NoiseFilterExample();
+  },
 };

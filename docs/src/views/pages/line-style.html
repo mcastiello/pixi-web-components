@@ -1,24 +1,109 @@
 <h1>LineStyle</h1>
 <p><code class="inline-code">&lt;pixi-line-style&gt;</code></p>
 
-<div class="introduction">The style used to define the outline of the shape. It accepts a <a class="component-link" href="#/index/graphics/shapetexture/">ShapeTexture</a> to use it as line filler.</div>
+<div class="introduction">
+  The style used to define the outline of the shape. It accepts a
+  <a class="component-link" href="#/index/graphics/shapetexture/"
+    >ShapeTexture</a
+  >
+  to use it as line filler.
+</div>
 
-<div class="block"><div class="demo" data-demo="line-style-example" data-height="200"></div></div>
+<div class="block">
+  <div class="demo" data-demo="line-style-example" data-height="200"></div>
+</div>
 
-<div class="block"><pre><code data-code="line-style-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="line-style-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>color</td><td></td><td><code>number</code></td><td><code>0xffffff</code></td><td>Color used to fill the outline</td></tr>
-    <tr><td>alpha</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Opacity of the outline</td></tr>
-    <tr><td>width</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Width of the line</td></tr>
-    <tr><td>alignment</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Alignment of the line around the border of the shape (0 means external to the shape while 1 is internal)</td></tr>
-    <tr><td>cap</td><td></td><td><code><a class="component-link" href="#/index/types/linecap/">LineCap</a></code></td><td><code>LineCap.Butt</code></td><td>Line cap style</td></tr>
-    <tr><td>join</td><td></td><td><code><a class="component-link" href="#/index/types/linejoin/">LineJoin</a></code></td><td><code>LineJoin.Miter</code></td><td>Shape to be used at the corners of the line path</td></tr>
-    <tr><td>miterLimit</td><td></td><td><code>number</code></td><td><code>10</code></td><td>Limit of the miter shape</td></tr>
-    <tr><td>native</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>If true the lines will be draw using LINES instead of TRIANGLE_STRIP</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>color</td>
+        <td></td>
+        <td><code>number</code></td>
+        <td><code>0xffffff</code></td>
+        <td>Color used to fill the outline</td>
+      </tr>
+      <tr>
+        <td>alpha</td>
+        <td></td>
+        <td><code>number</code></td>
+        <td><code>1</code></td>
+        <td>Opacity of the outline</td>
+      </tr>
+      <tr>
+        <td>width</td>
+        <td></td>
+        <td><code>number</code></td>
+        <td><code>1</code></td>
+        <td>Width of the line</td>
+      </tr>
+      <tr>
+        <td>alignment</td>
+        <td></td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>
+          Alignment of the line around the border of the shape (0 means external
+          to the shape while 1 is internal)
+        </td>
+      </tr>
+      <tr>
+        <td>cap</td>
+        <td></td>
+        <td>
+          <code
+            ><a class="component-link" href="#/index/types/linecap/"
+              >LineCap</a
+            ></code
+          >
+        </td>
+        <td><code>LineCap.Butt</code></td>
+        <td>Line cap style</td>
+      </tr>
+      <tr>
+        <td>join</td>
+        <td></td>
+        <td>
+          <code
+            ><a class="component-link" href="#/index/types/linejoin/"
+              >LineJoin</a
+            ></code
+          >
+        </td>
+        <td><code>LineJoin.Miter</code></td>
+        <td>Shape to be used at the corners of the line path</td>
+      </tr>
+      <tr>
+        <td>miterLimit</td>
+        <td></td>
+        <td><code>number</code></td>
+        <td><code>10</code></td>
+        <td>Limit of the miter shape</td>
+      </tr>
+      <tr>
+        <td>native</td>
+        <td></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>
+          If true the lines will be draw using LINES instead of TRIANGLE_STRIP
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,19 +1,61 @@
 <h1>PointerContext</h1>
 
-<div class="introduction">Subscribe to <code class="inline-code">canvas.context.pointer</code> to track pointer coordinates and selection inside the renderer. Move the pointer or drag over the scene to guide the ship.</div>
+<div class="introduction">
+  Subscribe to <code class="inline-code">canvas.context.pointer</code> to track
+  pointer coordinates and selection inside the renderer. Move the pointer or
+  drag over the scene to guide the ship.
+</div>
 
-<div class="block"><div class="demo" data-demo="pointer-context-example" data-height="300"></div></div>
+<div class="block">
+  <div class="demo" data-demo="pointer-context-example" data-height="300"></div>
+</div>
 
-<div class="block"><pre><code data-code="pointer-context-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="pointer-context-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>x</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Relative pointer position from the left border of the canvas</td></tr>
-    <tr><td>y</td><td>✓</td><td><code>number</code></td><td><code>0</code></td><td>Relative pointer position from the top border of the canvas</td></tr>
-    <tr><td>over</td><td>✓</td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the pointer/touch is over the canvas</td></tr>
-    <tr><td>selected</td><td>✓</td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the pointer/touch has been pressed down on the canvas</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>x</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Relative pointer position from the left border of the canvas</td>
+      </tr>
+      <tr>
+        <td>y</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Relative pointer position from the top border of the canvas</td>
+      </tr>
+      <tr>
+        <td>over</td>
+        <td>✓</td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Whether the pointer/touch is over the canvas</td>
+      </tr>
+      <tr>
+        <td>selected</td>
+        <td>✓</td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Whether the pointer/touch has been pressed down on the canvas</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

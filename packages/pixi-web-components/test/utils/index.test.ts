@@ -1,4 +1,9 @@
-import { changedProps, parseStyleProperty, toAttribute, toProperty } from '../../src/utils/index.js';
+import {
+  changedProps,
+  parseStyleProperty,
+  toAttribute,
+  toProperty,
+} from '../../src/utils/index.js';
 
 test('exports helpers for merging CSS and attribute values into scene properties', () => {
   const attribute = toAttribute('scaleX');

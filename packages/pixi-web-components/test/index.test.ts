@@ -1,6 +1,6 @@
 import { PixiCanvas, createCanvasContext, initialiseTags } from '../src';
 
-test('exposes and registers the canvas and its scene context through the package entry point', () => {
+test('registers the canvas and context through the package entry point', () => {
   initialiseTags();
 
   const canvas = document.createElement('pixi-canvas');

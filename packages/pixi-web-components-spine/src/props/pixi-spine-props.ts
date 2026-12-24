@@ -1,8 +1,15 @@
-import type { Event, SkeletonData, TrackEntry } from '@esotericsoftware/spine-core';
-import type { ISpineDebugRenderer, Spine, SpineBoundsProvider } from '@esotericsoftware/spine-pixi-v8';
+import type {
+  Event,
+  SkeletonData,
+  TrackEntry,
+} from '@esotericsoftware/spine-core';
+import type {
+  ISpineDebugRenderer,
+  Spine,
+  SpineBoundsProvider,
+} from '@esotericsoftware/spine-pixi-v8';
 import type { PointData, Ticker } from 'pixi.js';
 import type { PixiContainerProps } from '@mcastiello/pixi-web-components';
-
 
 /** An animation to play immediately or queue on a Spine track. */
 export type PixiSpineTrackEntry = {
@@ -31,7 +38,10 @@ export type PixiSpineMix = {
   duration: number;
 };
 
-/** Scene properties, asset sources, playback controls, and runtime callbacks for a Spine rig. */
+/**
+ * Scene properties, asset sources, playback controls, and runtime callbacks for
+ * a Spine rig.
+ */
 export type PixiSpineProps = PixiContainerProps & {
   /** Loaded skeleton alias. Omit when passing skeletonData directly. */
   resource?: string;
@@ -45,7 +55,10 @@ export type PixiSpineProps = PixiContainerProps & {
   darkTint?: boolean;
   boundsProvider?: SpineBoundsProvider;
   debug?: boolean | ISpineDebugRenderer;
-  /** An alternative to the Pixi Web Components canvas clock. The caller owns the ticker. */
+  /**
+   * An alternative to the Pixi Web Components canvas clock. The caller owns the
+   * ticker.
+   */
   ticker?: Ticker;
   paused?: boolean;
   loop?: boolean;
@@ -53,7 +66,10 @@ export type PixiSpineProps = PixiContainerProps & {
   skin?: string;
   /** Additional skins composed in array order after the optional primary skin. */
   skins?: readonly string[];
-  /** Visible attachment overrides by slot name. A null value hides the slot attachment. */
+  /**
+   * Visible attachment overrides by slot name. A null value hides the slot
+   * attachment.
+   */
   attachments?: Readonly<Record<string, string | null>>;
   /** Bone positions in skeleton coordinates, keyed by bone name. */
   bones?: Readonly<Record<string, PointData>>;

@@ -13,7 +13,11 @@ export default function PixiContainerExample({ height = 300 } = {}) {
       'pixi-container',
       { x: 50, y: 50 },
       createSceneElement('pixi-sprite', { texture: 'ship' }),
-      createSceneElement('pixi-container', { x: 100, y: 100 }, createSceneElement('pixi-sprite', { texture: 'ship' })),
+      createSceneElement(
+        'pixi-container',
+        { x: 100, y: 100 },
+        createSceneElement('pixi-sprite', { texture: 'ship' }),
+      ),
     ),
   );
   canvas.props = { ...canvas.props, height };

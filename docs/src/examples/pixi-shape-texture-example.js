@@ -17,7 +17,9 @@ export default function PixiShapeTextureExample({ height = 300 } = {}) {
         createSceneElement(
           'pixi-fill-style',
           { alpha: 0.75 },
-          createSceneElement('pixi-shape-texture', { src: './static/assets/galaxy.png' }),
+          createSceneElement('pixi-shape-texture', {
+            src: './static/assets/galaxy.png',
+          }),
         ),
       ),
       createSceneElement(
@@ -27,7 +29,11 @@ export default function PixiShapeTextureExample({ height = 300 } = {}) {
         createSceneElement(
           'pixi-fill-style',
           { color: 0x00ffff },
-          createSceneElement('pixi-shape-texture', { texture: 'stars', scaleX: 0.5, scaleY: 0.5 }),
+          createSceneElement('pixi-shape-texture', {
+            texture: 'stars',
+            scaleX: 0.5,
+            scaleY: 0.5,
+          }),
         ),
       ),
     ),

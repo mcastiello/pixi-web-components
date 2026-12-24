@@ -2,12 +2,19 @@ import { PixiBaseComponent } from '../../components/pixi-base-component.js';
 import type { EffectContext } from '../../contexts/index.js';
 import { EffectType } from '../../types/index.js';
 
-import type { AmountValueEffect, ColorToneProps, EffectProps, HueEffectProps } from '../../props/index.js';
+import type {
+  AmountValueEffect,
+  ColorToneProps,
+  EffectProps,
+  HueEffectProps,
+} from '../../props/index.js';
 
 let nextEffectId = 0;
 
 /** Registers a color-matrix step for the lifetime of this element. */
-export abstract class PixiEffect<Props extends EffectProps = EffectProps> extends PixiBaseComponent<Props> {
+export abstract class PixiEffect<
+  Props extends EffectProps = EffectProps,
+> extends PixiBaseComponent<Props> {
   protected abstract readonly effect: EffectType;
   readonly #id = String(nextEffectId++);
   #scope?: EffectContext;
@@ -26,17 +33,32 @@ export abstract class PixiEffect<Props extends EffectProps = EffectProps> extend
       this.#scope = scope;
       this.#previous = undefined;
     }
-    if (!scope) return;
+    if (!scope) {
+      return;
+    }
 
     const enabled = this.value('enabled', true) ?? true;
     const multiply = this.value('multiply', true) ?? true;
     const params = this.parameters();
     const previous = this.#previous;
-    if (previous?.enabled === enabled && previous.multiply === multiply &&
-        params.every((value, index) => previous.params[index] === value)) return;
+    if (
+      previous?.enabled === enabled &&
+      previous.multiply === multiply &&
+      params.every((value, index) => {
+        return previous.params[index] === value;
+      })
+    ) {
+      return;
+    }
 
     this.#previous = { enabled, multiply, params };
-    scope.updateEffect({ id: this.#id, effect: this.effect, enabled, multiply, params });
+    scope.updateEffect({
+      id: this.#id,
+      effect: this.effect,
+      enabled,
+      multiply,
+      params,
+    });
   }
 
   /** Removes the effect from its enclosing color matrix. */

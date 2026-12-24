@@ -1,5 +1,14 @@
 import { Container, Particle, ParticleContainer, Texture } from 'pixi.js';
-import { blendMode, colorCurve, easing, numericCurve, radians, randomBetween, randomRange, spawnShape } from './particle-config.js';
+import {
+  blendMode,
+  colorCurve,
+  easing,
+  numericCurve,
+  radians,
+  randomBetween,
+  randomRange,
+  spawnShape,
+} from './particle-config.js';
 import type { ParticleEmitterConfig } from './props/pixi-particles-props.js';
 
 type ParticleState = {
@@ -43,7 +52,10 @@ export class ParticleEmitter {
   private emitting = false;
   private disposed = false;
 
-  /** Compiles the configuration and adopts the supplied textures without taking ownership of them. */
+  /**
+   * Compiles the configuration and adopts the supplied textures without taking
+   * ownership of them.
+   */
   constructor(
     private readonly parent: Container,
     private readonly textures: Texture[],
@@ -55,14 +67,27 @@ export class ParticleEmitter {
     this.speed = numericCurve(config.speed, 0);
     this.spawn = spawnShape(config);
     this.ease = easing(config.ease);
-    this.frequency = config.frequency > 0 && Number.isFinite(config.frequency) ? config.frequency : 1;
+    this.frequency =
+      config.frequency > 0 && Number.isFinite(config.frequency)
+        ? config.frequency
+        : 1;
     const capacity = config.maxParticles ?? 0;
     const waveSize = config.particlesPerWave ?? 1;
-    this.capacity = capacity > 0 && Number.isFinite(capacity) ? Math.ceil(capacity) : 1000;
-    this.waveSize = Number.isFinite(waveSize) ? Math.ceil(Math.max(1, waveSize)) : 1;
-    this.spawnChance = config.spawnChance && config.spawnChance > 0 ? config.spawnChance : 1;
-    this.minimumSpeed = config.minimumSpeedMultiplier || config.speed?.minimumSpeedMultiplier || 1;
-    this.minimumScale = config.minimumScaleMultiplier || config.scale?.minimumScaleMultiplier || 1;
+    this.capacity =
+      capacity > 0 && Number.isFinite(capacity) ? Math.ceil(capacity) : 1000;
+    this.waveSize = Number.isFinite(waveSize)
+      ? Math.ceil(Math.max(1, waveSize))
+      : 1;
+    this.spawnChance =
+      config.spawnChance && config.spawnChance > 0 ? config.spawnChance : 1;
+    this.minimumSpeed =
+      config.minimumSpeedMultiplier ||
+      config.speed?.minimumSpeedMultiplier ||
+      1;
+    this.minimumScale =
+      config.minimumScaleMultiplier ||
+      config.scale?.minimumScaleMultiplier ||
+      1;
     this.rotationAcceleration = (config.rotationAcceleration ?? 0) * radians;
     this.acceleration = config.acceleration ?? { x: 0, y: 0 };
     this.maxSpeed = config.maxSpeed ?? 0;
@@ -71,24 +96,38 @@ export class ParticleEmitter {
     this.emit = config.emit ?? true;
   }
 
-  /** Starts or stops new emissions and resets the emission window. Existing particles keep ageing. */
+  /**
+   * Starts or stops new emissions and resets the emission window. Existing
+   * particles keep ageing.
+   */
   set emit(value: boolean) {
     this.emitting = value;
-    this.remainingLife = this.config.emitterLifetime && this.config.emitterLifetime > 0 ? this.config.emitterLifetime : Infinity;
+    this.remainingLife =
+      this.config.emitterLifetime && this.config.emitterLifetime > 0
+        ? this.config.emitterLifetime
+        : Infinity;
   }
 
-  /** Advances the simulation by elapsed seconds and removes batches whose last particle has expired. */
+  /**
+   * Advances the simulation by elapsed seconds and removes batches whose last
+   * particle has expired.
+   */
   update(elapsed: number) {
-    if (this.disposed || !Number.isFinite(elapsed) || elapsed < 0) return;
+    if (this.disposed || !Number.isFinite(elapsed) || elapsed < 0) {
+      return;
+    }
 
     this.advanceActiveParticles(elapsed);
-    if (this.emitting && this.config.lifetime.max > 0) this.spawnParticles(elapsed);
+    if (this.emitting && this.config.lifetime.max > 0) {
+      this.spawnParticles(elapsed);
+    }
     this.removeEmptyBatches();
   }
 
   /** Advances living particles and removes the particles whose lifetime ended. */
   private advanceActiveParticles(elapsed: number) {
-    // Compact the array in place so the frame loop allocates only when new particles spawn.
+    // Compact the array in place so the frame loop allocates only when new
+    // particles spawn.
     let remaining = 0;
     for (const state of this.active) {
       if (state.age + elapsed >= state.lifetime) {
@@ -112,32 +151,51 @@ export class ParticleEmitter {
     }
   }
 
-  /** Detaches and disposes rendered batches while retaining textures owned by the canvas. */
+  /**
+   * Detaches and disposes rendered batches while retaining textures owned by
+   * the canvas.
+   */
   destroy() {
     this.disposed = true;
-    for (const batch of this.batches) batch.destroy();
+    for (const batch of this.batches) {
+      batch.destroy();
+    }
     this.batches.length = 0;
     this.active.length = 0;
   }
 
-  /** Schedules waves at the configured interval and accounts for waves skipped at the particle limit. */
+  /**
+   * Schedules waves at the configured interval and accounts for waves skipped
+   * at the particle limit.
+   */
   private spawnParticles(elapsed: number) {
     this.elapsedToSpawn -= elapsed;
     // Drop waves that would already have expired after a long pause.
-    const expiredWaves = Math.max(0, Math.ceil((-this.elapsedToSpawn - this.config.lifetime.max) / this.frequency));
+    const expiredWaves = Math.max(
+      0,
+      Math.ceil(
+        (-this.elapsedToSpawn - this.config.lifetime.max) / this.frequency,
+      ),
+    );
     this.elapsedToSpawn += expiredWaves * this.frequency;
     this.remainingLife -= expiredWaves * this.frequency;
 
     while (this.elapsedToSpawn <= 0) {
       if (this.active.length >= this.capacity) {
-        const unavailableWaves = 1 + Math.floor(-this.elapsedToSpawn / this.frequency);
+        const unavailableWaves =
+          1 + Math.floor(-this.elapsedToSpawn / this.frequency);
         this.remainingLife -= unavailableWaves * this.frequency;
         this.elapsedToSpawn += unavailableWaves * this.frequency;
       } else {
         this.remainingLife -= this.frequency;
         if (this.remainingLife > 0) {
-          const wave = Math.min(this.waveSize, this.capacity - this.active.length);
-          for (let index = 0; index < wave; index++) this.createParticle(index, -this.elapsedToSpawn);
+          const wave = Math.min(
+            this.waveSize,
+            this.capacity - this.active.length,
+          );
+          for (let index = 0; index < wave; index++) {
+            this.createParticle(index, -this.elapsedToSpawn);
+          }
         }
         this.elapsedToSpawn += this.frequency;
       }
@@ -149,15 +207,24 @@ export class ParticleEmitter {
     }
   }
 
-  /** Samples a particle for its position within the wave and advances it to its age in the current frame. */
+  /**
+   * Samples a particle for its position within the wave and advances it to its
+   * age in the current frame.
+   */
   private createParticle(waveIndex: number, age: number) {
-    if (this.spawnChance < 1 && Math.random() >= this.spawnChance) return;
+    if (this.spawnChance < 1 && Math.random() >= this.spawnChance) {
+      return;
+    }
     const lifetime = randomRange(this.config.lifetime);
-    if (age >= lifetime) return;
+    if (age >= lifetime) {
+      return;
+    }
 
     const texture = this.selectTexture();
     const speedMultiplier = randomBetween(this.minimumSpeed, 1);
-    const scaleMultiplier = this.scale.varies ? randomBetween(this.minimumScale, 1) : 1;
+    const scaleMultiplier = this.scale.varies
+      ? randomBetween(this.minimumScale, 1)
+      : 1;
     const spin = randomRange(this.config.rotationSpeed) * radians;
     const spawn = this.spawn(waveIndex);
     const directionX = Math.cos(spawn.direction);
@@ -171,11 +238,22 @@ export class ParticleEmitter {
       rotation: this.config.noRotation ? 0 : spawn.direction,
     });
     const batch = this.batchFor(texture);
-    if (this.config.addAtBack) batch.addParticleAt(particle, 0);
-    else batch.addParticle(particle);
+    if (this.config.addAtBack) {
+      batch.addParticleAt(particle, 0);
+    } else {
+      batch.addParticle(particle);
+    }
 
     const state = {
-      particle, batch, age: 0, lifetime, directionX, directionY, speedMultiplier, scaleMultiplier, spin,
+      particle,
+      batch,
+      age: 0,
+      lifetime,
+      directionX,
+      directionY,
+      speedMultiplier,
+      scaleMultiplier,
+      spin,
       velocityX: directionX * this.speed.start * speedMultiplier,
       velocityY: directionY * this.speed.start * speedMultiplier,
     };
@@ -183,24 +261,43 @@ export class ParticleEmitter {
     this.active.push(state);
   }
 
-  /** Selects a texture in configured order or at random, falling back while assets load. */
+  /**
+   * Selects a texture in configured order or at random, falling back while
+   * assets load.
+   */
   private selectTexture() {
-    if (!this.textures.length) return Texture.EMPTY;
-    if (this.textures.length === 1) return this.textures[0];
-    if (this.config.orderedArt) return this.textures[this.textureIndex++ % this.textures.length];
+    if (!this.textures.length) {
+      return Texture.EMPTY;
+    }
+    if (this.textures.length === 1) {
+      return this.textures[0];
+    }
+    if (this.config.orderedArt) {
+      return this.textures[this.textureIndex++ % this.textures.length];
+    }
     return this.textures[Math.floor(Math.random() * this.textures.length)];
   }
 
-  /** Extends a contiguous run of particles sharing one texture source so translucent particles keep their draw order. */
+  /**
+   * Extends a contiguous run of particles sharing one texture source so
+   * translucent particles keep their draw order.
+   */
   private batchFor(texture: Texture) {
     const back = this.config.addAtBack;
     const current = back ? this.batches[0] : this.batches.at(-1);
-    if (current?.texture?.source === texture.source) return current;
+    if (current?.texture?.source === texture.source) {
+      return current;
+    }
 
     const batch = new ParticleContainer<Particle>({
       texture,
       blendMode: this.mode,
-      dynamicProperties: { position: true, rotation: true, vertex: true, color: true },
+      dynamicProperties: {
+        position: true,
+        rotation: true,
+        vertex: true,
+        color: true,
+      },
     });
     if (back) {
       this.parent.addChildAt(batch, 0);
@@ -212,13 +309,17 @@ export class ParticleEmitter {
     return batch;
   }
 
-  /** Evaluates lifetime curves and integrates linear and angular motion for a single particle. */
+  /**
+   * Evaluates lifetime curves and integrates linear and angular motion for a
+   * single particle.
+   */
   private advance(state: ParticleState, elapsed: number) {
     const { particle } = state;
     state.age += elapsed;
     const progress = this.ease(state.age / state.lifetime);
     particle.alpha = this.alpha.at(progress);
-    particle.scaleX = particle.scaleY = this.scale.at(progress) * state.scaleMultiplier;
+    particle.scaleX = particle.scaleY =
+      this.scale.at(progress) * state.scaleMultiplier;
     particle.tint = this.color.at(progress);
 
     const accelerates = this.acceleration.x !== 0 || this.acceleration.y !== 0;
@@ -227,26 +328,43 @@ export class ParticleEmitter {
   }
 
   /** Updates linear velocity and position for the elapsed time. */
-  private moveParticle(state: ParticleState, elapsed: number, progress: number, accelerates: boolean) {
+  private moveParticle(
+    state: ParticleState,
+    elapsed: number,
+    progress: number,
+    accelerates: boolean,
+  ) {
     const { velocityX, velocityY, particle } = state;
     this.updateVelocity(state, elapsed, progress, accelerates);
-    // Use midpoint velocity for acceleration, including when the ending speed is clamped.
+    // Use midpoint velocity for acceleration, including when the ending speed
+    // is clamped.
     const useMidpoint = accelerates && !this.speed.varies;
-    const movementX = useMidpoint ? (velocityX + state.velocityX) / 2 : state.velocityX;
-    const movementY = useMidpoint ? (velocityY + state.velocityY) / 2 : state.velocityY;
+    const movementX = useMidpoint
+      ? (velocityX + state.velocityX) / 2
+      : state.velocityX;
+    const movementY = useMidpoint
+      ? (velocityY + state.velocityY) / 2
+      : state.velocityY;
     particle.x += movementX * elapsed;
     particle.y += movementY * elapsed;
   }
 
   /** Samples a speed curve or applies the configured acceleration and speed limit. */
-  private updateVelocity(state: ParticleState, elapsed: number, progress: number, accelerates: boolean) {
+  private updateVelocity(
+    state: ParticleState,
+    elapsed: number,
+    progress: number,
+    accelerates: boolean,
+  ) {
     if (this.speed.varies) {
       const speed = this.speed.at(progress) * state.speedMultiplier;
       state.velocityX = state.directionX * speed;
       state.velocityY = state.directionY * speed;
       return;
     }
-    if (!accelerates) return;
+    if (!accelerates) {
+      return;
+    }
     state.velocityX += this.acceleration.x * elapsed;
     state.velocityY += this.acceleration.y * elapsed;
     const speed = Math.hypot(state.velocityX, state.velocityY);
@@ -258,10 +376,14 @@ export class ParticleEmitter {
   }
 
   /** Integrates spin or points the particle along its accelerating movement. */
-  private rotateParticle(state: ParticleState, elapsed: number, accelerates: boolean) {
+  private rotateParticle(
+    state: ParticleState,
+    elapsed: number,
+    accelerates: boolean,
+  ) {
     if (this.rotationAcceleration || state.spin) {
       const endSpin = state.spin + this.rotationAcceleration * elapsed;
-      state.particle.rotation += (state.spin + endSpin) / 2 * elapsed;
+      state.particle.rotation += ((state.spin + endSpin) / 2) * elapsed;
       state.spin = endSpin;
     } else if (accelerates && !this.config.noRotation) {
       state.particle.rotation = Math.atan2(state.velocityY, state.velocityX);

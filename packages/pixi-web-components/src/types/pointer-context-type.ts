@@ -10,7 +10,7 @@ export enum PointerContextActionType {
   StartOver,
   EndOver,
   StartInteraction,
-  EndInteraction
+  EndInteraction,
 }
 export type PointerContextAction = {
   type: PointerContextActionType;

@@ -7,7 +7,7 @@ export type RenderingEventType = {
   onAfterRender?: () => void;
   /** Receives the latest canvas rendering dimensions in pixels. */
   onResize?: (size: { width: number; height: number }) => void;
-}
+};
 
 export type GenericHtmlEventType = {
   /** Handles a mouse button press over the target. */
@@ -40,35 +40,42 @@ export type GenericHtmlEventType = {
   onTouchMove?: EventListener;
   /** Handles a touch starting over the target. */
   onTouchStart?: EventListener;
-}
-
-export type GenericEventType = GenericHtmlEventType & RenderingEventType & {
-  /** Handles a primary mouse click on the display object. */
-  onClick?: EventListener;
-  /** Handles a mouse release outside the display object after a press on it. */
-  onMouseUpOutside?: EventListener;
-  /** Handles a completed pointer tap on the display object. */
-  onPointerTap?: EventListener;
-  /** Handles a pointer release outside the display object after a press on it. */
-  onPointerUpOutside?: EventListener;
-  /** Handles a removed-from lifecycle event emitted by the display object. */
-  onRemovedFrom?: EventListener;
-  /** Handles a completed secondary mouse click on the display object. */
-  onRightClick?: EventListener;
-  /** Handles a secondary mouse button press over the display object. */
-  onRightDown?: EventListener;
-  /** Handles a secondary mouse button release over the display object. */
-  onRightUp?: EventListener;
-  /** Handles a secondary mouse button release outside the display object after a press on it. */
-  onRightUpOutside?: EventListener;
-  /** Handles a completed touch tap on the display object. */
-  onTap?: EventListener;
-  /** Handles a touch release outside the display object after a touch starting on it. */
-  onTouchEndOutside?: EventListener;
-  /** Handles the display object being attached to a parent. */
-  onAdded?: EventListener;
-  /** Handles the display object being detached from its parent. */
-  onRemoved?: EventListener;
-  /** Handles another display object being attached as a child. */
-  onChildAdded?: EventListener;
 };
+
+export type GenericEventType = GenericHtmlEventType &
+  RenderingEventType & {
+    /** Handles a primary mouse click on the display object. */
+    onClick?: EventListener;
+    /** Handles a mouse release outside the display object after a press on it. */
+    onMouseUpOutside?: EventListener;
+    /** Handles a completed pointer tap on the display object. */
+    onPointerTap?: EventListener;
+    /** Handles a pointer release outside the display object after a press on it. */
+    onPointerUpOutside?: EventListener;
+    /** Handles a removed-from lifecycle event emitted by the display object. */
+    onRemovedFrom?: EventListener;
+    /** Handles a completed secondary mouse click on the display object. */
+    onRightClick?: EventListener;
+    /** Handles a secondary mouse button press over the display object. */
+    onRightDown?: EventListener;
+    /** Handles a secondary mouse button release over the display object. */
+    onRightUp?: EventListener;
+    /**
+     * Handles a secondary mouse button release outside the display object after
+     * a press on it.
+     */
+    onRightUpOutside?: EventListener;
+    /** Handles a completed touch tap on the display object. */
+    onTap?: EventListener;
+    /**
+     * Handles a touch release outside the display object after a touch starting
+     * on it.
+     */
+    onTouchEndOutside?: EventListener;
+    /** Handles the display object being attached to a parent. */
+    onAdded?: EventListener;
+    /** Handles the display object being detached from its parent. */
+    onRemoved?: EventListener;
+    /** Handles another display object being attached as a child. */
+    onChildAdded?: EventListener;
+  };

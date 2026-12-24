@@ -22,7 +22,9 @@ export class PixiMask extends PixiBaseComponent<PixiMaskProps> {
   /** Connects the element to its scene and starts its runtime subscriptions. */
   connectedCallback() {
     super.connectedCallback();
-    this.#unsubscribe = this.incomingContext?.texture.subscribe(() => this.applyProps());
+    this.#unsubscribe = this.incomingContext?.texture.subscribe(() => {
+      return this.applyProps();
+    });
   }
 
   /** Clears the element's subscriptions and scene resources when it is removed. */
@@ -35,7 +37,9 @@ export class PixiMask extends PixiBaseComponent<PixiMaskProps> {
 
   /** Removes the active mask and only clears a parent mask owned by this element. */
   #detach() {
-    if (this.#masked?.mask === this.element) this.#masked.mask = null;
+    if (this.#masked?.mask === this.element) {
+      this.#masked.mask = null;
+    }
     this.element.removeFromParent();
     this.#masked = undefined;
     this.incomingContext?.rendering.update();
@@ -44,11 +48,16 @@ export class PixiMask extends PixiBaseComponent<PixiMaskProps> {
   /** Applies the current declarative properties to the scene. */
   protected applyProps() {
     const context = this.incomingContext;
-    if (!context) return;
-    this.element.texture = context.texture.loadedTexture(this.value('texture')) ?? Texture.EMPTY;
+    if (!context) {
+      return;
+    }
+    this.element.texture =
+      context.texture.loadedTexture(this.value('texture')) ?? Texture.EMPTY;
     const parent = context.parent.parent;
     const enabled = this.value('enabled', true);
-    if (!enabled || parent !== this.#masked) this.#detach();
+    if (!enabled || parent !== this.#masked) {
+      this.#detach();
+    }
     if (enabled && !parent.destroyed && this.#masked !== parent) {
       parent.allowChildren = true;
       parent.addChild(this.element);
@@ -64,6 +73,10 @@ export class PixiMask extends PixiBaseComponent<PixiMaskProps> {
       const [left, top] = getRelativePosition(this.#masked);
       this.element.anchor.set(-left, -top);
     }
-    this.#parent?.measure(this.element, this.element.width, this.element.height);
+    this.#parent?.measure(
+      this.element,
+      this.element.width,
+      this.element.height,
+    );
   }
 }

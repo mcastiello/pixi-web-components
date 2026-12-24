@@ -7,13 +7,13 @@ export enum TweenState {
   Stop,
   Loop,
   Alternate,
-  Set
+  Set,
 }
 
 /** Selects the direction of timeline movement. */
 export enum TweenDirection {
   Forward,
-  Backward
+  Backward,
 }
 
 /** Identifies the lifecycle change reported by a tween. */
@@ -21,7 +21,7 @@ export enum TweenEvent {
   AnimationStart,
   AnimationComplete,
   AnimationIterate,
-  AnimationInvert
+  AnimationInvert,
 }
 
 export type TweenControls = {

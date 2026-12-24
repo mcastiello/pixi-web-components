@@ -1,14 +1,53 @@
-<div class="hero-logo" aria-hidden="true"><span class="wordmark">Pixi<span class="wordmark-marker">&lt;&gt;</span></span></div>
+<div class="hero-logo" aria-hidden="true">
+  <span class="wordmark"
+    >Pixi<span class="wordmark-marker">&lt;&gt;</span></span
+  >
+</div>
 
-<div class="introduction">Pixi Web Components lets you build a <a href="https://pixijs.com/">PixiJS</a> scene with custom HTML elements. Add a <a class="component-link" href="#/index/components/pixicanvas/">PixiCanvas</a> to start the renderer and animation loop. Nest sprites, graphics, and filters in the DOM, then update their attributes, JavaScript properties, or CSS custom properties. Use <a class="component-link" href="#/index/components/pixihtmlcontainer/">PixiHtmlContainer</a> to position HTML content over the scene.<br />The canvas manages the animation loop, resizing, and texture loading. Read the canvas contexts to listen for frame, pointer, or rendering updates, and use the companion packages for skeletal animation, particle effects, and tweens.</div>
+<div class="introduction">
+  Pixi Web Components lets you build a
+  <a href="https://pixijs.com/">PixiJS</a> scene with custom HTML elements. Add
+  a
+  <a class="component-link" href="#/index/components/pixicanvas/">PixiCanvas</a>
+  to start the renderer and animation loop. Nest sprites, graphics, and filters
+  in the DOM, then update their attributes, JavaScript properties, or CSS custom
+  properties. Use
+  <a class="component-link" href="#/index/components/pixihtmlcontainer/"
+    >PixiHtmlContainer</a
+  >
+  to position HTML content over the scene.<br />The canvas manages the animation
+  loop, resizing, and texture loading. Read the canvas contexts to listen for
+  frame, pointer, or rendering updates, and use the companion packages for
+  skeletal animation, particle effects, and tweens.
+</div>
 
 <h2>Installation</h2>
 
-<div class="introduction">Install <code class="inline-code">@mcastiello/pixi-web-components</code> with PixiJS 8.<div class="block"><code class="inline-code">npm install pixi.js@8 @mcastiello/pixi-web-components</code><br />or<br /><code class="inline-code">pnpm add pixi.js@8 @mcastiello/pixi-web-components</code></div>Or you can fork and build your own version from <a href="https://github.com/mcastiello/pixi-web-components" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
+<div class="introduction">
+  Install <code class="inline-code">@mcastiello/pixi-web-components</code> with
+  PixiJS 8.
+  <div class="block">
+    <code class="inline-code"
+      >npm install pixi.js@8 @mcastiello/pixi-web-components</code
+    ><br />or<br /><code class="inline-code"
+      >pnpm add pixi.js@8 @mcastiello/pixi-web-components</code
+    >
+  </div>
+  Or you can fork and build your own version from
+  <a
+    href="https://github.com/mcastiello/pixi-web-components"
+    target="_blank"
+    rel="noopener noreferrer"
+    >GitHub</a
+  >.
+</div>
 
 <h2>Usage</h2>
 
-<div class="introduction">Register the elements once, then add a canvas and its scene elements to your HTML.</div>
+<div class="introduction">
+  Register the elements once, then add a canvas and its scene elements to your
+  HTML.
+</div>
 <pre><code>&lt;script type="module"&gt;
   import { initialiseTags } from '@mcastiello/pixi-web-components';
 
@@ -20,25 +59,53 @@
     &lt;pixi-texture src="./static/assets/spaceship.png"&gt;&lt;/pixi-texture&gt;
   &lt;/pixi-sprite&gt;
 &lt;/pixi-canvas&gt;</code></pre>
-<details><summary>Parallax example source</summary><pre><code data-code="pixi-canvas-example.js"></code></pre></details>
-<details><summary>Shared DOM helper used by the examples</summary><pre><code data-code="scene.js"></code></pre></details>
+<details>
+  <summary>Parallax example source</summary>
+  <pre><code data-code="pixi-canvas-example.js"></code></pre>
+</details>
+<details>
+  <summary>Shared DOM helper used by the examples</summary>
+  <pre><code data-code="scene.js"></code></pre>
+</details>
 
-<div class="block"><div class="demo" data-demo="pixi-canvas-example" data-height="300"></div></div>
+<div class="block">
+  <div class="demo" data-demo="pixi-canvas-example" data-height="300"></div>
+</div>
 
 <h2>Documentation</h2>
 
-<div class="introduction">Please have a look through the following sections to learn all you need to know about the library:<br /><br /><a class="index-link" href="#/index/components/">Components</a>
-<a class="index-link" href="#/index/contexts/">Contexts</a>
-<a class="index-link" href="#/index/effects/">Effects</a>
-<a class="index-link" href="#/index/filters/">Filters</a>
-<a class="index-link" href="#/index/graphics/">Graphics</a>
-<a class="index-link" href="#/index/hooks/">Helpers</a>
-<a class="index-link" href="#/index/types/">Types</a></div>
+<div class="introduction">
+  Please have a look through the following sections to learn all you need to
+  know about the library:<br /><br /><a
+    class="index-link"
+    href="#/index/components/"
+    >Components</a
+  >
+  <a class="index-link" href="#/index/contexts/">Contexts</a>
+  <a class="index-link" href="#/index/effects/">Effects</a>
+  <a class="index-link" href="#/index/filters/">Filters</a>
+  <a class="index-link" href="#/index/graphics/">Graphics</a>
+  <a class="index-link" href="#/index/hooks/">Helpers</a>
+  <a class="index-link" href="#/index/types/">Types</a>
+</div>
 
 <h2>Spine add-on</h2>
 
-<div class="introduction">See <a class="component-link" href="#/index/components/pixispine/">PixiSpine</a> for an interactive skeleton animation and asset setup instructions.</div>
+<div class="introduction">
+  See
+  <a class="component-link" href="#/index/components/pixispine/">PixiSpine</a>
+  for an interactive skeleton animation and asset setup instructions.
+</div>
 
 <h2>Contacts and Issues</h2>
 
-<div class="introduction">Feel free to contact me and open issues on the project <a href="https://github.com/mcastiello/pixi-web-components" target="_blank" rel="noopener noreferrer">GitHub</a> page.</div>
+<div class="introduction">
+  Feel free to contact me and open issues on the project
+  <a
+    href="https://github.com/mcastiello/pixi-web-components"
+    target="_blank"
+    rel="noopener noreferrer"
+    >GitHub</a
+  >
+  page.
+</div>

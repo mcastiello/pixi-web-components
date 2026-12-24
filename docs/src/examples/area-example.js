@@ -1,11 +1,20 @@
-import { createSceneElement, createFlyby, updateProps, addToggle } from './scene.js';
+import {
+  createSceneElement,
+  createFlyby,
+  updateProps,
+  addToggle,
+} from './scene.js';
 
 /** Toggles clipping to a rectangular filter area. */
 export default function AreaExample({ height = 300, enabled = true } = {}) {
   const { canvas } = createFlyby(height);
   let rotation = 0;
   const hue = createSceneElement('pixi-hue-effect', { rotation });
-  const filter = createSceneElement('pixi-color-matrix-filter', { enabled }, hue);
+  const filter = createSceneElement(
+    'pixi-color-matrix-filter',
+    { enabled },
+    hue,
+  );
   const { onResize, onUpdate } = canvas.props;
   updateProps(canvas, {
     onResize: (size) => {
@@ -26,5 +35,7 @@ export default function AreaExample({ height = 300, enabled = true } = {}) {
     },
   });
   canvas.append(filter);
-  return addToggle(canvas, 'Toggle Filter', enabled, (enabled) => updateProps(filter, { enabled }));
+  return addToggle(canvas, 'Toggle Filter', enabled, (enabled) => {
+    return updateProps(filter, { enabled });
+  });
 }

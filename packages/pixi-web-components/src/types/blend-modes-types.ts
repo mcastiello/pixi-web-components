@@ -33,7 +33,7 @@ export enum BlendModes {
   SrcOut,
   SrcOver,
   Subtract,
-  Xor
+  Xor,
 }
 
 export const BlendModesMap = new Map<BlendModes, BLEND_MODES>([
@@ -68,5 +68,5 @@ export const BlendModesMap = new Map<BlendModes, BLEND_MODES>([
   [BlendModes.SrcOut, 'normal'],
   [BlendModes.SrcOver, 'normal'],
   [BlendModes.Subtract, 'subtract'],
-  [BlendModes.Xor, 'normal']
+  [BlendModes.Xor, 'normal'],
 ]);

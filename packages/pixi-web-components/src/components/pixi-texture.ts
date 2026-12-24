@@ -3,13 +3,17 @@ import type { PixiTextureProps } from '../props/index.js';
 import { PixiBaseComponent } from './pixi-base-component.js';
 
 /** Loads a texture and publishes it to compatible parent components. */
-export class PixiTexture<Props extends PixiTextureProps = PixiTextureProps> extends PixiBaseComponent<Props> {
+export class PixiTexture<
+  Props extends PixiTextureProps = PixiTextureProps,
+> extends PixiBaseComponent<Props> {
   #source?: string;
   #loadedTexture?: Texture;
   #loadVersion = 0;
 
   /** Returns the current native texture, if one is available. */
-  get texture() { return this.#loadedTexture; }
+  get texture() {
+    return this.#loadedTexture;
+  }
 
   /** Applies the current declarative properties to the scene. */
   protected applyProps() {
@@ -19,16 +23,24 @@ export class PixiTexture<Props extends PixiTextureProps = PixiTextureProps> exte
       const request = ++this.#loadVersion;
       this.#setTexture(undefined);
       if (source) {
-        void Assets.load<unknown>(source).then((asset) => {
-          // A newer source or a disconnection invalidates this result.
-          if (request !== this.#loadVersion) return;
-          if (!(asset instanceof Texture)) throw new TypeError('Asset is not a Pixi texture.');
-          this.#setTexture(asset);
-          this.props.onLoad?.();
-          this.emit('load', asset);
-        }).catch((error: unknown) => {
-          if (request === this.#loadVersion) this.emit('asset-error', { src: source, error });
-        });
+        void Assets.load<unknown>(source)
+          .then((asset) => {
+            // A newer source or a disconnection invalidates this result.
+            if (request !== this.#loadVersion) {
+              return;
+            }
+            if (!(asset instanceof Texture)) {
+              throw new TypeError('Asset is not a Pixi texture.');
+            }
+            this.#setTexture(asset);
+            this.props.onLoad?.();
+            this.emit('load', asset);
+          })
+          .catch((error: unknown) => {
+            if (request === this.#loadVersion) {
+              this.emit('asset-error', { src: source, error });
+            }
+          });
       }
     }
     this.publishTexture(this.texture);
@@ -43,9 +55,13 @@ export class PixiTexture<Props extends PixiTextureProps = PixiTextureProps> exte
   /** Publishes the texture to the current scene context with its optional name. */
   protected publishTexture(texture?: Texture) {
     const context = this.incomingContext;
-    if (!context) return;
+    if (!context) {
+      return;
+    }
     const name = this.value('name');
-    if (texture && name) texture.label = name;
+    if (texture && name) {
+      texture.label = name;
+    }
     context.texture.textureUpdate(context, this, texture);
   }
 

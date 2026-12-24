@@ -9,7 +9,10 @@ export class Point extends PixiBaseComponent<Partial<PointProps>> {
 
   /** Applies the current declarative properties to the scene. */
   protected applyProps() {
-    this.incomingContext?.points.addPoint(this.#id, { x: this.value('x', 0) ?? 0, y: this.value('y', 0) ?? 0 });
+    this.incomingContext?.points.addPoint(this.#id, {
+      x: this.value('x', 0) ?? 0,
+      y: this.value('y', 0) ?? 0,
+    });
   }
 
   /** Clears the element's subscriptions and scene resources when it is removed. */

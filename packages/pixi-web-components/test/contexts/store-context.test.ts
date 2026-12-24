@@ -10,7 +10,9 @@ class Counter extends StoreContext<{ count: number }> {
 }
 
 test('skips queued notifications when the subscriber has already unsubscribed', async () => {
-  const store = new Counter(document.createElement('pixi-canvas'), { count: 0 });
+  const store = new Counter(document.createElement('pixi-canvas'), {
+    count: 0,
+  });
   const report = jest.fn();
   const unsubscribe = store.subscribe(report);
   store.setCount(5);

@@ -5,21 +5,29 @@ import type { PixiRenderTextureProps } from '../props/index.js';
 import { PixiBaseComponent } from './pixi-base-component.js';
 
 /** Renders descendant display objects into a reusable offscreen texture. */
-export class PixiRenderTexture extends PixiBaseComponent<Partial<PixiRenderTextureProps>> {
+export class PixiRenderTexture extends PixiBaseComponent<
+  Partial<PixiRenderTextureProps>
+> {
   readonly stage = new Container();
   #local?: RenderingContext;
   #parent?: ParentContext;
   #texture?: RenderTexture;
 
   /** Returns the current native texture, if one is available. */
-  get texture() { return this.#texture; }
+  get texture() {
+    return this.#texture;
+  }
 
   /** Provides the child elements with this element's scoped scene context. */
   protected contextForChildren(context: PixiContext): PixiContext {
     const canvas = context.rendering.canvas;
     this.#local = new RenderingContext(canvas, this.stage, context.rendering);
     this.#parent = new ParentContext(canvas, this.stage);
-    return { ...super.contextForChildren(context), rendering: this.#local, parent: this.#parent };
+    return {
+      ...super.contextForChildren(context),
+      rendering: this.#local,
+      parent: this.#parent,
+    };
   }
 
   /** Applies the current declarative properties to the scene. */
@@ -34,12 +42,28 @@ export class PixiRenderTexture extends PixiBaseComponent<Partial<PixiRenderTextu
   /** Renders the offscreen stage and publishes its texture after invalidation. */
   sceneMeasure() {
     const context = this.incomingContext;
-    if (!context || !this.#local?.renderer || !this.#local.consumeInvalidation()) return;
+    if (
+      !context ||
+      !this.#local?.renderer ||
+      !this.#local.consumeInvalidation()
+    ) {
+      return;
+    }
     const { width, height, renderer } = this.#local;
-    if (!this.#texture) this.#texture = RenderTexture.create({ width, height });
-    else if (this.#texture.width !== width || this.#texture.height !== height) this.#texture.resize(width, height);
+    if (!this.#texture) {
+      this.#texture = RenderTexture.create({ width, height });
+    } else if (
+      this.#texture.width !== width ||
+      this.#texture.height !== height
+    ) {
+      this.#texture.resize(width, height);
+    }
     this.#texture.label = this.value('name') ?? this.id;
-    renderer.render({ container: this.stage, target: this.#texture, clear: true });
+    renderer.render({
+      container: this.stage,
+      target: this.#texture,
+      clear: true,
+    });
     context.texture.textureUpdate(context, this, this.#texture);
     context.rendering.update();
   }
@@ -47,7 +71,9 @@ export class PixiRenderTexture extends PixiBaseComponent<Partial<PixiRenderTextu
   /** Clears the element's subscriptions and scene resources when it is removed. */
   disconnectedCallback() {
     const context = this.incomingContext;
-    if (context) context.texture.textureUpdate(context, this);
+    if (context) {
+      context.texture.textureUpdate(context, this);
+    }
     this.#texture?.destroy(true);
     this.#texture = undefined;
     this.#local = undefined;

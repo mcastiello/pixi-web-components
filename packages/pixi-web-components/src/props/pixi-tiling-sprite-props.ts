@@ -16,7 +16,7 @@ export enum TilingSpriteProps {
   TileY = 'tileY',
   TileScaleX = 'tileScaleX',
   TileScaleY = 'tileScaleY',
-  UvRespectAnchor = 'uvRespectAnchor'
+  UvRespectAnchor = 'uvRespectAnchor',
 }
 
 export type TilingSpritePropsMap = Map<TilingSpriteProps, PropValue>;

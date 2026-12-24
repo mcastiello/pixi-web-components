@@ -12,7 +12,11 @@ test('composes requested skins and keeps the original hooks available for cleanu
     const originalHook = rig.beforeUpdateWorldTransforms;
     const beforeUpdate = jest.fn();
     const configure = createSpineRig(rig);
-    const options = { skin: 'base', skins: ['detail'], onBeforeUpdateWorldTransforms: beforeUpdate };
+    const options = {
+      skin: 'base',
+      skins: ['detail'],
+      onBeforeUpdateWorldTransforms: beforeUpdate,
+    };
 
     expect(configure(options)).toBe(true);
     expect(rig.skeleton.skin?.name).toBe('composed');

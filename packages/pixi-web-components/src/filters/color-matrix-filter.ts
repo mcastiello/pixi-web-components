@@ -8,12 +8,21 @@ export interface ColorMatrixFilterProps extends PixiFilterOptions<NativeColorMat
   alpha?: number;
 }
 
-/** Applies the effects declared inside this element as one native color-matrix filter. */
-export class ColorMatrixFilter extends PixiFilter<NativeColorMatrixFilter, ColorMatrixFilterProps> {
+/**
+ * Applies the effects declared inside this element as one native color-matrix
+ * filter.
+ */
+export class ColorMatrixFilter extends PixiFilter<
+  NativeColorMatrixFilter,
+  ColorMatrixFilterProps
+> {
   #effects?: EffectContext;
   #unsubscribe?: () => void;
 
-  /** Scopes effect declarations to this filter and observes changes in the effect list. */
+  /**
+   * Scopes effect declarations to this filter and observes changes in the
+   * effect list.
+   */
   protected contextForChildren(context: PixiContext): PixiContext {
     const parentContext = super.contextForChildren(context);
     const canvas = context.rendering.canvas;
@@ -40,8 +49,13 @@ export class ColorMatrixFilter extends PixiFilter<NativeColorMatrixFilter, Color
   }
 
   /** Rebuilds the native color matrix from the active effect list. */
-  #updateMatrix(effects: Iterable<EffectValue> = this.#effects?.state.effects.values() ?? []): void {
-    if (this.element) applyColorEffects(this.element, effects);
+  #updateMatrix(
+    effects: Iterable<EffectValue> = this.#effects?.state.effects.values() ??
+      [],
+  ): void {
+    if (this.element) {
+      applyColorEffects(this.element, effects);
+    }
   }
 
   /** Clears the element's subscriptions and scene resources when it is removed. */

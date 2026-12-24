@@ -1,19 +1,75 @@
 <h1>PixiRenderTexture</h1>
 <p><code class="inline-code">&lt;pixi-render-texture&gt;</code></p>
 
-<div class="introduction">The render texture creates a new scene/context that will be rendered into a texture and, as such, can be used as a source for all those components that can accept a texture as a child, like a <a class="component-link" href="#/index/components/pixisprite/">PixiSprite</a>, a <a class="component-link" href="#/index/components/pixianimatedsprite/">PixiAnimatedSprite</a> or a <a class="component-link" href="#/index/components/pixitilingsprite/">PixiTilingSprite</a>. The use of this particular texture is recommended when you need to create dynamically a complex scene that will stay mostly static for the rest of the game. Rendering inside a texture is expensive, but if it is used to collapse together different objects into a single sprite, it can be a good way to optimise performances.<br />Once you added the texture to its container, you can than use it as the main <a class="component-link" href="#/index/components/pixicanvas/">PixiCanvas</a>.</div>
+<div class="introduction">
+  The render texture creates a new scene/context that will be rendered into a
+  texture and, as such, can be used as a source for all those components that
+  can accept a texture as a child, like a
+  <a class="component-link" href="#/index/components/pixisprite/">PixiSprite</a
+  >, a
+  <a class="component-link" href="#/index/components/pixianimatedsprite/"
+    >PixiAnimatedSprite</a
+  >
+  or a
+  <a class="component-link" href="#/index/components/pixitilingsprite/"
+    >PixiTilingSprite</a
+  >. The use of this particular texture is recommended when you need to create
+  dynamically a complex scene that will stay mostly static for the rest of the
+  game. Rendering inside a texture is expensive, but if it is used to collapse
+  together different objects into a single sprite, it can be a good way to
+  optimise performances.<br />Once you added the texture to its container, you
+  can than use it as the main
+  <a class="component-link" href="#/index/components/pixicanvas/">PixiCanvas</a
+  >.
+</div>
 
-<div class="block"><div class="demo" data-demo="pixi-render-texture-example" data-height="300"></div></div>
+<div class="block">
+  <div
+    class="demo"
+    data-demo="pixi-render-texture-example"
+    data-height="300"
+  ></div>
+</div>
 
-<div class="block"><pre><code data-code="pixi-render-texture-example.js"></code></pre></div>
+<div class="block">
+  <pre><code data-code="pixi-render-texture-example.js"></code></pre>
+</div>
 
 <h2>Properties</h2>
 
-<div class="table-container"><table>
-  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>name</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name or ID of the texture</td></tr>
-    <tr><td>width</td><td>✓</td><td><code>number</code></td><td><code>null</code></td><td>Width of the rendering context</td></tr>
-    <tr><td>height</td><td>✓</td><td><code>number</code></td><td><code>null</code></td><td>Height of the rendering context</td></tr>
-  </tbody>
-</table></div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Required</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>name</td>
+        <td></td>
+        <td><code>string</code></td>
+        <td><code>null</code></td>
+        <td>Name or ID of the texture</td>
+      </tr>
+      <tr>
+        <td>width</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>null</code></td>
+        <td>Width of the rendering context</td>
+      </tr>
+      <tr>
+        <td>height</td>
+        <td>✓</td>
+        <td><code>number</code></td>
+        <td><code>null</code></td>
+        <td>Height of the rendering context</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

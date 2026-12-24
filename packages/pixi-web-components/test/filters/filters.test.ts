@@ -1,10 +1,17 @@
-import { AlphaFilter as NativeAlphaFilter, ColorMatrixFilter as NativeColorMatrixFilter, Container, WebGLRenderer } from 'pixi.js';
+import {
+  AlphaFilter as NativeAlphaFilter,
+  ColorMatrixFilter as NativeColorMatrixFilter,
+  Container,
+  WebGLRenderer,
+} from 'pixi.js';
 import { EffectType } from '../../src';
 import { AlphaFilter, filterTags } from '../../src/filters';
 import { applyColorEffects } from '../../src/filters/effects/apply-color-effects';
 
 beforeEach(() => {
-  jest.spyOn(WebGLRenderer.prototype, 'init').mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
+  jest
+    .spyOn(WebGLRenderer.prototype, 'init')
+    .mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
 });
 
 afterEach(() => {
@@ -12,7 +19,10 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-/** Mounts filters under a container so native attachment matches the browser lifecycle. */
+/**
+ * Mounts filters under a container so native attachment matches the browser
+ * lifecycle.
+ */
 function mountFilters(...filters: HTMLElement[]) {
   const canvas = document.createElement('pixi-canvas');
   const wrapper = document.createElement('pixi-display-object');
@@ -87,7 +97,7 @@ test('color-matrix-filter keeps effects isolated between sibling filters', async
   expect(first.element?.matrix).toEqual(expected.matrix);
 });
 
-test('the effects module publishes changed parameters and disables the old matrix operation', async () => {
+test('updates effect parameters and removes the disabled operation', async () => {
   const matrix = document.createElement('pixi-color-matrix-filter');
   const effect = document.createElement('pixi-hue-effect');
   effect.props = { rotation: 20 };
@@ -104,7 +114,7 @@ test('the effects module publishes changed parameters and disables the old matri
   expect(matrix.element?.matrix).toEqual(expected.matrix);
 });
 
-test('apply-color-effects resets old state, applies effects in order, and skips disabled entries', () => {
+test('applies enabled effects in order starting from an empty matrix', () => {
   const filter = new NativeColorMatrixFilter();
   filter.greyscale(1, true);
   applyColorEffects(filter, [
@@ -121,5 +131,7 @@ test('apply-color-effects resets old state, applies effects in order, and skips 
 
 test('the filters barrel exports the constructors registered for built-in filters', () => {
   expect(filterTags['pixi-alpha-filter']).toBe(AlphaFilter);
-  expect(document.createElement('pixi-alpha-filter')).toBeInstanceOf(AlphaFilter);
+  expect(document.createElement('pixi-alpha-filter')).toBeInstanceOf(
+    AlphaFilter,
+  );
 });

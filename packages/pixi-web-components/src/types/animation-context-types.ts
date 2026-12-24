@@ -15,7 +15,7 @@ export type AnimationState = {
 
 export enum AnimationActionType {
   Progress,
-  Reset
+  Reset,
 }
 
 export type AnimationAction = {

@@ -22,7 +22,7 @@ export enum FilterProps {
   Quality = 'quality',
   RepeatEdgePixels = 'repeatEdgePixels',
   Noise = 'noise',
-  Seed = 'seed'
+  Seed = 'seed',
 }
 
 export type FilterPropsMap = Map<FilterProps, PropValue>;
@@ -48,4 +48,5 @@ export type NoiseFilterProps = AbstractFilterProps & {
   seed?: number;
 };
 
-export type AllFilterProps = AbstractFilterProps | BlurFilterProps | AlphaFilterProps | NoiseFilterProps;
+export type AllFilterProps =
+  AbstractFilterProps | BlurFilterProps | AlphaFilterProps | NoiseFilterProps;

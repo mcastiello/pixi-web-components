@@ -1,5 +1,19 @@
-import { PixiCanvas, PixiDisplayObject, PixiContainer, PixiSprite, PixiAnimatedSprite, PixiTilingSprite, PixiTexture,
-  PixiCanvasTexture, PixiRenderTexture, PixiMask, PixiGraphics, PixiText, PixiHtmlContainer, shapeTags } from '../components/index.js';
+import {
+  PixiCanvas,
+  PixiDisplayObject,
+  PixiContainer,
+  PixiSprite,
+  PixiAnimatedSprite,
+  PixiTilingSprite,
+  PixiTexture,
+  PixiCanvasTexture,
+  PixiRenderTexture,
+  PixiMask,
+  PixiGraphics,
+  PixiText,
+  PixiHtmlContainer,
+  shapeTags,
+} from '../components/index.js';
 import { filterTags } from '../filters/index.js';
 
 export const pixiTags = {
@@ -20,7 +34,9 @@ export const pixiTags = {
   ...filterTags,
 } as const;
 
-type PixiTags = { [Tag in keyof typeof pixiTags]: InstanceType<(typeof pixiTags)[Tag]> };
+type PixiTags = {
+  [Tag in keyof typeof pixiTags]: InstanceType<(typeof pixiTags)[Tag]>;
+};
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
@@ -28,7 +44,9 @@ declare global {
 }
 
 const layoutTags = ['pixi-canvas', 'pixi-html-container'];
-const sceneTags = Object.keys(pixiTags).filter((tag) => !layoutTags.includes(tag));
+const sceneTags = Object.keys(pixiTags).filter((tag) => {
+  return !layoutTags.includes(tag);
+});
 const stylesheet = `
 :where(pixi-canvas) {
   display: block;
@@ -67,7 +85,10 @@ const stylesheet = `
 `;
 
 /** Registers the Pixi element tags and installs the scene layout stylesheet once. */
-export function initialiseTags(registry: CustomElementRegistry = customElements, target: Document = document): void {
+export function initialiseTags(
+  registry: CustomElementRegistry = customElements,
+  target: Document = document,
+): void {
   if (!target.head.querySelector('style[data-pixi-web-components]')) {
     const style = target.createElement('style');
     style.setAttribute('data-pixi-web-components', '');
@@ -75,7 +96,9 @@ export function initialiseTags(registry: CustomElementRegistry = customElements,
     target.head.append(style);
   }
   for (const [name, constructor] of Object.entries(pixiTags)) {
-    if (!registry.get(name)) registry.define(name, constructor);
+    if (!registry.get(name)) {
+      registry.define(name, constructor);
+    }
   }
 }
 

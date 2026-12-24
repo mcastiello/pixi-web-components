@@ -7,7 +7,10 @@ export default function PixiTextureExample({ height = 300 } = {}) {
     createSceneElement(
       'pixi-sprite',
       { alignY: 0.5, alignX: 0.5 },
-      createSceneElement('pixi-texture', { name: 'ship', src: './static/assets/spaceship.png' }),
+      createSceneElement('pixi-texture', {
+        name: 'ship',
+        src: './static/assets/spaceship.png',
+      }),
     ),
   );
   return canvas;

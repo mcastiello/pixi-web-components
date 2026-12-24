@@ -8,7 +8,10 @@ import { updateGraphicsProps } from '../utils/properties.js';
 import { PixiDisplayObject } from './pixi-display-object.js';
 
 /** Draws the shapes and styles declared by its descendant elements. */
-export class PixiGraphics extends PixiDisplayObject<Graphics, PixiGraphicsProps> {
+export class PixiGraphics extends PixiDisplayObject<
+  Graphics,
+  PixiGraphicsProps
+> {
   /** Creates the native graphics object that draws descendant shapes. */
   constructor() {
     super(new Graphics());

@@ -1,4 +1,8 @@
-import { Animation, BoneData, SkeletonData } from '@esotericsoftware/spine-core';
+import {
+  Animation,
+  BoneData,
+  SkeletonData,
+} from '@esotericsoftware/spine-core';
 import { Spine } from '@esotericsoftware/spine-pixi-v8';
 import { createSpinePlayback } from '../src/spine-playback';
 
@@ -14,7 +18,9 @@ test('updates managed tracks and leaves native tracks intact', () => {
     const nativeTrack = rig.state.setAnimation(3, idle, true);
     const configure = createSpinePlayback(rig);
 
-    const tracks = [{ index: 0, animation: 'walk', queue: [{ animation: 'idle' }] }];
+    const tracks = [
+      { index: 0, animation: 'walk', queue: [{ animation: 'idle' }] },
+    ];
     expect(configure(tracks, 0.25)).toBe(true);
     expect(rig.state.tracks[0]?.animation?.name).toBe('walk');
     expect(rig.state.tracks[0]?.next?.animation?.name).toBe('idle');

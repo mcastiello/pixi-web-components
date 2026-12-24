@@ -2,7 +2,11 @@ import { createSceneElement, spaceTextures, updateProps } from './scene.js';
 
 /** Moves a sprite with progress supplied by the animation context. */
 export default function AnimatedProgressExample({ height = 300 } = {}) {
-  const ship = createSceneElement('pixi-sprite', { texture: 'ship', x: -150, alignY: 0.5 });
+  const ship = createSceneElement('pixi-sprite', {
+    texture: 'ship',
+    x: -150,
+    alignY: 0.5,
+  });
   let stop;
   const canvas = createSceneElement(
     'pixi-canvas',

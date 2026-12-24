@@ -5,13 +5,23 @@ import { LineCap, LineJoin } from '../../types/index.js';
 import { PixiBaseComponent } from '../pixi-base-component.js';
 
 /** Provides a local texture context for a shape style. */
-abstract class ShapeStyle<Props extends FillStyleType> extends PixiBaseComponent<Props> {
+abstract class ShapeStyle<
+  Props extends FillStyleType,
+> extends PixiBaseComponent<Props> {
   protected textureStyle?: ShapeTextureContext;
 
   /** Provides the child elements with this element's scoped scene context. */
   protected contextForChildren(context: PixiContext): PixiContext {
-    this.textureStyle = new ShapeTextureContext(context.rendering.canvas, () => this.applyProps());
-    return { ...super.contextForChildren(context), shapeTexture: this.textureStyle };
+    this.textureStyle = new ShapeTextureContext(
+      context.rendering.canvas,
+      () => {
+        return this.applyProps();
+      },
+    );
+    return {
+      ...super.contextForChildren(context),
+      shapeTexture: this.textureStyle,
+    };
   }
 
   /** Clears the element's subscriptions and scene resources when it is removed. */
@@ -45,10 +55,16 @@ export class LineStyle extends ShapeStyle<LineStyleType> {
   /** Applies the current declarative properties to the scene. */
   protected applyProps() {
     this.incomingContext?.shapeStyle.setLineStyle({
-      alpha: this.value('alpha', 1), color: this.value('color', 0), alignment: this.value('alignment', 0.5),
-      width: this.value('width', 1), cap: this.value('cap', LineCap.Butt), join: this.value('join', LineJoin.Miter),
-      miterLimit: this.value('miterLimit', 10), native: this.value('native', false),
-      texture: this.textureStyle?.texture, matrix: this.textureStyle?.matrix,
+      alpha: this.value('alpha', 1),
+      color: this.value('color', 0),
+      alignment: this.value('alignment', 0.5),
+      width: this.value('width', 1),
+      cap: this.value('cap', LineCap.Butt),
+      join: this.value('join', LineJoin.Miter),
+      miterLimit: this.value('miterLimit', 10),
+      native: this.value('native', false),
+      texture: this.textureStyle?.texture,
+      matrix: this.textureStyle?.matrix,
     });
   }
 

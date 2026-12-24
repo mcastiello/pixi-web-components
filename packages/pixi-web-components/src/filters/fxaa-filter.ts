@@ -1,7 +1,6 @@
 import { Filter, GlProgram } from 'pixi.js';
 import { PixiFilter } from './pixi-filter.js';
 
-
 const vertex = `
 in vec2 aPosition;
 out vec2 vTextureCoord;
@@ -73,7 +72,10 @@ void main() {
   direction /= min(abs(direction.x), abs(direction.y)) + reduction;
   direction = clamp(direction, vec2(-8.0), vec2(8.0)) * pixel;
 
-  vec3 nearColor = 0.5 * (samplePixel(uv - direction / 6.0).rgb + samplePixel(uv + direction / 6.0).rgb);
+  vec3 nearColor = 0.5 * (
+    samplePixel(uv - direction / 6.0).rgb +
+    samplePixel(uv + direction / 6.0).rgb
+  );
   vec3 farColor = 0.5 * nearColor + 0.25 * (
     samplePixel(uv - 0.5 * direction).rgb + samplePixel(uv + 0.5 * direction).rgb
   );
@@ -85,9 +87,16 @@ void main() {
 export class FXAAFilter extends PixiFilter {
   /** Reuses the supplied native filter or creates the element's default filter. */
   protected createFilter(): Filter {
-    return this.props.item ?? new Filter({
-      glProgram: GlProgram.from({ vertex, fragment, name: 'pixi-web-components-fxaa' }),
-      resources: {},
-    });
+    return (
+      this.props.item ??
+      new Filter({
+        glProgram: GlProgram.from({
+          vertex,
+          fragment,
+          name: 'pixi-web-components-fxaa',
+        }),
+        resources: {},
+      })
+    );
   }
 }

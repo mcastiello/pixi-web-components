@@ -2,7 +2,9 @@ import { Assets, Container, Texture, WebGLRenderer } from 'pixi.js';
 import '../src';
 
 beforeEach(() => {
-  jest.spyOn(WebGLRenderer.prototype, 'init').mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
+  jest
+    .spyOn(WebGLRenderer.prototype, 'init')
+    .mockRejectedValue(new Error('WebGL is unavailable in jsdom'));
 });
 
 afterEach(() => {
@@ -33,11 +35,20 @@ test('exposes committed, independent playback state to each canvas subscriber', 
 test('updates a connected sprite when a canvas texture becomes available', async () => {
   const canvas = document.createElement('pixi-canvas');
   const sprite = document.createElement('pixi-sprite');
-  jest.spyOn(Assets, 'add').mockImplementation(() => undefined);
-  jest.spyOn(Assets as { load(source: string): Promise<Texture> }, 'load').mockResolvedValue(Texture.WHITE);
+  jest.spyOn(Assets, 'add').mockImplementation(() => {
+    return undefined;
+  });
+  jest
+    .spyOn(Assets as { load(source: string): Promise<Texture> }, 'load')
+    .mockResolvedValue(Texture.WHITE);
   sprite.props = { texture: 'test-white' };
   const assets = new Promise<void>((resolve) => {
-    canvas.props = { textures: { 'test-white': 'white.png' }, onAllTexturesLoaded: () => resolve() };
+    canvas.props = {
+      textures: { 'test-white': 'white.png' },
+      onAllTexturesLoaded: () => {
+        return resolve();
+      },
+    };
   });
   canvas.append(sprite);
   document.body.append(canvas);

@@ -2,11 +2,22 @@ import type { PointData } from 'pixi.js';
 import type { PixiContainerProps } from '@mcastiello/pixi-web-components';
 
 export type ParticleRange = { min: number; max: number };
-export type ParticleEase = ((time: number) => number) | ((time: number, beginning: number, change: number, duration: number) => number) |
-  { cp: number; s: number; e: number }[];
+export type ParticleEase =
+  | ((time: number) => number)
+  | ((
+      time: number,
+      beginning: number,
+      change: number,
+      duration: number,
+    ) => number)
+  | { cp: number; s: number; e: number }[];
 export type ParticleValues<T> =
   | { start: T; end: T }
-  | { list: { value: T; time: number }[]; isStepped?: boolean; ease?: ParticleEase };
+  | {
+      list: { value: T; time: number }[];
+      isStepped?: boolean;
+      ease?: ParticleEase;
+    };
 
 type EmitterTiming = {
   lifetime: ParticleRange;

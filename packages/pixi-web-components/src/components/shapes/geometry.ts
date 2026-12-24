@@ -1,6 +1,15 @@
 import { Shapes } from '../../types/index.js';
-import type { ArcCurveType, ArcType, BezierCurveType, CircleType, EllipseType, QuadraticCurveType,
-  RectangleType, ShapeType, StarType } from '../../types/index.js';
+import type {
+  ArcCurveType,
+  ArcType,
+  BezierCurveType,
+  CircleType,
+  EllipseType,
+  QuadraticCurveType,
+  RectangleType,
+  ShapeType,
+  StarType,
+} from '../../types/index.js';
 import { Shape } from './shape.js';
 
 /** Draws a rectangle with optional rounded corners. */
@@ -8,9 +17,16 @@ export class Rectangle extends Shape<RectangleType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
     const radius = this.value('borderRadius');
-    return { type: radius ? Shapes.RoundedRect : Shapes.Rect, params: [
-      this.value('x') ?? 0, this.value('y') ?? 0, this.value('width') ?? 0, this.value('height') ?? 0, radius ?? 0,
-    ] };
+    return {
+      type: radius ? Shapes.RoundedRect : Shapes.Rect,
+      params: [
+        this.value('x') ?? 0,
+        this.value('y') ?? 0,
+        this.value('width') ?? 0,
+        this.value('height') ?? 0,
+        radius ?? 0,
+      ],
+    };
   }
 }
 
@@ -18,7 +34,14 @@ export class Rectangle extends Shape<RectangleType> {
 export class Circle extends Shape<CircleType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
-    return { type: Shapes.Circle, params: [this.value('x') ?? 0, this.value('y') ?? 0, this.value('radius') ?? 0] };
+    return {
+      type: Shapes.Circle,
+      params: [
+        this.value('x') ?? 0,
+        this.value('y') ?? 0,
+        this.value('radius') ?? 0,
+      ],
+    };
   }
 }
 
@@ -26,9 +49,15 @@ export class Circle extends Shape<CircleType> {
 export class Ellipse extends Shape<EllipseType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
-    return { type: Shapes.Ellipse, params: [
-      this.value('x') ?? 0, this.value('y') ?? 0, this.value('width') ?? 0, this.value('height') ?? 0,
-    ] };
+    return {
+      type: Shapes.Ellipse,
+      params: [
+        this.value('x') ?? 0,
+        this.value('y') ?? 0,
+        this.value('width') ?? 0,
+        this.value('height') ?? 0,
+      ],
+    };
   }
 }
 
@@ -37,8 +66,17 @@ export class Star extends Shape<StarType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
     const radius = this.value('radius') ?? 0;
-    return { type: Shapes.Star, params: [this.value('x') ?? 0, this.value('y') ?? 0, this.value('points') ?? 5,
-      radius, this.value('innerRadius') ?? radius / 2, this.value('rotation') ?? 0] };
+    return {
+      type: Shapes.Star,
+      params: [
+        this.value('x') ?? 0,
+        this.value('y') ?? 0,
+        this.value('points') ?? 5,
+        radius,
+        this.value('innerRadius') ?? radius / 2,
+        this.value('rotation') ?? 0,
+      ],
+    };
   }
 }
 
@@ -46,8 +84,17 @@ export class Star extends Shape<StarType> {
 export class Arc extends Shape<ArcType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
-    return { type: Shapes.Arc, params: [this.value('x') ?? 0, this.value('y') ?? 0, this.value('radius') ?? 0,
-      this.value('startAngle') ?? 0, this.value('endAngle') ?? 0, Number(this.value('anticlockwise') ?? false)] };
+    return {
+      type: Shapes.Arc,
+      params: [
+        this.value('x') ?? 0,
+        this.value('y') ?? 0,
+        this.value('radius') ?? 0,
+        this.value('startAngle') ?? 0,
+        this.value('endAngle') ?? 0,
+        Number(this.value('anticlockwise') ?? false),
+      ],
+    };
   }
 }
 
@@ -55,8 +102,17 @@ export class Arc extends Shape<ArcType> {
 export class QuadraticCurve extends Shape<QuadraticCurveType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
-    return { type: Shapes.QuadraticCurve, params: [this.value('xFrom') ?? 0, this.value('yFrom') ?? 0,
-      this.value('xTo') ?? 0, this.value('yTo') ?? 0, this.value('controlX') ?? 0, this.value('controlY') ?? 0] };
+    return {
+      type: Shapes.QuadraticCurve,
+      params: [
+        this.value('xFrom') ?? 0,
+        this.value('yFrom') ?? 0,
+        this.value('xTo') ?? 0,
+        this.value('yTo') ?? 0,
+        this.value('controlX') ?? 0,
+        this.value('controlY') ?? 0,
+      ],
+    };
   }
 }
 
@@ -64,9 +120,19 @@ export class QuadraticCurve extends Shape<QuadraticCurveType> {
 export class BezierCurve extends Shape<BezierCurveType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
-    return { type: Shapes.BezierCurve, params: [this.value('xFrom') ?? 0, this.value('yFrom') ?? 0,
-      this.value('xTo') ?? 0, this.value('yTo') ?? 0, this.value('controlX') ?? 0, this.value('controlY') ?? 0,
-      this.value('controlX2') ?? 0, this.value('controlY2') ?? 0] };
+    return {
+      type: Shapes.BezierCurve,
+      params: [
+        this.value('xFrom') ?? 0,
+        this.value('yFrom') ?? 0,
+        this.value('xTo') ?? 0,
+        this.value('yTo') ?? 0,
+        this.value('controlX') ?? 0,
+        this.value('controlY') ?? 0,
+        this.value('controlX2') ?? 0,
+        this.value('controlY2') ?? 0,
+      ],
+    };
   }
 }
 
@@ -74,9 +140,18 @@ export class BezierCurve extends Shape<BezierCurveType> {
 export class ArcCurve extends Shape<ArcCurveType> {
   /** Reads the geometry declared by this element. */
   protected definition(): ShapeType {
-    return { type: Shapes.ArcCurve, params: [this.value('xFrom') ?? 0, this.value('yFrom') ?? 0,
-      this.value('xTo') ?? 0, this.value('yTo') ?? 0, this.value('controlX') ?? 0, this.value('controlY') ?? 0,
-      this.value('radius') ?? 0] };
+    return {
+      type: Shapes.ArcCurve,
+      params: [
+        this.value('xFrom') ?? 0,
+        this.value('yFrom') ?? 0,
+        this.value('xTo') ?? 0,
+        this.value('yTo') ?? 0,
+        this.value('controlX') ?? 0,
+        this.value('controlY') ?? 0,
+        this.value('radius') ?? 0,
+      ],
+    };
   }
 }
 

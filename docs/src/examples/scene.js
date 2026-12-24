@@ -44,7 +44,9 @@ export function addToggle(canvas, label, initial, onChange) {
   const input = document.createElement('input');
   input.type = 'checkbox';
   input.checked = initial;
-  input.addEventListener('change', () => onChange(input.checked));
+  input.addEventListener('change', () => {
+    return onChange(input.checked);
+  });
   const toggle = document.createElement('label');
   toggle.append(input, ' ', label);
   const wrapper = document.createElement('div');
@@ -61,8 +63,14 @@ export function wrapDemo(canvas, ...children) {
 
 /** Creates a scene with a ship crossing a starfield. */
 export function createFlyby(height) {
-  const galaxy = createSceneElement('pixi-tiling-sprite', { texture: 'galaxy' });
-  const ship = createSceneElement('pixi-sprite', { texture: 'ship', x: -150, alignY: 0.5 });
+  const galaxy = createSceneElement('pixi-tiling-sprite', {
+    texture: 'galaxy',
+  });
+  const ship = createSceneElement('pixi-sprite', {
+    texture: 'ship',
+    x: -150,
+    alignY: 0.5,
+  });
   let position = 0;
   let trackWidth = 300;
   const canvas = createSceneElement(
@@ -85,7 +93,11 @@ export function createFlyby(height) {
 }
 
 /** Attaches a filter and adds a checkbox to enable or disable it. */
-export function createFilterDemo(height, filter, { onShip = false, tick } = {}) {
+export function createFilterDemo(
+  height,
+  filter,
+  { onShip = false, tick } = {},
+) {
   const { canvas, ship } = createFlyby(height);
   (onShip ? ship : canvas).append(filter);
   if (tick) {
@@ -98,7 +110,12 @@ export function createFilterDemo(height, filter, { onShip = false, tick } = {}) 
       },
     });
   }
-  return addToggle(canvas, 'Toggle Filter', filter.props.enabled !== false, (enabled) =>
-    updateProps(filter, { enabled }),
+  return addToggle(
+    canvas,
+    'Toggle Filter',
+    filter.props.enabled !== false,
+    (enabled) => {
+      return updateProps(filter, { enabled });
+    },
   );
 }
