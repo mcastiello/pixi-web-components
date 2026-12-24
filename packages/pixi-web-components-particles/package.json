@@ -1,0 +1,43 @@
+{
+  "name": "@mcastiello/pixi-web-components-particles",
+  "version": "0.1.0",
+  "description": "Integrate particle effects with Pixi Web Components",
+  "author": "mcastiello",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcastiello/pixi-web-components.git",
+    "directory": "packages/pixi-web-components-particles"
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rolldown -c && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@mcastiello/pixi-web-components": "workspace:^",
+    "pixi.js": "^8.24.0"
+  },
+  "devDependencies": {
+    "@mcastiello/pixi-web-components": "workspace:^",
+    "pixi.js": "^8.24.0",
+    "rolldown": "^1.5.1"
+  },
+  "files": [
+    "dist"
+  ]
+}

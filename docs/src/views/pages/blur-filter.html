@@ -1,0 +1,26 @@
+<h1>BlurFilter</h1>
+<p><code class="inline-code">&lt;pixi-blur-filter&gt;</code></p>
+
+<div class="introduction">Apply a blur filter to the element. Blur can be applied on a single axis (<code class="inline-code">blurX</code> or <code class="inline-code">blurY</code>) or on both at the sa time (<code class="inline-code">blur</code>)</div>
+
+<div class="block"><div class="demo" data-demo="blur-filter-example" data-height="300"></div></div>
+
+<div class="block"><pre><code data-code="blur-filter-example.js"></code></pre></div>
+
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>blur</td><td></td><td><code>number</code></td><td><code>2</code></td><td>Blur value on both axis</td></tr>
+    <tr><td>blurX</td><td></td><td><code>number</code></td><td><code>2</code></td><td>Blur value on the X axis</td></tr>
+    <tr><td>blurY</td><td></td><td><code>number</code></td><td><code>2</code></td><td>Blur value on the Y axis</td></tr>
+    <tr><td>quality</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Quality of the filter</td></tr>
+    <tr><td>repeatEdgePixels</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether or not to repeat the pixels at the edge of the element</td></tr>
+    <tr><td>blendMode</td><td></td><td><code>BlendMode</code></td><td><code>BlendModes.Normal</code></td><td>Mode used to blend the filter with the element</td></tr>
+    <tr><td>autoFit</td><td></td><td><code>boolean</code></td><td><code>true</code></td><td>If enabled, it will fit the filter area into boundaries for better performance</td></tr>
+    <tr><td>enabled</td><td></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the filter is applied to the element or not</td></tr>
+    <tr><td>padding</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Some filters require extra space to breath such as a blur. Increasing this will add extra width and height to the bounds of the object that the filter is applied to</td></tr>
+    <tr><td>resolution</td><td></td><td><code>number</code></td><td><code>1</code></td><td>The resolution of the filter</td></tr>
+  </tbody>
+</table></div>

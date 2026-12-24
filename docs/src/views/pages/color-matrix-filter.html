@@ -1,0 +1,22 @@
+<h1>ColorMatrixFilter</h1>
+<p><code class="inline-code">&lt;pixi-color-matrix-filter&gt;</code></p>
+
+<div class="introduction">This filter lets you apply a 5x4 matrix transformation on the RGBA color and alpha values of every pixel on your element. The filter will accept one or more effect children that will build up the final color matrix. For more details about all the effects available, please refer to the <a class="component-link" href="#/index/effects/">Effects</a> section.</div>
+
+<div class="block"><div class="demo" data-demo="color-matrix-filter-example" data-height="300"></div></div>
+
+<div class="block"><pre><code data-code="color-matrix-filter-example.js"></code></pre></div>
+
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>alpha</td><td></td><td><code>number</code></td><td><code>1</code></td><td>The opacity value to use when mixing the original and resultant colors</td></tr>
+    <tr><td>blendMode</td><td></td><td><code>BlendMode</code></td><td><code>BlendModes.Normal</code></td><td>Mode used to blend the filter with the element</td></tr>
+    <tr><td>autoFit</td><td></td><td><code>boolean</code></td><td><code>true</code></td><td>If enabled, it will fit the filter area into boundaries for better performance</td></tr>
+    <tr><td>enabled</td><td></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the filter is applied to the element or not</td></tr>
+    <tr><td>padding</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Some filters require extra space to breath such as a blur. Increasing this will add extra width and height to the bounds of the object that the filter is applied to</td></tr>
+    <tr><td>resolution</td><td></td><td><code>number</code></td><td><code>1</code></td><td>The resolution of the filter</td></tr>
+  </tbody>
+</table></div>

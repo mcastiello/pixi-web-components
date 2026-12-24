@@ -1,0 +1,45 @@
+{
+  "name": "@mcastiello/pixi-web-components-tween",
+  "version": "0.1.0",
+  "description": "Animate Pixi Web Components with tween timelines",
+  "author": "mcastiello",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcastiello/pixi-web-components.git",
+    "directory": "packages/pixi-web-components-tween"
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rolldown -c && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@mcastiello/pixi-web-components": "workspace:^"
+  },
+  "dependencies": {
+    "@mcastiello/simple-store": "^0.0.4",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@mcastiello/pixi-web-components": "workspace:^",
+    "rolldown": "^1.5.1"
+  },
+  "files": [
+    "dist"
+  ]
+}

@@ -1,0 +1,37 @@
+<h1>PixiGraphics</h1>
+<p><code class="inline-code">&lt;pixi-shape-texture&gt;</code></p>
+
+<div class="introduction">The <code class="inline-code">ShapeTexture</code> is very much similar to the <a class="component-link" href="#/index/components/pixitexture/">PixiTexture</a>. The main difference is that this type of texture can only be used as a child of a graphic style, either a <a class="component-link" href="#/index/graphics/fillstyle/">FillStyle</a> or a <a class="component-link" href="#/index/graphics/linestyle/">LineStyle</a>. It will be used to render the graphic shape inside a <a class="component-link" href="#/index/components/pixigraphics/">PixiGraphics</a> component.<br />As a texture element, it can load an asset either from the <a class="component-link" href="#/index/contexts/texturecontext/">TextureContext</a> or directly from a URL using the <code class="inline-code">src</code> property. It also provide you with a series of props that will allow you to transform the texture as you see fit (changing the scale, position, etc...)</div>
+
+<div class="block"><div class="demo" data-demo="pixi-shape-texture-example" data-height="200"></div></div>
+
+<div class="block"><pre><code data-code="pixi-shape-texture-example.js"></code></pre></div>
+
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>name</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name or ID of the texture</td></tr>
+    <tr><td>src</td><td>✓</td><td><code>string</code></td><td><code>null</code></td><td>Path to the asset to be loaded</td></tr>
+    <tr><td>texture</td><td>✓</td><td><code>string</code></td><td><code>null</code></td><td>Name of the texture to be used (required id <code class="inline-code">src</code> not defined)</td></tr>
+    <tr><td>x</td><td></td><td><code>number</code></td><td><code>0</code></td><td>X coordinate of the object relative to the parent</td></tr>
+    <tr><td>y</td><td></td><td><code>number</code></td><td><code>0</code></td><td>X coordinate of the object relative to the parent</td></tr>
+    <tr><td>pivotX</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Relative coordinate on the X axis of the point around which the object rotate</td></tr>
+    <tr><td>pivotY</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Relative coordinate on the Y axis of the point around which the object rotate</td></tr>
+    <tr><td>rotation</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Rotation of the object in radians</td></tr>
+    <tr><td>scaleX</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Scale of the object on the X axis</td></tr>
+    <tr><td>scaleY</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Scale of the object on the Y axis</td></tr>
+    <tr><td>skewX</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Skew transform value on the X axis</td></tr>
+    <tr><td>skewY</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Skew transform value on the Y axis</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Event Callbacks</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>onLoad</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Triggered when the source image is loaded</td></tr>
+  </tbody>
+</table></div>

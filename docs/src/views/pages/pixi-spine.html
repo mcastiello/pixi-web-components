@@ -1,0 +1,32 @@
+<h1>PixiSpine</h1>
+<p><code class="inline-code">&lt;pixi-spine&gt;</code></p>
+
+<div class="introduction"><code class="inline-code">PixiSpine</code> plays skeletal animations through the <a href="https://esotericsoftware.com/spine-pixi" target="_blank" rel="noopener noreferrer">Spine runtime for PixiJS</a>. Install the add-on alongside Pixi Web Components.<div class="block"><code class="inline-code">npm install @mcastiello/pixi-web-components-spine</code><br />or<br /><code class="inline-code">pnpm add @mcastiello/pixi-web-components-spine</code></div>Export a skeleton as JSON or binary data and a texture atlas from Spine 4.3. Keep the atlas and its page images in the same folder. Add the skeleton and atlas URLs to <code class="inline-code">PixiCanvas</code> and pass their aliases as <code class="inline-code">resource</code> and <code class="inline-code">atlas</code>. Use the animation name from your export to start playback.</div>
+
+<h2>Beacon demo</h2>
+
+<div class="introduction">Switch between Hover and Scan to crossfade between loops on the same skeleton. Use Pause to hold or resume the current pose. The Beacon rig and artwork are original. The runtime is covered by the <a href="./static/assets/spine-beacon/LICENSE-spine-runtime.txt" target="_blank" rel="noopener noreferrer">Spine Runtimes License Agreement</a>.</div>
+
+<div class="block"><div class="demo" data-demo="pixi-spine-example"></div></div>
+
+<div class="block"><pre><code data-code="pixi-spine-example.js"></code></pre></div>
+
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>resource</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Asset alias for a Spine 4.3 skeleton</td></tr>
+    <tr><td>skeletonData</td><td></td><td><code>SkeletonData</code></td><td><code>null</code></td><td>Parsed skeleton data to pass directly instead of an asset alias</td></tr>
+    <tr><td>atlas</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Atlas asset alias required when <code class="inline-code">resource</code> refers to an exported skeleton file</td></tr>
+    <tr><td>animation</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name of the animation to play</td></tr>
+    <tr><td>loop</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the selected animation repeats</td></tr>
+    <tr><td>paused</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to freeze the current pose and retain the playback position</td></tr>
+    <tr><td>defaultMix</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Default crossfade duration in seconds when switching animations</td></tr>
+    <tr><td>tracks</td><td></td><td><code>PixiSpineTrack[]</code></td><td><code>null</code></td><td>Independently configured tracks and queues that take precedence over the single animation props</td></tr>
+    <tr><td>skin</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name of the skin to use</td></tr>
+    <tr><td>trackIndex</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Animation track used to play the selected sequence</td></tr>
+    <tr><td>speed</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Playback multiplier for the skeleton</td></tr>
+    <tr><td>onReady</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Receives the native Spine instance when the rig is attached and configured</td></tr>
+  </tbody>
+</table></div>

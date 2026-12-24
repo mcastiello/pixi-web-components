@@ -1,0 +1,56 @@
+<h1>PixiCanvas</h1>
+<div class="introduction">The <code class="inline-code">&lt;pixi-canvas&gt;</code> element creates the canvas and stage, initializes the PixiJS renderer, loads textures, and starts the animation loop. It provides the store-backed scene contexts to descendants. Set complex options and callbacks through <code class="inline-code">canvas.props</code>.</div>
+
+<div class="block"><div class="demo" data-demo="pixi-canvas-example" data-height="300"></div></div>
+
+<div class="block"><pre><code data-code="pixi-canvas-example.js"></code></pre></div>
+
+<h2>HTML attributes and JavaScript properties</h2>
+<p>Scalar properties can be set with kebab-case attributes such as <code class="inline-code">height="300"</code> and <code class="inline-code">background="0x18263d"</code>. Assign objects and callbacks through <code class="inline-code">canvas.props</code>. To keep existing values when making a change, spread the previous props into the new object.</p>
+<p>Use <code class="inline-code">canvas.context</code> to read and subscribe to the scene stores. For example, <code class="inline-code">canvas.context.animation.subscribe(listener)</code> returns an unsubscribe function. The native canvas, stage, and renderer are available as <code class="inline-code">canvas.view</code>, <code class="inline-code">canvas.stage</code>, and <code class="inline-code">canvas.renderer</code>.</p>
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>id</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Canvas identifier</td></tr>
+    <tr><td>overflow</td><td></td><td><code><a class="component-link" href="#/index/types/overflow/">Overflow</a></code></td><td><code>Overflow.All</code></td><td>Whether HTML elements hovering the canvas should be seen if they overflow their container</td></tr>
+    <tr><td>className</td><td></td><td><code>string</code></td><td><code>null</code></td><td>CSS class name applied to the canvas element</td></tr>
+    <tr><td>width</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Width of the canvas</td></tr>
+    <tr><td>height</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Height of the canvas</td></tr>
+    <tr><td>retina</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to use a @2x canvas</td></tr>
+    <tr><td>speed</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Speed at which the rendered animations will run</td></tr>
+    <tr><td>background</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Set the background color of the canvas, if empty the canvas will be transparent</td></tr>
+    <tr><td>textures</td><td></td><td><code><a class="component-link" href="#/index/types/loadresourcetype/">LoadResourceType</a></code></td><td><code>[]</code></td><td>List of textures that will be loaded by the Pixi Loader</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Event Callbacks</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>onResize</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the canvas is resized</td></tr>
+    <tr><td>onUpdate</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed at every animation frame</td></tr>
+    <tr><td>onAfterRender</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed after a frame has been rendered on the canvas</td></tr>
+    <tr><td>onClick</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">click</code> event is triggered</td></tr>
+    <tr><td>onMouseDown</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mousedown</code> event is triggered</td></tr>
+    <tr><td>onMouseMove</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mousemove</code> event is triggered</td></tr>
+    <tr><td>onMouseOut</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mouseout</code> event is triggered</td></tr>
+    <tr><td>onMouseOver</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mouseover</code> event is triggered</td></tr>
+    <tr><td>onMouseUp</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mouseup</code> event is triggered</td></tr>
+    <tr><td>onPointerCancel</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointercancel</code> event is triggered</td></tr>
+    <tr><td>onPointerDown</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerdown</code> event is triggered</td></tr>
+    <tr><td>onPointerMove</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointermove</code> event is triggered</td></tr>
+    <tr><td>onPointerOut</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerout</code> event is triggered</td></tr>
+    <tr><td>onPointerOver</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerover</code> event is triggered</td></tr>
+    <tr><td>onPointerUp</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerup</code> event is triggered</td></tr>
+    <tr><td>onTouchCancel</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchcancel</code> event is triggered</td></tr>
+    <tr><td>onTouchEnd</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchend</code> event is triggered</td></tr>
+    <tr><td>onTouchMove</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchmove</code> event is triggered</td></tr>
+    <tr><td>onTouchStart</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchstart</code> event is triggered</td></tr>
+    <tr><td>onInteractionUpdate</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when <code class="inline-code">Pointer Context</code> is updated</td></tr>
+    <tr><td>onLoadProgress</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the Texture Loader progress in the download process</td></tr>
+    <tr><td>onAllTexturesLoaded</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when all the textures are loaded</td></tr>
+  </tbody>
+</table></div>

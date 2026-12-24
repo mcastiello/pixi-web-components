@@ -1,0 +1,49 @@
+<h1>PixiParticles</h1>
+<p><code class="inline-code">&lt;pixi-particles&gt;</code></p>
+
+<div class="introduction"><code class="inline-code">PixiParticles</code> renders particles using the PixiJS <a href="https://pixijs.com/8.x/guides/components/scene-objects/particle-container" target="_blank" rel="noopener noreferrer">ParticleContainer</a>. It accepts the legacy emitter configuration used by the examples.<br />This component comes as an external plugin, so, in order to use it, you first need to install it as a dependency:<div class="block"><code class="inline-code">npm install @mcastiello/pixi-web-components-particles</code><br />or<br /><code class="inline-code">pnpm add @mcastiello/pixi-web-components-particles</code></div>The configuration required by the component can be generated using this online tool: <a href="https://pixijs.io/pixi-particles-editor/#pixieDust" target="_blank" rel="noopener noreferrer">PixiParticleEditor</a> (which is provided by the plugin developer).</div>
+
+<div class="block"><div class="demo" data-demo="pixi-particles-example"></div></div>
+
+<div class="block"><pre><code data-code="pixi-particles-example.js"></code></pre></div>
+
+<div class="introduction">The following is the content of <code class="inline-code">./thruster.json</code>:</div>
+
+<div class="block"><pre><code data-code="thruster.json"></code></pre></div>
+
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>textures</td><td></td><td><code>string</code></td><td><code>null</code></td><td>List of texture names separated by a space</td></tr>
+    <tr><td>config</td><td>✓</td><td><code>ParticleEmitterConfig</code></td><td><code>null</code></td><td>Object containing the particle emitter configuration</td></tr>
+    <tr><td>emit</td><td></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether or not the emitter should generate particles</td></tr>
+    <tr><td>x</td><td></td><td><code>number</code></td><td><code>0</code></td><td>X coordinate of the object relative to the parent</td></tr>
+    <tr><td>y</td><td></td><td><code>number</code></td><td><code>0</code></td><td>X coordinate of the object relative to the parent</td></tr>
+    <tr><td>pivotX</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Relative coordinate on the X axis of the point around which the object rotate</td></tr>
+    <tr><td>pivotY</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Relative coordinate on the Y axis of the point around which the object rotate</td></tr>
+    <tr><td>rotation</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Rotation of the object in radians</td></tr>
+    <tr><td>scaleX</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Scale of the object on the X axis</td></tr>
+    <tr><td>scaleY</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Scale of the object on the Y axis</td></tr>
+    <tr><td>skewX</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Skew transform value on the X axis</td></tr>
+    <tr><td>skewY</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Skew transform value on the Y axis</td></tr>
+    <tr><td>alpha</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Value between 0 and 1 that defines the object opacity</td></tr>
+    <tr><td>angle</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Rotation of the object in degrees</td></tr>
+    <tr><td>buttonMode</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>When set to true it makes the element clickable and set the cursor as pointer</td></tr>
+    <tr><td>cursor</td><td></td><td><code><a class="component-link" href="#/index/types/cursortype/">CursorType</a></code></td><td><code>CursorType.None</code></td><td>Cursor used while hovering on the object</td></tr>
+    <tr><td>interactive</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the object is interactive (react to pointer events)</td></tr>
+    <tr><td>name</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name of the object</td></tr>
+    <tr><td>visible</td><td></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the object is visible or not</td></tr>
+    <tr><td>zIndex</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Order in which the object is rendered (only works if the parent <code class="inline-code">sortableChildren</code> is set to <code class="inline-code">true</code>)</td></tr>
+    <tr><td>width</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Width of the object</td></tr>
+    <tr><td>height</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Height of the object</td></tr>
+    <tr><td>sortableChildren</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the children of the element can be sorted through the <code class="inline-code">zIndex</code></td></tr>
+    <tr><td>filterArea</td><td></td><td><code><a class="component-link" href="#/index/types/area/">Area</a></code></td><td><code>null</code></td><td>Area over which the filters will be applied</td></tr>
+    <tr><td>hitArea</td><td></td><td><code><a class="component-link" href="#/index/types/area/">Area</a></code></td><td><code>null</code></td><td>Area of the element that will be used to test for interactions</td></tr>
+    <tr><td>impactArea</td><td></td><td><code><a class="component-link" href="#/index/types/area/">Area</a></code></td><td><code>null</code></td><td>Area of the element that will be used to test for impacts</td></tr>
+    <tr><td>detectImpacts</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether or not the component will detect or will be detected for impacts</td></tr>
+    <tr><td>impactClassName</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Class name of the object used for comparison during impact detection</td></tr>
+    <tr><td>impactFilter</td><td></td><td><code>string[]</code></td><td><code>[]</code></td><td>List of classes and names of components that will trigger the <code class="inline-code">onImpact</code> callback when an impact is detected</td></tr>
+  </tbody>
+</table></div>

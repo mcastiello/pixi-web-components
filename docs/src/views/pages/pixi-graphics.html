@@ -1,0 +1,89 @@
+<h1>PixiGraphics</h1>
+<p><code class="inline-code">&lt;pixi-graphics&gt;</code></p>
+
+<div class="introduction">This components will let you draw predefined shapes of custom paths/polygons inside the canvas. Please, refer to the <a class="component-link" href="#/index/graphics/">Graphics</a> for all the supported shapes and graphics. It is also possible to draw <a class="component-link" href="#/index/graphics/holes/">Holes</a> inside the shapes, check the example for details.<br />If you want to mix together different paths or curves, make sure that the first point of the next segment matches with the last point of the previous one. Also, set add a line style ONLY to the first segment. Check the second example for details.<br />The components that can be joined together are <a class="component-link" href="#/index/graphics/path/">Path</a>, <a class="component-link" href="#/index/graphics/arccurve/">ArcCurve</a>, <a class="component-link" href="#/index/graphics/beziercurve/">BezierCurve</a> and <a class="component-link" href="#/index/graphics/quadraticcurve/">QuadraticCurve</a>.</div>
+
+<div class="block"><div class="demo" data-demo="pixi-graphics-example" data-height="600"></div></div>
+
+<div class="block"><pre><code data-code="pixi-graphics-example.js"></code></pre></div>
+
+<div class="block"><div class="demo" data-demo="custom-path-example" data-height="200"></div></div>
+
+<div class="block"><pre><code data-code="custom-path-example.js"></code></pre></div>
+
+<h2>Properties</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>blendMode</td><td></td><td><code><a class="component-link" href="#/index/types/blendmodes/">BlendModes</a></code></td><td><code>BlendModes.Normal</code></td><td>Mode used to blend textures together</td></tr>
+    <tr><td>tint</td><td></td><td><code>number</code></td><td><code>0xffffff</code></td><td>Tint applied onto the texture</td></tr>
+    <tr><td>x</td><td></td><td><code>number</code></td><td><code>0</code></td><td>X coordinate of the object relative to the parent</td></tr>
+    <tr><td>y</td><td></td><td><code>number</code></td><td><code>0</code></td><td>X coordinate of the object relative to the parent</td></tr>
+    <tr><td>pivotX</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Relative coordinate on the X axis of the point around which the object rotate</td></tr>
+    <tr><td>pivotY</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Relative coordinate on the Y axis of the point around which the object rotate</td></tr>
+    <tr><td>rotation</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Rotation of the object in radians</td></tr>
+    <tr><td>scaleX</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Scale of the object on the X axis</td></tr>
+    <tr><td>scaleY</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Scale of the object on the Y axis</td></tr>
+    <tr><td>skewX</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Skew transform value on the X axis</td></tr>
+    <tr><td>skewY</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Skew transform value on the Y axis</td></tr>
+    <tr><td>alpha</td><td></td><td><code>number</code></td><td><code>1</code></td><td>Value between 0 and 1 that defines the object opacity</td></tr>
+    <tr><td>angle</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Rotation of the object in degrees</td></tr>
+    <tr><td>buttonMode</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>When set to true it makes the element clickable and set the cursor as pointer</td></tr>
+    <tr><td>cursor</td><td></td><td><code><a class="component-link" href="#/index/types/cursortype/">CursorType</a></code></td><td><code>CursorType.None</code></td><td>Cursor used while hovering on the object</td></tr>
+    <tr><td>interactive</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the object is interactive (react to pointer events)</td></tr>
+    <tr><td>name</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Name of the object</td></tr>
+    <tr><td>visible</td><td></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the object is visible or not</td></tr>
+    <tr><td>zIndex</td><td></td><td><code>number</code></td><td><code>0</code></td><td>Order in which the object is rendered (only works if the parent <code class="inline-code">sortableChildren</code> is set to <code class="inline-code">true</code>)</td></tr>
+    <tr><td>width</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Width of the object</td></tr>
+    <tr><td>height</td><td></td><td><code>number</code></td><td><code>null</code></td><td>Height of the object</td></tr>
+    <tr><td>sortableChildren</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the children of the element can be sorted through the <code class="inline-code">zIndex</code></td></tr>
+    <tr><td>filterArea</td><td></td><td><code><a class="component-link" href="#/index/types/area/">Area</a></code></td><td><code>null</code></td><td>Area over which the filters will be applied</td></tr>
+    <tr><td>hitArea</td><td></td><td><code><a class="component-link" href="#/index/types/area/">Area</a></code></td><td><code>null</code></td><td>Area of the element that will be used to test for interactions</td></tr>
+    <tr><td>impactArea</td><td></td><td><code><a class="component-link" href="#/index/types/area/">Area</a></code></td><td><code>null</code></td><td>Area of the element that will be used to test for impacts</td></tr>
+    <tr><td>detectImpacts</td><td></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether or not the component will detect or will be detected for impacts</td></tr>
+    <tr><td>impactClassName</td><td></td><td><code>string</code></td><td><code>null</code></td><td>Class name of the object used for comparison during impact detection</td></tr>
+    <tr><td>impactFilter</td><td></td><td><code>string[]</code></td><td><code>[]</code></td><td>List of classes and names of components that will trigger the <code class="inline-code">onImpact</code> callback when an impact is detected</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Event Callbacks</h2>
+
+<div class="table-container"><table>
+  <thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>onResize</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the canvas is resized</td></tr>
+    <tr><td>onUpdate</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed at every animation frame</td></tr>
+    <tr><td>onAfterRender</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed after a frame has been rendered on the canvas</td></tr>
+    <tr><td>onClick</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">click</code> event is triggered</td></tr>
+    <tr><td>onMouseDown</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mousedown</code> event is triggered</td></tr>
+    <tr><td>onMouseMove</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mousemove</code> event is triggered</td></tr>
+    <tr><td>onMouseOut</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mouseout</code> event is triggered</td></tr>
+    <tr><td>onMouseOver</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mouseover</code> event is triggered</td></tr>
+    <tr><td>onMouseUp</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mouseup</code> event is triggered</td></tr>
+    <tr><td>onMouseUpOutside</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">mouseupoutside</code> event is triggered</td></tr>
+    <tr><td>onPointerCancel</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointercancel</code> event is triggered</td></tr>
+    <tr><td>onPointerDown</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerdown</code> event is triggered</td></tr>
+    <tr><td>onPointerMove</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointermove</code> event is triggered</td></tr>
+    <tr><td>onPointerOut</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerout</code> event is triggered</td></tr>
+    <tr><td>onPointerOver</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerover</code> event is triggered</td></tr>
+    <tr><td>onPointerTap</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointertap</code> event is triggered</td></tr>
+    <tr><td>onPointerUp</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerup</code> event is triggered</td></tr>
+    <tr><td>onPointerUpOutside</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">pointerupoutside</code> event is triggered</td></tr>
+    <tr><td>onRemovedFrom</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">removedfrom</code> event is triggered</td></tr>
+    <tr><td>onRightClick</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">rightclick</code> event is triggered</td></tr>
+    <tr><td>onRightDown</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">rightdown</code> event is triggered</td></tr>
+    <tr><td>onRightUp</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">rightup</code> event is triggered</td></tr>
+    <tr><td>onRightUpOutside</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">rightupoutside</code> event is triggered</td></tr>
+    <tr><td>onTap</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">tap</code> event is triggered</td></tr>
+    <tr><td>onTouchCancel</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchcancel</code> event is triggered</td></tr>
+    <tr><td>onTouchEnd</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchend</code> event is triggered</td></tr>
+    <tr><td>onTouchEndOutside</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchendoutside</code> event is triggered</td></tr>
+    <tr><td>onTouchMove</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchmove</code> event is triggered</td></tr>
+    <tr><td>onTouchStart</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when the <code class="inline-code">touchstart</code> event is triggered</td></tr>
+    <tr><td>onAdded</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed the object is added to a parent element or into the rendered stage</td></tr>
+    <tr><td>onRemoved</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed the element is removed from it&#39; parent</td></tr>
+    <tr><td>onChildAdded</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed a child element is added</td></tr>
+    <tr><td>onImpact</td><td></td><td><code>function</code></td><td><code>null</code></td><td>Callback executed when an impact is detected</td></tr>
+  </tbody>
+</table></div>
