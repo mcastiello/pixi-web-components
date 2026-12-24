@@ -177,6 +177,37 @@ for (const name of animatedPages) {
   });
 }
 
+test('loads the shared logo in the navbar and introduction', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const navbarLogo = page
+    .getByRole('link', { name: 'Documentation home' })
+    .locator('img');
+  const introLogo = page.getByRole('img', { name: 'Pixi Web Components' });
+  const logoUrl = new URL('./static/assets/pixi-web-components.svg', page.url())
+    .href;
+
+  for (const logo of [navbarLogo, introLogo]) {
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveJSProperty('src', logoUrl);
+    await expect
+      .poll(() => {
+        return logo.evaluate((image) => {
+          return (image as HTMLImageElement).naturalWidth;
+        });
+      })
+      .toBeGreaterThan(0);
+  }
+
+  await page
+    .locator('.view-main')
+    .getByRole('link', { name: 'PixiCanvas', exact: true })
+    .click();
+  await expect(navbarLogo).toBeVisible();
+  await expect(navbarLogo).toHaveJSProperty('src', logoUrl);
+});
+
 test('loads the starter snippet and opens the canvas reference', async ({
   page,
 }) => {

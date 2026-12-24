@@ -57,34 +57,22 @@ button {
     20px 'Courier New',
     monospace;
 }
-.wordmark {
-  position: relative;
-  display: inline-block;
-  color: #e40046;
-  font:
-    900 29px/1 Arial,
-    sans-serif;
-  letter-spacing: -0.09em;
-  padding-right: 10px;
-}
-.wordmark-marker {
-  position: absolute;
-  top: -0.1em;
-  right: 0;
-  color: #56d9f9;
-  font:
-    900 0.48em/1 Courier New,
-    monospace;
-  letter-spacing: -0.15em;
+.navbar-logo {
+  display: block;
+  width: 50px;
+  max-height: 42px;
+  object-fit: contain;
 }
 .hero-logo {
   display: grid;
   min-height: 150px;
   place-items: center;
 }
-.hero-logo .wordmark {
-  font-size: 128px;
-  padding-right: 35px;
+.hero-logo img {
+  display: block;
+  width: 216px;
+  max-width: 100%;
+  height: auto;
 }
 .menu-button {
   display: none;
