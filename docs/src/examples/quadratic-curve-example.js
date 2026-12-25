@@ -1,25 +1,26 @@
-import { createSceneElement } from './scene.js';
-/** Demonstrates quadratic curve drawing in a Pixi graphics element. */
+import '@mcastiello/pixi-web-components';
+
+/** Draws a quadratic curve with one control point. */
 export default function QuadraticCurveExample({ height = 300 } = {}) {
-  const canvas = createSceneElement(
-    'pixi-canvas',
-    { height },
-    createSceneElement(
-      'pixi-graphics',
-      {},
-      createSceneElement(
-        'pixi-quadratic-curve',
-        {
-          xFrom: 20,
-          yFrom: 20,
-          xTo: 260,
-          yTo: 120,
-          controlX: 120,
-          controlY: 220,
-        },
-        createSceneElement('pixi-line-style', { color: 0xff0000, width: 10 }),
-      ),
-    ),
-  );
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas>
+      <pixi-graphics>
+        <pixi-quadratic-curve
+          x-from="20"
+          y-from="20"
+          x-to="260"
+          y-to="120"
+          control-x="120"
+          control-y="220"
+        >
+          <pixi-line-style color="#ff0000" width="10"></pixi-line-style>
+        </pixi-quadratic-curve>
+      </pixi-graphics>
+    </pixi-canvas>
+  `;
+
+  const canvas = container.querySelector('pixi-canvas');
+  canvas.setAttribute('height', String(height));
   return canvas;
 }

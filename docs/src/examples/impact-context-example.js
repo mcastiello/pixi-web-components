@@ -1,59 +1,60 @@
-import { createSceneElement, updateProps } from './scene.js';
+import { updateProps } from './scene.js';
 
-/** Creates a ball that reverses direction when a collision is detected. */
-function createBall(color, align, initialDirection) {
+/** Makes a ball reverse direction when it collides or reaches its boundary. */
+function moveBall(sprite, initialDirection) {
   let direction = initialDirection;
   let x = 0;
-  const sprite = createSceneElement(
-    'pixi-sprite',
-    {
-      alignX: align,
-      alignY: 0.5,
-      detectImpacts: true,
-      onImpact: () => {
-        direction *= -1;
-      },
+  sprite.props = {
+    onImpact() {
+      direction *= -1;
     },
-    createSceneElement(
-      'pixi-render-texture',
-      { width: 80, height: 80 },
-      createSceneElement(
-        'pixi-graphics',
-        {},
-        createSceneElement(
-          'pixi-circle',
-          { radius: 40, x: 40, y: 40 },
-          createSceneElement('pixi-fill-style', { color }),
-        ),
-      ),
-    ),
-  );
-  return {
-    sprite,
-    /** Advances the ball by one step and checks the starting boundary. */
-    move() {
-      x += direction;
-      if (x === -initialDirection) {
-        direction *= -1;
-      }
-      updateProps(sprite, { x });
-    },
+  };
+
+  return () => {
+    x += direction;
+    if (x === -initialDirection) {
+      direction *= -1;
+    }
+    updateProps(sprite, { x });
   };
 }
 
 /** Shows how collision notifications change the direction of moving sprites. */
 export default function ImpactContextExample({ height = 300 } = {}) {
-  const left = createBall(0xff0000, 0, 1);
-  const right = createBall(0x00ff00, 1, -1);
-  const canvas = createSceneElement(
-    'pixi-canvas',
-    { width: 350, height },
-    left.sprite,
-    right.sprite,
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas width="350">
+      <pixi-sprite data-ball="left" align-x="0" align-y="0.5" detect-impacts>
+        <pixi-render-texture width="80" height="80">
+          <pixi-graphics>
+            <pixi-circle radius="40" x="40" y="40">
+              <pixi-fill-style color="#ff0000"></pixi-fill-style>
+            </pixi-circle>
+          </pixi-graphics>
+        </pixi-render-texture>
+      </pixi-sprite>
+      <pixi-sprite data-ball="right" align-x="1" align-y="0.5" detect-impacts>
+        <pixi-render-texture width="80" height="80">
+          <pixi-graphics>
+            <pixi-circle radius="40" x="40" y="40">
+              <pixi-fill-style color="#00ff00"></pixi-fill-style>
+            </pixi-circle>
+          </pixi-graphics>
+        </pixi-render-texture>
+      </pixi-sprite>
+    </pixi-canvas>
+  `;
+  const canvas = container.querySelector('pixi-canvas');
+  const moveLeft = moveBall(container.querySelector('[data-ball="left"]'), 1);
+  const moveRight = moveBall(
+    container.querySelector('[data-ball="right"]'),
+    -1,
   );
+
+  canvas.props = { height };
   canvas.context.animation.subscribe(() => {
-    left.move();
-    right.move();
+    moveLeft();
+    moveRight();
   });
-  return canvas;
+  return container;
 }

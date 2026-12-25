@@ -3,34 +3,37 @@ import {
   assetBaseUrl,
   createButton,
   createControls,
-  createSceneElement,
   updateProps,
   wrapDemo,
 } from './scene.js';
 
 /** Switches between Spine animations and pauses their playback. */
 export default function PixiSpineExample({ height = 240 } = {}) {
-  const rig = createSceneElement('pixi-spine', {
-    resource: 'beaconSkeleton',
-    atlas: 'beaconAtlas',
-    animation: 'hover',
-    loop: true,
-    defaultMix: 0.15,
-  });
-  const canvas = createSceneElement(
-    'pixi-canvas',
-    {
-      height,
-      textures: {
-        beaconSkeleton: assetBaseUrl + 'spine-beacon/beacon.json',
-        beaconAtlas: assetBaseUrl + 'spine-beacon/beacon.atlas',
-      },
-      onResize: ({ width, height }) => {
-        return updateProps(rig, { x: width / 2, y: height / 2 });
-      },
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas>
+      <pixi-spine
+        resource="beaconSkeleton"
+        atlas="beaconAtlas"
+        animation="hover"
+        loop
+        default-mix="0.15"
+      ></pixi-spine>
+    </pixi-canvas>
+  `;
+
+  const canvas = container.querySelector('pixi-canvas');
+  const rig = canvas.querySelector('pixi-spine');
+  canvas.props = {
+    height,
+    textures: {
+      beaconSkeleton: assetBaseUrl + 'spine-beacon/beacon.json',
+      beaconAtlas: assetBaseUrl + 'spine-beacon/beacon.atlas',
     },
-    rig,
-  );
+    onResize: ({ width, height }) => {
+      updateProps(rig, { x: width / 2, y: height / 2 });
+    },
+  };
 
   const hover = createButton('Hover', () => {
     return select('hover');
@@ -50,7 +53,8 @@ export default function PixiSpineExample({ height = 240 } = {}) {
     scan.setAttribute('aria-pressed', String(animation === 'scan'));
   }
 
-  select('hover');
+  hover.setAttribute('aria-pressed', 'true');
+  scan.setAttribute('aria-pressed', 'false');
   pause.setAttribute('aria-pressed', 'false');
   for (const control of [hover, scan, pause]) {
     control.disabled = true;
