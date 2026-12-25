@@ -1,39 +1,30 @@
 import { SpecialKeys, watchKeyboard } from '@mcastiello/pixi-web-components';
-import {
-  createSceneElement,
-  spaceTextures,
-  updateProps,
-  wrapDemo,
-} from './scene.js';
+import { spaceTextures, updateProps } from './scene.js';
 
 /** Moves a sprite in response to keyboard input. */
 export default function WatchKeyboardExample({ height = 400 } = {}) {
-  const ship = createSceneElement('pixi-sprite', {
-    texture: 'ship',
-    alignX: 0.5,
-    alignY: 0.5,
-  });
-  const canvas = createSceneElement(
-    'pixi-canvas',
-    { height, textures: spaceTextures },
-    createSceneElement('pixi-tiling-sprite', { texture: 'galaxy' }),
-    ship,
-  );
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas tabindex="0" aria-label="Spaceship keyboard controls">
+      <pixi-tiling-sprite texture="galaxy"></pixi-tiling-sprite>
+      <pixi-sprite texture="ship" align-x="0.5" align-y="0.5"></pixi-sprite>
+    </pixi-canvas>
+    <p>Focus the scene, then use the arrow keys to move the ship.</p>
+  `;
+  const canvas = container.querySelector('pixi-canvas');
+  const ship = canvas.querySelector('pixi-sprite');
   const keys = [
     SpecialKeys.ArrowUp,
     SpecialKeys.ArrowDown,
     SpecialKeys.ArrowLeft,
     SpecialKeys.ArrowRight,
   ];
-  const instruction = document.createElement('p');
-  instruction.textContent =
-    'Focus the scene, then use the arrow keys to move the ship.';
+
+  canvas.props = { height, textures: spaceTextures };
   let pressed = [];
   let stop;
   let x = 0;
   let y = 0;
-  canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'Spaceship keyboard controls');
   canvas.addEventListener('focus', () => {
     stop = watchKeyboard(keys, (state) => {
       pressed = state;
@@ -56,5 +47,5 @@ export default function WatchKeyboardExample({ height = 400 } = {}) {
       updateProps(ship, { x, y });
     }
   });
-  return wrapDemo(canvas, instruction);
+  return container;
 }

@@ -9,14 +9,6 @@ export const spaceTextures = {
   ship: assetBaseUrl + 'spaceship.png',
 };
 
-/** Creates a Pixi element, sets its properties, and appends its children. */
-export function createSceneElement(tag, props = {}, ...children) {
-  const node = document.createElement(tag);
-  node.props = props;
-  node.append(...children.flat());
-  return node;
-}
-
 /** Applies property updates while retaining the other scene properties. */
 export function updateProps(node, changed) {
   node.props = { ...node.props, ...changed };
@@ -61,61 +53,35 @@ export function wrapDemo(canvas, ...children) {
   return wrapper;
 }
 
-/** Creates a scene with a ship crossing a starfield. */
-export function createFlyby(height) {
-  const galaxy = createSceneElement('pixi-tiling-sprite', {
-    texture: 'galaxy',
-  });
-  const ship = createSceneElement('pixi-sprite', {
-    texture: 'ship',
-    x: -150,
-    alignY: 0.5,
-  });
+/** Animates the ship already declared in the canvas markup. */
+export function configureFlyby(canvas, height, onUpdate) {
+  const ship = canvas.querySelector('pixi-sprite');
   let position = 0;
   let trackWidth = 300;
-  const canvas = createSceneElement(
-    'pixi-canvas',
-    {
-      height,
-      textures: spaceTextures,
-      onResize: ({ width }) => {
-        trackWidth = width + 300;
-      },
-      onUpdate: () => {
-        position = (position + 1) % trackWidth;
-        updateProps(ship, { x: position - 150 });
-      },
+
+  updateProps(canvas, {
+    height,
+    textures: spaceTextures,
+    onResize({ width }) {
+      trackWidth = width + 300;
     },
-    galaxy,
-    ship,
-  );
-  return { canvas, ship, galaxy };
+    onUpdate() {
+      position = (position + 1) % trackWidth;
+      updateProps(ship, { x: position - 150 });
+      onUpdate?.();
+    },
+  });
 }
 
-/** Attaches a filter and adds a checkbox to enable or disable it. */
-export function createFilterDemo(
-  height,
-  filter,
-  { onShip = false, tick } = {},
-) {
-  const { canvas, ship } = createFlyby(height);
-  (onShip ? ship : canvas).append(filter);
-  if (tick) {
-    const updateScene = canvas.props.onUpdate;
-    // Run the filter animation alongside the existing scene update.
-    updateProps(canvas, {
-      onUpdate: () => {
-        updateScene();
-        tick();
-      },
-    });
-  }
+/** Starts the scene and adds a checkbox for the filter declared in the HTML. */
+export function configureFilterDemo(canvas, filter, height, onUpdate) {
+  configureFlyby(canvas, height, onUpdate);
   return addToggle(
     canvas,
     'Toggle Filter',
     filter.props.enabled !== false,
     (enabled) => {
-      return updateProps(filter, { enabled });
+      updateProps(filter, { enabled });
     },
   );
 }

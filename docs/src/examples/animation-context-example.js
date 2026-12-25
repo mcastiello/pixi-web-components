@@ -1,28 +1,32 @@
-import {
-  assetBaseUrl,
-  createSceneElement,
-  updateProps,
-  wrapDemo,
-} from './scene.js';
+import { updateProps } from './scene.js';
 
 /** Displays frame statistics while the starfield scrolls. */
 export default function AnimationContextExample({ height = 300 } = {}) {
-  const sources = ['galaxy.png', 'slow-stars.png', 'fast-stars.png'];
-  const offsets = [0.1, 0.5, 2];
-  const layers = sources.map((src, index) => {
-    return createSceneElement(
-      'pixi-tiling-sprite',
-      { tileScaleY: index === 2 ? 0.5 : 1 },
-      createSceneElement('pixi-texture', { src: assetBaseUrl + src }),
-    );
-  });
-  const canvas = createSceneElement('pixi-canvas', { height }, layers);
-  const stats = document.createElement('div');
-  stats.className = 'scene-stats';
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas>
+      <pixi-tiling-sprite>
+        <pixi-texture src="./static/assets/galaxy.png"></pixi-texture>
+      </pixi-tiling-sprite>
+      <pixi-tiling-sprite>
+        <pixi-texture src="./static/assets/slow-stars.png"></pixi-texture>
+      </pixi-tiling-sprite>
+      <pixi-tiling-sprite tile-scale-y="0.5">
+        <pixi-texture src="./static/assets/fast-stars.png"></pixi-texture>
+      </pixi-tiling-sprite>
+    </pixi-canvas>
+    <div class="scene-stats"></div>
+  `;
+  const canvas = container.querySelector('pixi-canvas');
+  const layers = canvas.querySelectorAll('pixi-tiling-sprite');
+  const stats = container.querySelector('.scene-stats');
+  const speeds = [0.1, 0.5, 2];
+
+  canvas.props = { height };
   canvas.context.animation.subscribe(
     ({ frameId, fps, averageFps, minFps, maxFps }) => {
       layers.forEach((layer, index) => {
-        return updateProps(layer, { tileX: frameId * -offsets[index] });
+        updateProps(layer, { tileX: frameId * -speeds[index] });
       });
       stats.textContent = [
         `Current: ${fps}`,
@@ -32,5 +36,5 @@ export default function AnimationContextExample({ height = 300 } = {}) {
       ].join(' - ');
     },
   );
-  return wrapDemo(canvas, stats);
+  return container;
 }

@@ -61,6 +61,13 @@ for (const name of pageNames) {
         .toBeGreaterThan(0);
     }
     await expect(content.locator('pre').first()).toContainText('import');
+    const snippets = content.locator('code[data-code$="-example.js"]');
+    await expect(snippets).toHaveCount(
+      [...markup.matchAll(/data-code="[^"]+-example\.js"/g)].length,
+    );
+    for (const snippet of await snippets.all()) {
+      await expect(snippet).toContainText('<pixi-canvas');
+    }
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);
   });
@@ -267,4 +274,27 @@ test('switches and pauses the Beacon animation', async ({ page }) => {
       return (await canvas.screenshot()).equals(await canvas.screenshot());
     })
     .toBe(true);
+});
+
+test('draws and clears strokes from the path example template', async ({
+  page,
+}) => {
+  await page.goto('./#' + getComponentUrl('Path'));
+  const demo = page.locator('[data-demo="draw-path-example"]');
+  const view = demo.locator('canvas');
+  await view.scrollIntoViewIfNeeded();
+  const bounds = (await view.boundingBox())!;
+  const x = bounds.x + 30;
+  const y = bounds.y + 30;
+
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 80, y + 40);
+  await page.mouse.up();
+
+  const stroke = demo.locator('pixi-graphics pixi-path');
+  await expect(stroke).toHaveCount(1);
+  await expect(stroke.locator('pixi-point')).toHaveCount(2);
+  await demo.getByRole('button', { name: 'Clear' }).click();
+  await expect(stroke).toHaveCount(0);
 });

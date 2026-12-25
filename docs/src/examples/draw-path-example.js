@@ -1,16 +1,28 @@
-import {
-  createButton,
-  createControls,
-  createSceneElement,
-  wrapDemo,
-} from './scene.js';
+import '@mcastiello/pixi-web-components';
 
-/** Draws a path from points added by the user. */
+/** Draws a path from points sampled while the pointer is pressed. */
 export default function DrawPathExample({ height = 400 } = {}) {
-  const canvas = createSceneElement('pixi-canvas', {
-    height,
-    background: 0xffffff,
-  });
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas background="#ffffff">
+      <template>
+        <pixi-graphics>
+          <pixi-path>
+            <pixi-line-style color="#ff0000" width="3"></pixi-line-style>
+          </pixi-path>
+        </pixi-graphics>
+      </template>
+    </pixi-canvas>
+    <div class="demo-controls">
+      <button type="button">Clear</button>
+    </div>
+  `;
+
+  const canvas = container.querySelector('pixi-canvas');
+  const template = canvas.querySelector('template');
+  const clear = container.querySelector('button');
+  canvas.setAttribute('height', String(height));
+
   let currentPath;
   canvas.context.pointer.subscribe(({ x, y, over, selected }) => {
     if (!over || !selected) {
@@ -18,21 +30,21 @@ export default function DrawPathExample({ height = 400 } = {}) {
       return;
     }
     if (!currentPath) {
-      currentPath = createSceneElement(
-        'pixi-path',
-        {},
-        createSceneElement('pixi-line-style', { color: 0xff0000, width: 3 }),
-      );
-      canvas.append(createSceneElement('pixi-graphics', {}, currentPath));
+      const stroke = template.content.cloneNode(true);
+      currentPath = stroke.querySelector('pixi-path');
+      canvas.append(stroke);
     }
-    currentPath.append(createSceneElement('pixi-point', { x, y }));
+    const point = document.createElement('pixi-point');
+    point.setAttribute('x', String(x));
+    point.setAttribute('y', String(y));
+    currentPath.append(point);
   });
 
-  const clear = createButton('Clear', () => {
+  clear.addEventListener('click', () => {
     for (const graphic of canvas.querySelectorAll('pixi-graphics')) {
       graphic.remove();
     }
     currentPath = undefined;
   });
-  return wrapDemo(canvas, createControls(clear));
+  return container;
 }

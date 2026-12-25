@@ -1,57 +1,53 @@
-import { Easing, TweenState } from '@mcastiello/pixi-web-components-tween';
-import { createSceneElement } from './scene.js';
+import '@mcastiello/pixi-web-components';
+import '@mcastiello/pixi-web-components-tween';
 
-/** Animates a pair of sprites with declarative tweens. */
+/** Animates a rendered shape and its hue with declarative tweens. */
 export default function PixiTweenExample({ height = 300 } = {}) {
-  const bounce = createSceneElement('pixi-tween', {
-    state: TweenState.Loop,
-    duration: 2000,
-    ease: Easing.BounceOut,
-  });
-  bounce.targets = { y: 220 };
-  const travel = createSceneElement('pixi-tween', {
-    state: TweenState.Loop,
-    duration: 2000,
-    ease: Easing.Linear,
-  });
-  travel.targets = { x: 600, rotation: Math.PI * 2 };
-  const tint = createSceneElement('pixi-tween', {
-    state: TweenState.Alternate,
-    duration: 5000,
-  });
-  tint.targets = { rotation: 360 };
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas>
+      <pixi-sprite x="-50" y="-50" rotation="0">
+        <pixi-tween
+          state="loop"
+          duration="2000"
+          ease="BounceOut"
+          y="220"
+        ></pixi-tween>
+        <pixi-tween
+          class="travel"
+          state="loop"
+          duration="2000"
+          ease="Linear"
+          x="600"
+        ></pixi-tween>
+        <pixi-render-texture width="80" height="80">
+          <pixi-graphics>
+            <pixi-rectangle width="80" height="80" border-radius="25">
+              <pixi-fill-style color="#ff0000"></pixi-fill-style>
+            </pixi-rectangle>
+          </pixi-graphics>
+        </pixi-render-texture>
+        <pixi-color-matrix-filter>
+          <pixi-hue-effect rotation="0">
+            <pixi-tween
+              state="alternate"
+              duration="5000"
+              rotation="360"
+            ></pixi-tween>
+          </pixi-hue-effect>
+        </pixi-color-matrix-filter>
+      </pixi-sprite>
+    </pixi-canvas>
+  `;
 
-  return createSceneElement(
-    'pixi-canvas',
-    {
-      height,
-      onResize: ({ width }) => {
-        travel.targets = { x: width + 100, rotation: Math.PI * 2 };
-      },
+  const canvas = container.querySelector('pixi-canvas');
+  const travel = canvas.querySelector('.travel');
+  travel.targets = { rotation: Math.PI * 2 };
+  canvas.props = {
+    height,
+    onResize: ({ width }) => {
+      travel.targets = { x: width + 100, rotation: Math.PI * 2 };
     },
-    createSceneElement(
-      'pixi-sprite',
-      { x: -50, y: -50, rotation: 0 },
-      bounce,
-      travel,
-      createSceneElement(
-        'pixi-render-texture',
-        { width: 80, height: 80 },
-        createSceneElement(
-          'pixi-graphics',
-          {},
-          createSceneElement(
-            'pixi-rectangle',
-            { width: 80, height: 80, borderRadius: 25 },
-            createSceneElement('pixi-fill-style', { color: 0xff0000 }),
-          ),
-        ),
-      ),
-      createSceneElement(
-        'pixi-color-matrix-filter',
-        {},
-        createSceneElement('pixi-hue-effect', { rotation: 0 }, tint),
-      ),
-    ),
-  );
+  };
+  return canvas;
 }

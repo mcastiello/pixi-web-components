@@ -1,34 +1,29 @@
-import { createSceneElement, spaceTextures, updateProps } from './scene.js';
+import { spaceTextures, updateProps } from './scene.js';
 
 /** Renders a moving sprite into a reusable texture. */
 export default function PixiRenderTextureExample({ height = 300 } = {}) {
-  const ship = createSceneElement('pixi-sprite', {
-    texture: 'ship',
-    x: -150,
-    alignY: 0.5,
-  });
-  const preview = createSceneElement(
-    'pixi-sprite',
-    { alignX: 0.5, alignY: 0.5 },
-    createSceneElement(
-      'pixi-render-texture',
-      { width: 300, height: 120 },
-      ship,
-    ),
-  );
+  const container = document.createElement('div');
+  container.innerHTML = `
+    <pixi-canvas>
+      <pixi-tiling-sprite texture="galaxy"></pixi-tiling-sprite>
+      <pixi-sprite align-x="0.5" align-y="0.5">
+        <pixi-render-texture width="300" height="120">
+          <pixi-sprite texture="ship" x="-150" align-y="0.5"></pixi-sprite>
+        </pixi-render-texture>
+      </pixi-sprite>
+    </pixi-canvas>
+  `;
+
+  const canvas = container.querySelector('pixi-canvas');
+  const ship = canvas.querySelector('pixi-render-texture pixi-sprite');
   let position = 0;
-  return createSceneElement(
-    'pixi-canvas',
-    {
-      height,
-      textures: spaceTextures,
-      /** Moves the ship inside the render texture. */
-      onUpdate() {
-        position = (position + 1) % 600;
-        updateProps(ship, { x: position - 150 });
-      },
+  canvas.props = {
+    height,
+    textures: spaceTextures,
+    onUpdate() {
+      position = (position + 1) % 600;
+      updateProps(ship, { x: position - 150 });
     },
-    createSceneElement('pixi-tiling-sprite', { texture: 'galaxy' }),
-    preview,
-  );
+  };
+  return canvas;
 }
